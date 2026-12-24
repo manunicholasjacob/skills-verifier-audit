@@ -1,0 +1,32 @@
+OK   tasks in snapshot                            independent=87           reported=87
+OK   pytest verifiers                             independent=86           reported=86
+OK   all-or-nothing verifiers                     independent=80           reported=80
+OK   tasks with asserted outputs                  independent=45           reported=45
+OK   fully recovered                              independent=38           reported=38
+OK   no literal output path                       independent=41           reported=41
+OK   asserted paths                               independent=57           reported=57
+OK   recovered paths                              independent=42           reported=42
+OK   mutations applied (re-run vs run)            independent=149          reported=149
+OK   mutations caught (re-run vs run)             independent=118          reported=118
+OK   mutations caught (macro)                     independent=118          reported=118
+OK   declared caught/applied                      independent=65/67        reported=65/67
+OK   undeclared caught/applied                    independent=53/82        reported=53/82
+OK   tasks in mutation study                      independent=37           reported=37
+OK   content-level caught/applied                 independent=44/75        reported=44/75
+OK   aon pct / Wilson                             independent=93 [86,97]   reported=93 [86,97]
+OK   mech pct / Wilson                            independent=98 [92,99]   reported=98 [92,99]
+OK   recFull pct / Wilson                         independent=84 [71,92]   reported=84 [71,92]
+OK   recall pct / Wilson                          independent=74 [61,83]   reported=74 [61,83]
+OK   mutAll pct / Wilson                          independent=79 [72,85]   reported=79 [72,85]
+OK   mutDecl pct / Wilson                         independent=97 [90,99]   reported=97 [90,99]
+OK   mutUndecl pct / Wilson                       independent=65 [54,74]   reported=65 [54,74]
+OK   mutContent pct / Wilson                      independent=59 [47,69]   reported=59 [47,69]
+OK   clsPath pct / Wilson                         independent=83 [73,89]   reported=83 [73,89]
+OK   clsSchema pct / Wilson                       independent=69 [58,77]   reported=69 [58,77]
+OK   clsNumfmt pct / Wilson                       independent=53 [43,64]   reported=53 [43,64]
+OK   clsComplete pct / Wilson                     independent=58 [48,68]   reported=58 [48,68]
+OK   misread pct / Wilson                         independent=16 [9,28]    reported=16 [9,28]
+OK   recExact pct / Wilson                        independent=71 [57,82]   reported=71 [57,82]
+OK   recBroad pct / Wilson                        independent=71 [58,81]   reported=71 [58,81]
+
+0 check(s) failed

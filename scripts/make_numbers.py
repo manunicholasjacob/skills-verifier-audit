@@ -64,6 +64,7 @@ def main(res, label, out):
     m["pathDropMin"] = R3["path"]["min_after_dropping_one_pattern"]
     mins = R3["any_mechanical_if_one_class_removed"]
     m["mechDropMin"] = min(mins.values())
+    m["mechNoNumfmt"] = mins["numfmt"]
     m["indepAgree"] = rob["R2"]["agreement_with_primary"].split("/")[0]
     m["bootReps"] = rob["bootstrap_reps"]
     bym = mut["by_mutation"]
