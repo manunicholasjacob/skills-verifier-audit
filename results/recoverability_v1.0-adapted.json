@@ -1,0 +1,621 @@
+{
+  "tasks_with_asserted_outputs": 45,
+  "fully_recovered": 38,
+  "partly_recovered": 2,
+  "not_recovered": 5,
+  "path_recall": {
+    "found": 42,
+    "asserted": 57
+  },
+  "path_recall_incl_review": {
+    "found": 42,
+    "asserted": 57
+  },
+  "paths_derived": 56,
+  "inputs_misread_as_outputs": 9,
+  "verifiers_without_output_paths": 41,
+  "per_task": [
+    {
+      "task": "3d-scan-calc",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 1,
+      "status": "all recovered"
+    },
+    {
+      "task": "ada-bathroom-plan-repair",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 2,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "adaptive-cruise-control",
+      "asserted": 7,
+      "recovered": 0,
+      "derived": 0,
+      "status": "none recovered (asserted ['/root/acc_report.md', '/root/acc_system.py', '/root/pid_controller.py'])"
+    },
+    {
+      "task": "azure-bgp-oscillation-route-leak",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 1,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "bike-rebalance",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 2,
+      "status": "all recovered"
+    },
+    {
+      "task": "citation-check",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 1,
+      "status": "all recovered"
+    },
+    {
+      "task": "civ6-adjacency-optimizer",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 1,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "court-form-filling",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 2,
+      "status": "all recovered"
+    },
+    {
+      "task": "crystallographic-wyckoff-position-analysis",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 1,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "dapt-intrusion-detection",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 1,
+      "status": "all recovered"
+    },
+    {
+      "task": "data-to-d3",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 0,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "debug-trl-grpo",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 0,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "dialogue-parser",
+      "asserted": 4,
+      "recovered": 2,
+      "derived": 2,
+      "status": "missed ['/app/dialogue.dot', '/root/dialogue.dot']"
+    },
+    {
+      "task": "drone-planning-control",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 2,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "dynamic-object-aware-egomotion",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 1,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "earthquake-phase-association",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 1,
+      "status": "all recovered"
+    },
+    {
+      "task": "earthquake-plate-calculation",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 1,
+      "status": "all recovered"
+    },
+    {
+      "task": "econ-detrending-correlation",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 2,
+      "status": "all recovered"
+    },
+    {
+      "task": "edit-pdf",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 1,
+      "status": "all recovered"
+    },
+    {
+      "task": "energy-ac-optimal-power-flow",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 1,
+      "status": "all recovered"
+    },
+    {
+      "task": "energy-market-pricing",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 1,
+      "status": "all recovered"
+    },
+    {
+      "task": "energy-unit-commitment",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 2,
+      "status": "all recovered"
+    },
+    {
+      "task": "enterprise-information-search",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 1,
+      "status": "all recovered"
+    },
+    {
+      "task": "exam-block-sequencing",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 4,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "exceltable-in-ppt",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 2,
+      "status": "all recovered"
+    },
+    {
+      "task": "exoplanet-detection-period",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 2,
+      "status": "all recovered"
+    },
+    {
+      "task": "financial-modeling-qa",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 1,
+      "status": "all recovered"
+    },
+    {
+      "task": "fix-build-agentops",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 1,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "fix-build-google-auto",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 1,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "fix-druid-loophole-cve",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 0,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "fix-erlang-ssh-cve",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 0,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "fix-visual-stability",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 0,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "flink-query",
+      "asserted": 2,
+      "recovered": 0,
+      "derived": 0,
+      "status": "none recovered (asserted ['/app/workspace/out.txt', '/app/workspace/target/longestsessionperjob-jar-with-dependencies.jar '])"
+    },
+    {
+      "task": "flood-risk-analysis",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 1,
+      "status": "all recovered"
+    },
+    {
+      "task": "glm-lake-mendota",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 0,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "gravitational-wave-detection",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 1,
+      "status": "all recovered"
+    },
+    {
+      "task": "grid-dispatch-operator",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 1,
+      "status": "all recovered"
+    },
+    {
+      "task": "hvac-control",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 0,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "invoice-fraud-detection",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 1,
+      "status": "all recovered"
+    },
+    {
+      "task": "jax-computing-basics",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 0,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "jpg-ocr-stat",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 1,
+      "status": "all recovered"
+    },
+    {
+      "task": "lab-unit-harmonization",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 1,
+      "status": "all recovered"
+    },
+    {
+      "task": "lake-warming-attribution",
+      "asserted": 2,
+      "recovered": 2,
+      "derived": 2,
+      "status": "all recovered"
+    },
+    {
+      "task": "latex-formula-extraction",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 1,
+      "status": "all recovered"
+    },
+    {
+      "task": "lean4-proof",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 0,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "llm-prefix-cache-replay",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 2,
+      "status": "all recovered"
+    },
+    {
+      "task": "manufacturing-codebook-normalization",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 1,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "manufacturing-equipment-maintenance",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 5,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "manufacturing-fjsp-optimization",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 2,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "mario-coin-counting",
+      "asserted": 1,
+      "recovered": 0,
+      "derived": 2,
+      "status": "none recovered (asserted ['/root/counting_results.csv'])"
+    },
+    {
+      "task": "mars-clouds-clustering",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 1,
+      "status": "all recovered"
+    },
+    {
+      "task": "multilingual-video-dubbing",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 1,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "offer-letter-generator",
+      "asserted": 1,
+      "recovered": 0,
+      "derived": 0,
+      "status": "none recovered (asserted ['/root/offer_letter_filled.docx'])"
+    },
+    {
+      "task": "organize-messy-files",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 0,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "paper-anonymizer",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 3,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "parallel-tfidf-search",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 1,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "paratransit-routing",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 1,
+      "status": "all recovered"
+    },
+    {
+      "task": "pddl-airport-planning",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 1,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "pddl-tpp-planning",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 1,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "pdf-excel-diff",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 2,
+      "status": "all recovered"
+    },
+    {
+      "task": "powerlifting-coef-calc",
+      "asserted": 1,
+      "recovered": 0,
+      "derived": 0,
+      "status": "none recovered (asserted ['/root/data/openipf.xlsx'])"
+    },
+    {
+      "task": "pptx-reference-formatting",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 2,
+      "status": "all recovered"
+    },
+    {
+      "task": "protein-expression-analysis",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 0,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "python-scala-translation",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 0,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "quantum-numerical-simulation",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 0,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "r2r-mpc-control",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 0,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "radar-vital-signs",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 1,
+      "status": "all recovered"
+    },
+    {
+      "task": "react-performance-debugging",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 0,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "reserves-at-risk-calc",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 1,
+      "status": "all recovered"
+    },
+    {
+      "task": "sales-pivot-analysis",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 2,
+      "status": "all recovered"
+    },
+    {
+      "task": "sec-financial-report",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 1,
+      "status": "all recovered"
+    },
+    {
+      "task": "seismic-phase-picking",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 1,
+      "status": "all recovered"
+    },
+    {
+      "task": "shock-analysis-demand",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 1,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "shock-analysis-supply",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 1,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "simpo-code-reproduction",
+      "asserted": 2,
+      "recovered": 1,
+      "derived": 1,
+      "status": "missed ['/root/loss.npz']"
+    },
+    {
+      "task": "software-dependency-audit",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 1,
+      "status": "all recovered"
+    },
+    {
+      "task": "spring-boot-jakarta-migration",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 0,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "suricata-custom-exfil",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 0,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "syzkaller-ppdev-syzlang",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 1,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "threejs-structure-parser",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 0,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "threejs-to-obj",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 2,
+      "status": "all recovered"
+    },
+    {
+      "task": "tictoc-unnecessary-abort-detection",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 2,
+      "status": "all recovered"
+    },
+    {
+      "task": "travel-planning",
+      "asserted": 1,
+      "recovered": 1,
+      "derived": 1,
+      "status": "all recovered"
+    },
+    {
+      "task": "video-silence-remover",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 0,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "weighted-gdp-calc",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 1,
+      "status": "verifier asserts no output path"
+    },
+    {
+      "task": "xlsx-recover-data",
+      "asserted": 0,
+      "recovered": 0,
+      "derived": 2,
+      "status": "verifier asserts no output path"
+    }
+  ]
+}

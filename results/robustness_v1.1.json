@@ -1,0 +1,1227 @@
+{
+  "snapshot": "snapshots/v1.1",
+  "label": "v1.1",
+  "seed": 20261224,
+  "bootstrap_reps": 2000,
+  "R1": {
+    "all_or_nothing": {
+      "k": 80,
+      "n": 86,
+      "p": 0.9302,
+      "wilson95": [
+        0.856,
+        0.9676
+      ]
+    },
+    "any_mechanical": {
+      "k": 84,
+      "n": 86,
+      "p": 0.9767,
+      "wilson95": [
+        0.9191,
+        0.9936
+      ]
+    },
+    "class_path": {
+      "k": 71,
+      "n": 86,
+      "p": 0.8256,
+      "wilson95": [
+        0.732,
+        0.8914
+      ]
+    },
+    "class_schema": {
+      "k": 59,
+      "n": 86,
+      "p": 0.686,
+      "wilson95": [
+        0.5818,
+        0.7744
+      ]
+    },
+    "class_numfmt": {
+      "k": 46,
+      "n": 86,
+      "p": 0.5349,
+      "wilson95": [
+        0.4302,
+        0.6365
+      ]
+    },
+    "class_complete": {
+      "k": 50,
+      "n": 86,
+      "p": 0.5814,
+      "wilson95": [
+        0.4758,
+        0.68
+      ]
+    },
+    "fully_recovered": {
+      "k": 38,
+      "n": 45,
+      "p": 0.8444,
+      "wilson95": [
+        0.7122,
+        0.9225
+      ]
+    },
+    "path_recall": {
+      "k": 42,
+      "n": 57,
+      "p": 0.7368,
+      "wilson95": [
+        0.6102,
+        0.8335
+      ]
+    },
+    "inputs_misread": {
+      "k": 9,
+      "n": 56,
+      "p": 0.1607,
+      "wilson95": [
+        0.0869,
+        0.2781
+      ]
+    }
+  },
+  "R2": {
+    "independent_binary": {
+      "k": 80,
+      "n": 86,
+      "p": 0.9302,
+      "wilson95": [
+        0.856,
+        0.9676
+      ]
+    },
+    "agreement_with_primary": "86/86",
+    "non_binary_or_disagreeing": [
+      {
+        "task": "civ6-adjacency-optimizer",
+        "primary": "graded",
+        "independent": "non-binary"
+      },
+      {
+        "task": "crystallographic-wyckoff-position-analysis",
+        "primary": "graded",
+        "independent": "non-binary"
+      },
+      {
+        "task": "debug-trl-grpo",
+        "primary": "graded",
+        "independent": "non-binary"
+      },
+      {
+        "task": "dialogue-parser",
+        "primary": "partial",
+        "independent": "non-binary"
+      },
+      {
+        "task": "drone-planning-control",
+        "primary": "partial",
+        "independent": "non-binary"
+      },
+      {
+        "task": "lab-unit-harmonization",
+        "primary": "partial",
+        "independent": "non-binary"
+      }
+    ]
+  },
+  "R3": {
+    "path": {
+      "full": 71,
+      "min_after_dropping_one_pattern": 31,
+      "max_after_dropping_one_pattern": 71
+    },
+    "schema": {
+      "full": 59,
+      "min_after_dropping_one_pattern": 47,
+      "max_after_dropping_one_pattern": 59
+    },
+    "numfmt": {
+      "full": 46,
+      "min_after_dropping_one_pattern": 36,
+      "max_after_dropping_one_pattern": 46
+    },
+    "complete": {
+      "full": 50,
+      "min_after_dropping_one_pattern": 35,
+      "max_after_dropping_one_pattern": 50
+    },
+    "any_mechanical_if_one_class_removed": {
+      "complete": 84,
+      "numfmt": 81,
+      "schema": 82,
+      "path": 79
+    }
+  },
+  "R4": {
+    "primary": {
+      "tasks": {
+        "k": 38,
+        "n": 45,
+        "p": 0.8444,
+        "wilson95": [
+          0.7122,
+          0.9225
+        ]
+      },
+      "path_recall": {
+        "k": 42,
+        "n": 57,
+        "p": 0.7368,
+        "wilson95": [
+          0.6102,
+          0.8335
+        ]
+      },
+      "path_recall_cluster_boot95": [
+        0.5479,
+        0.9216
+      ]
+    },
+    "exact_full_path_only": {
+      "tasks": {
+        "k": 32,
+        "n": 45,
+        "p": 0.7111,
+        "wilson95": [
+          0.5663,
+          0.8227
+        ]
+      },
+      "path_recall": {
+        "k": 34,
+        "n": 57,
+        "p": 0.5965,
+        "wilson95": [
+          0.467,
+          0.7138
+        ]
+      },
+      "path_recall_cluster_boot95": [
+        0.4225,
+        0.7917
+      ]
+    },
+    "no_environment_exclusion": {
+      "tasks": {
+        "k": 28,
+        "n": 58,
+        "p": 0.4828,
+        "wilson95": [
+          0.3593,
+          0.6084
+        ]
+      },
+      "path_recall": {
+        "k": 51,
+        "n": 102,
+        "p": 0.5,
+        "wilson95": [
+          0.4047,
+          0.5953
+        ]
+      },
+      "path_recall_cluster_boot95": [
+        0.3853,
+        0.6264
+      ]
+    },
+    "broad_path_extractor": {
+      "tasks": {
+        "k": 39,
+        "n": 55,
+        "p": 0.7091,
+        "wilson95": [
+          0.5786,
+          0.8123
+        ]
+      },
+      "path_recall": {
+        "k": 46,
+        "n": 72,
+        "p": 0.6389,
+        "wilson95": [
+          0.5235,
+          0.7402
+        ]
+      },
+      "path_recall_cluster_boot95": [
+        0.4875,
+        0.7937
+      ]
+    }
+  },
+  "R5": {
+    "all": {
+      "k": 118,
+      "n": 149,
+      "p": 0.7919,
+      "wilson95": [
+        0.7198,
+        0.8494
+      ],
+      "cluster_boot95": [
+        0.7081,
+        0.8741
+      ],
+      "n_tasks": 37
+    },
+    "declared": {
+      "k": 65,
+      "n": 67,
+      "p": 0.9701,
+      "wilson95": [
+        0.8975,
+        0.9918
+      ],
+      "cluster_boot95": [
+        0.9306,
+        1.0
+      ],
+      "n_tasks": 16
+    },
+    "undeclared": {
+      "k": 53,
+      "n": 82,
+      "p": 0.6463,
+      "wilson95": [
+        0.5384,
+        0.7411
+      ],
+      "cluster_boot95": [
+        0.5784,
+        0.75
+      ],
+      "n_tasks": 21
+    },
+    "declared_minus_undeclared_cluster_boot95": [
+      0.2172,
+      0.4
+    ]
+  },
+  "R6": {
+    "leave_one_mutation_type_out": {
+      "mut_drop_key": 0.7836,
+      "mut_empty_cells": 0.8551,
+      "mut_index_column": 0.8406,
+      "mut_key_drift": 0.7704,
+      "mut_missing": 0.7232,
+      "mut_rename_column": 0.8406,
+      "mut_scientific": 0.777,
+      "mut_wrapper": 0.7877,
+      "mut_wrong_name": 0.7232
+    },
+    "min": 0.7232,
+    "max": 0.8551,
+    "content_level_only": {
+      "k": 44,
+      "n": 75,
+      "p": 0.5867,
+      "wilson95": [
+        0.4737,
+        0.6912
+      ]
+    }
+  },
+  "mutation_trials": [
+    {
+      "task": "3d-scan-calc",
+      "mutation": "mut_wrong_name",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "3d-scan-calc",
+      "mutation": "mut_key_drift",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "3d-scan-calc",
+      "mutation": "mut_drop_key",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "3d-scan-calc",
+      "mutation": "mut_missing",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "ada-bathroom-plan-repair",
+      "mutation": "mut_wrong_name",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "ada-bathroom-plan-repair",
+      "mutation": "mut_missing",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "azure-bgp-oscillation-route-leak",
+      "mutation": "mut_wrong_name",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "azure-bgp-oscillation-route-leak",
+      "mutation": "mut_key_drift",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "azure-bgp-oscillation-route-leak",
+      "mutation": "mut_drop_key",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "azure-bgp-oscillation-route-leak",
+      "mutation": "mut_missing",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "bike-rebalance",
+      "mutation": "mut_wrong_name",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "bike-rebalance",
+      "mutation": "mut_missing",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "citation-check",
+      "mutation": "mut_wrong_name",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "citation-check",
+      "mutation": "mut_key_drift",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "citation-check",
+      "mutation": "mut_missing",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "civ6-adjacency-optimizer",
+      "mutation": "mut_wrong_name",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "civ6-adjacency-optimizer",
+      "mutation": "mut_key_drift",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "civ6-adjacency-optimizer",
+      "mutation": "mut_drop_key",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "civ6-adjacency-optimizer",
+      "mutation": "mut_missing",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "dapt-intrusion-detection",
+      "mutation": "mut_wrong_name",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "dapt-intrusion-detection",
+      "mutation": "mut_index_column",
+      "declared": false,
+      "caught": false
+    },
+    {
+      "task": "dapt-intrusion-detection",
+      "mutation": "mut_rename_column",
+      "declared": false,
+      "caught": false
+    },
+    {
+      "task": "dapt-intrusion-detection",
+      "mutation": "mut_empty_cells",
+      "declared": false,
+      "caught": false
+    },
+    {
+      "task": "dapt-intrusion-detection",
+      "mutation": "mut_scientific",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "dapt-intrusion-detection",
+      "mutation": "mut_missing",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "dialogue-parser",
+      "mutation": "mut_wrong_name",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "dialogue-parser",
+      "mutation": "mut_wrapper",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "dialogue-parser",
+      "mutation": "mut_drop_key",
+      "declared": false,
+      "caught": false
+    },
+    {
+      "task": "dialogue-parser",
+      "mutation": "mut_missing",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "drone-planning-control",
+      "mutation": "mut_wrong_name",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "drone-planning-control",
+      "mutation": "mut_key_drift",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "drone-planning-control",
+      "mutation": "mut_drop_key",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "drone-planning-control",
+      "mutation": "mut_missing",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "dynamic-object-aware-egomotion",
+      "mutation": "mut_wrong_name",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "dynamic-object-aware-egomotion",
+      "mutation": "mut_missing",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "earthquake-phase-association",
+      "mutation": "mut_wrong_name",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "earthquake-phase-association",
+      "mutation": "mut_index_column",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "earthquake-phase-association",
+      "mutation": "mut_rename_column",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "earthquake-phase-association",
+      "mutation": "mut_empty_cells",
+      "declared": true,
+      "caught": false
+    },
+    {
+      "task": "earthquake-phase-association",
+      "mutation": "mut_missing",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "earthquake-plate-calculation",
+      "mutation": "mut_wrong_name",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "earthquake-plate-calculation",
+      "mutation": "mut_missing",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "energy-ac-optimal-power-flow",
+      "mutation": "mut_wrong_name",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "energy-ac-optimal-power-flow",
+      "mutation": "mut_key_drift",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "energy-ac-optimal-power-flow",
+      "mutation": "mut_drop_key",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "energy-ac-optimal-power-flow",
+      "mutation": "mut_missing",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "energy-market-pricing",
+      "mutation": "mut_wrong_name",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "energy-market-pricing",
+      "mutation": "mut_key_drift",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "energy-market-pricing",
+      "mutation": "mut_drop_key",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "energy-market-pricing",
+      "mutation": "mut_missing",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "energy-unit-commitment",
+      "mutation": "mut_wrong_name",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "energy-unit-commitment",
+      "mutation": "mut_key_drift",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "energy-unit-commitment",
+      "mutation": "mut_drop_key",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "energy-unit-commitment",
+      "mutation": "mut_missing",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "enterprise-information-search",
+      "mutation": "mut_wrong_name",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "enterprise-information-search",
+      "mutation": "mut_missing",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "exam-block-sequencing",
+      "mutation": "mut_wrong_name",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "exam-block-sequencing",
+      "mutation": "mut_missing",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "flood-risk-analysis",
+      "mutation": "mut_wrong_name",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "flood-risk-analysis",
+      "mutation": "mut_index_column",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "flood-risk-analysis",
+      "mutation": "mut_rename_column",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "flood-risk-analysis",
+      "mutation": "mut_empty_cells",
+      "declared": true,
+      "caught": false
+    },
+    {
+      "task": "flood-risk-analysis",
+      "mutation": "mut_scientific",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "flood-risk-analysis",
+      "mutation": "mut_missing",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "gravitational-wave-detection",
+      "mutation": "mut_wrong_name",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "gravitational-wave-detection",
+      "mutation": "mut_index_column",
+      "declared": false,
+      "caught": false
+    },
+    {
+      "task": "gravitational-wave-detection",
+      "mutation": "mut_rename_column",
+      "declared": false,
+      "caught": false
+    },
+    {
+      "task": "gravitational-wave-detection",
+      "mutation": "mut_empty_cells",
+      "declared": false,
+      "caught": false
+    },
+    {
+      "task": "gravitational-wave-detection",
+      "mutation": "mut_scientific",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "gravitational-wave-detection",
+      "mutation": "mut_missing",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "grid-dispatch-operator",
+      "mutation": "mut_wrong_name",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "grid-dispatch-operator",
+      "mutation": "mut_key_drift",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "grid-dispatch-operator",
+      "mutation": "mut_drop_key",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "grid-dispatch-operator",
+      "mutation": "mut_missing",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "invoice-fraud-detection",
+      "mutation": "mut_wrong_name",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "invoice-fraud-detection",
+      "mutation": "mut_key_drift",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "invoice-fraud-detection",
+      "mutation": "mut_wrapper",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "invoice-fraud-detection",
+      "mutation": "mut_drop_key",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "invoice-fraud-detection",
+      "mutation": "mut_missing",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "lab-unit-harmonization",
+      "mutation": "mut_wrong_name",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "lab-unit-harmonization",
+      "mutation": "mut_index_column",
+      "declared": false,
+      "caught": false
+    },
+    {
+      "task": "lab-unit-harmonization",
+      "mutation": "mut_rename_column",
+      "declared": false,
+      "caught": false
+    },
+    {
+      "task": "lab-unit-harmonization",
+      "mutation": "mut_empty_cells",
+      "declared": false,
+      "caught": false
+    },
+    {
+      "task": "lab-unit-harmonization",
+      "mutation": "mut_scientific",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "lab-unit-harmonization",
+      "mutation": "mut_missing",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "lake-warming-attribution",
+      "mutation": "mut_wrong_name",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "lake-warming-attribution",
+      "mutation": "mut_index_column",
+      "declared": false,
+      "caught": false
+    },
+    {
+      "task": "lake-warming-attribution",
+      "mutation": "mut_rename_column",
+      "declared": false,
+      "caught": false
+    },
+    {
+      "task": "lake-warming-attribution",
+      "mutation": "mut_empty_cells",
+      "declared": false,
+      "caught": false
+    },
+    {
+      "task": "lake-warming-attribution",
+      "mutation": "mut_scientific",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "lake-warming-attribution",
+      "mutation": "mut_missing",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "llm-prefix-cache-replay",
+      "mutation": "mut_wrong_name",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "llm-prefix-cache-replay",
+      "mutation": "mut_missing",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "manufacturing-codebook-normalization",
+      "mutation": "mut_wrong_name",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "manufacturing-codebook-normalization",
+      "mutation": "mut_missing",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "manufacturing-equipment-maintenance",
+      "mutation": "mut_wrong_name",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "manufacturing-equipment-maintenance",
+      "mutation": "mut_missing",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "manufacturing-fjsp-optimization",
+      "mutation": "mut_wrong_name",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "manufacturing-fjsp-optimization",
+      "mutation": "mut_index_column",
+      "declared": false,
+      "caught": false
+    },
+    {
+      "task": "manufacturing-fjsp-optimization",
+      "mutation": "mut_rename_column",
+      "declared": false,
+      "caught": false
+    },
+    {
+      "task": "manufacturing-fjsp-optimization",
+      "mutation": "mut_empty_cells",
+      "declared": false,
+      "caught": false
+    },
+    {
+      "task": "manufacturing-fjsp-optimization",
+      "mutation": "mut_scientific",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "manufacturing-fjsp-optimization",
+      "mutation": "mut_missing",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "mars-clouds-clustering",
+      "mutation": "mut_wrong_name",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "mars-clouds-clustering",
+      "mutation": "mut_index_column",
+      "declared": false,
+      "caught": false
+    },
+    {
+      "task": "mars-clouds-clustering",
+      "mutation": "mut_rename_column",
+      "declared": false,
+      "caught": false
+    },
+    {
+      "task": "mars-clouds-clustering",
+      "mutation": "mut_empty_cells",
+      "declared": false,
+      "caught": false
+    },
+    {
+      "task": "mars-clouds-clustering",
+      "mutation": "mut_scientific",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "mars-clouds-clustering",
+      "mutation": "mut_missing",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "multilingual-video-dubbing",
+      "mutation": "mut_wrong_name",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "multilingual-video-dubbing",
+      "mutation": "mut_key_drift",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "multilingual-video-dubbing",
+      "mutation": "mut_drop_key",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "multilingual-video-dubbing",
+      "mutation": "mut_missing",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "paratransit-routing",
+      "mutation": "mut_wrong_name",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "paratransit-routing",
+      "mutation": "mut_missing",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "pdf-excel-diff",
+      "mutation": "mut_wrong_name",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "pdf-excel-diff",
+      "mutation": "mut_key_drift",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "pdf-excel-diff",
+      "mutation": "mut_drop_key",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "pdf-excel-diff",
+      "mutation": "mut_missing",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "radar-vital-signs",
+      "mutation": "mut_wrong_name",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "radar-vital-signs",
+      "mutation": "mut_index_column",
+      "declared": false,
+      "caught": false
+    },
+    {
+      "task": "radar-vital-signs",
+      "mutation": "mut_rename_column",
+      "declared": false,
+      "caught": false
+    },
+    {
+      "task": "radar-vital-signs",
+      "mutation": "mut_empty_cells",
+      "declared": false,
+      "caught": false
+    },
+    {
+      "task": "radar-vital-signs",
+      "mutation": "mut_scientific",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "radar-vital-signs",
+      "mutation": "mut_missing",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "sec-financial-report",
+      "mutation": "mut_wrong_name",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "sec-financial-report",
+      "mutation": "mut_key_drift",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "sec-financial-report",
+      "mutation": "mut_drop_key",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "sec-financial-report",
+      "mutation": "mut_missing",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "seismic-phase-picking",
+      "mutation": "mut_wrong_name",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "seismic-phase-picking",
+      "mutation": "mut_index_column",
+      "declared": false,
+      "caught": false
+    },
+    {
+      "task": "seismic-phase-picking",
+      "mutation": "mut_rename_column",
+      "declared": false,
+      "caught": false
+    },
+    {
+      "task": "seismic-phase-picking",
+      "mutation": "mut_empty_cells",
+      "declared": false,
+      "caught": false
+    },
+    {
+      "task": "seismic-phase-picking",
+      "mutation": "mut_scientific",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "seismic-phase-picking",
+      "mutation": "mut_missing",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "software-dependency-audit",
+      "mutation": "mut_wrong_name",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "software-dependency-audit",
+      "mutation": "mut_index_column",
+      "declared": false,
+      "caught": false
+    },
+    {
+      "task": "software-dependency-audit",
+      "mutation": "mut_rename_column",
+      "declared": false,
+      "caught": false
+    },
+    {
+      "task": "software-dependency-audit",
+      "mutation": "mut_empty_cells",
+      "declared": false,
+      "caught": false
+    },
+    {
+      "task": "software-dependency-audit",
+      "mutation": "mut_scientific",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "software-dependency-audit",
+      "mutation": "mut_missing",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "tictoc-unnecessary-abort-detection",
+      "mutation": "mut_wrong_name",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "tictoc-unnecessary-abort-detection",
+      "mutation": "mut_wrapper",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "tictoc-unnecessary-abort-detection",
+      "mutation": "mut_drop_key",
+      "declared": false,
+      "caught": false
+    },
+    {
+      "task": "tictoc-unnecessary-abort-detection",
+      "mutation": "mut_missing",
+      "declared": false,
+      "caught": true
+    },
+    {
+      "task": "travel-planning",
+      "mutation": "mut_wrong_name",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "travel-planning",
+      "mutation": "mut_key_drift",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "travel-planning",
+      "mutation": "mut_drop_key",
+      "declared": true,
+      "caught": true
+    },
+    {
+      "task": "travel-planning",
+      "mutation": "mut_missing",
+      "declared": true,
+      "caught": true
+    }
+  ]
+}

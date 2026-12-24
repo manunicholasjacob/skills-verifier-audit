@@ -1,0 +1,54 @@
+{
+  "applied": 149,
+  "caught": 118,
+  "missed": 31,
+  "by_fields_declared": {
+    "declared": [
+      65,
+      67
+    ],
+    "undeclared": [
+      53,
+      82
+    ]
+  },
+  "skipped_tasks": 0,
+  "by_mutation": {
+    "mut_wrong_name": {
+      "caught": 37,
+      "applied": 37
+    },
+    "mut_key_drift": {
+      "caught": 14,
+      "applied": 14
+    },
+    "mut_drop_key": {
+      "caught": 13,
+      "applied": 15
+    },
+    "mut_missing": {
+      "caught": 37,
+      "applied": 37
+    },
+    "mut_index_column": {
+      "caught": 2,
+      "applied": 11
+    },
+    "mut_rename_column": {
+      "caught": 2,
+      "applied": 11
+    },
+    "mut_empty_cells": {
+      "caught": 0,
+      "applied": 11
+    },
+    "mut_scientific": {
+      "caught": 10,
+      "applied": 10
+    },
+    "mut_wrapper": {
+      "caught": 3,
+      "applied": 3
+    }
+  }
+}

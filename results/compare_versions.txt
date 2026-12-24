@@ -1,0 +1,11 @@
+number                            v1.0-adapted            v1.1    main-c4fd665
+verifiers                                   86              86              86
+all_or_nothing                              80              80              80
+any_mechanical                              84              84              84
+tasks_with_asserted_outputs                 45              45              45
+fully_recovered                             38              38              38
+path_recall                              42/57           42/57           42/57
+mutations_caught                       118/149         118/149         118/149
+declared                                 65/67           65/67           65/67
+undeclared                               53/82           53/82           53/82
+identical across versions

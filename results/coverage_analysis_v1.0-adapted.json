@@ -1,0 +1,927 @@
+{
+  "total_verifiers": 86,
+  "binary_reward": 80,
+  "partial_reward": 3,
+  "graded_reward": 3,
+  "assertion_classes": {
+    "path": 71,
+    "schema": 59,
+    "numfmt": 46,
+    "complete": 50,
+    "any_mechanical": 84
+  },
+  "per_task": [
+    {
+      "task": "3d-scan-calc",
+      "classes": [
+        "numfmt",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 2,
+      "n_tests": 2,
+      "reward": "binary"
+    },
+    {
+      "task": "ada-bathroom-plan-repair",
+      "classes": [
+        "complete",
+        "numfmt",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 4,
+      "n_tests": 6,
+      "reward": "binary"
+    },
+    {
+      "task": "adaptive-cruise-control",
+      "classes": [
+        "complete",
+        "numfmt",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 9,
+      "n_tests": 12,
+      "reward": "binary"
+    },
+    {
+      "task": "azure-bgp-oscillation-route-leak",
+      "classes": [
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 0,
+      "n_tests": 4,
+      "reward": "binary"
+    },
+    {
+      "task": "bike-rebalance",
+      "classes": [
+        "complete",
+        "numfmt",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 2,
+      "n_tests": 20,
+      "reward": "binary"
+    },
+    {
+      "task": "citation-check",
+      "classes": [
+        "complete",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 1,
+      "n_tests": 9,
+      "reward": "binary"
+    },
+    {
+      "task": "civ6-adjacency-optimizer",
+      "classes": [
+        "complete",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 0,
+      "n_tests": 10,
+      "reward": "graded"
+    },
+    {
+      "task": "court-form-filling",
+      "classes": [
+        "complete",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 2,
+      "n_tests": 5,
+      "reward": "binary"
+    },
+    {
+      "task": "crystallographic-wyckoff-position-analysis",
+      "classes": [
+        "numfmt"
+      ],
+      "n_output_paths": 2,
+      "n_tests": 0,
+      "reward": "graded"
+    },
+    {
+      "task": "dapt-intrusion-detection",
+      "classes": [
+        "complete",
+        "numfmt",
+        "schema"
+      ],
+      "n_output_paths": 2,
+      "n_tests": 14,
+      "reward": "binary"
+    },
+    {
+      "task": "data-to-d3",
+      "classes": [
+        "complete",
+        "numfmt",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 1,
+      "n_tests": 10,
+      "reward": "binary"
+    },
+    {
+      "task": "debug-trl-grpo",
+      "classes": [
+        "complete",
+        "numfmt",
+        "path"
+      ],
+      "n_output_paths": 0,
+      "n_tests": 12,
+      "reward": "graded"
+    },
+    {
+      "task": "dialogue-parser",
+      "classes": [
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 3,
+      "n_tests": 6,
+      "reward": "partial"
+    },
+    {
+      "task": "drone-planning-control",
+      "classes": [
+        "complete",
+        "numfmt",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 3,
+      "n_tests": 5,
+      "reward": "partial"
+    },
+    {
+      "task": "dynamic-object-aware-egomotion",
+      "classes": [
+        "complete",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 0,
+      "n_tests": 11,
+      "reward": "binary"
+    },
+    {
+      "task": "earthquake-phase-association",
+      "classes": [],
+      "n_output_paths": 1,
+      "n_tests": 1,
+      "reward": "binary"
+    },
+    {
+      "task": "earthquake-plate-calculation",
+      "classes": [
+        "numfmt",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 1,
+      "n_tests": 8,
+      "reward": "binary"
+    },
+    {
+      "task": "econ-detrending-correlation",
+      "classes": [
+        "numfmt",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 1,
+      "n_tests": 4,
+      "reward": "binary"
+    },
+    {
+      "task": "edit-pdf",
+      "classes": [
+        "numfmt",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 1,
+      "n_tests": 9,
+      "reward": "binary"
+    },
+    {
+      "task": "energy-ac-optimal-power-flow",
+      "classes": [
+        "complete",
+        "numfmt",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 2,
+      "n_tests": 24,
+      "reward": "binary"
+    },
+    {
+      "task": "energy-market-pricing",
+      "classes": [
+        "complete",
+        "numfmt",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 2,
+      "n_tests": 4,
+      "reward": "binary"
+    },
+    {
+      "task": "energy-unit-commitment",
+      "classes": [
+        "complete",
+        "numfmt",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 2,
+      "n_tests": 14,
+      "reward": "binary"
+    },
+    {
+      "task": "enterprise-information-search",
+      "classes": [
+        "complete",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 3,
+      "n_tests": 3,
+      "reward": "binary"
+    },
+    {
+      "task": "exam-block-sequencing",
+      "classes": [
+        "complete",
+        "numfmt",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 2,
+      "n_tests": 3,
+      "reward": "binary"
+    },
+    {
+      "task": "exceltable-in-ppt",
+      "classes": [
+        "numfmt",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 2,
+      "n_tests": 8,
+      "reward": "binary"
+    },
+    {
+      "task": "exoplanet-detection-period",
+      "classes": [
+        "numfmt",
+        "path"
+      ],
+      "n_output_paths": 1,
+      "n_tests": 4,
+      "reward": "binary"
+    },
+    {
+      "task": "financial-modeling-qa",
+      "classes": [
+        "complete",
+        "numfmt",
+        "path"
+      ],
+      "n_output_paths": 3,
+      "n_tests": 4,
+      "reward": "binary"
+    },
+    {
+      "task": "fix-build-agentops",
+      "classes": [
+        "complete",
+        "path"
+      ],
+      "n_output_paths": 0,
+      "n_tests": 3,
+      "reward": "binary"
+    },
+    {
+      "task": "fix-build-google-auto",
+      "classes": [
+        "complete",
+        "path"
+      ],
+      "n_output_paths": 0,
+      "n_tests": 3,
+      "reward": "binary"
+    },
+    {
+      "task": "fix-druid-loophole-cve",
+      "classes": [
+        "complete",
+        "path"
+      ],
+      "n_output_paths": 0,
+      "n_tests": 4,
+      "reward": "binary"
+    },
+    {
+      "task": "fix-erlang-ssh-cve",
+      "classes": [
+        "path"
+      ],
+      "n_output_paths": 0,
+      "n_tests": 3,
+      "reward": "binary"
+    },
+    {
+      "task": "fix-visual-stability",
+      "classes": [],
+      "n_output_paths": 0,
+      "n_tests": 6,
+      "reward": "binary"
+    },
+    {
+      "task": "flink-query",
+      "classes": [
+        "path"
+      ],
+      "n_output_paths": 0,
+      "n_tests": 3,
+      "reward": "binary"
+    },
+    {
+      "task": "flood-risk-analysis",
+      "classes": [
+        "path"
+      ],
+      "n_output_paths": 1,
+      "n_tests": 2,
+      "reward": "binary"
+    },
+    {
+      "task": "glm-lake-mendota",
+      "classes": [
+        "complete",
+        "numfmt",
+        "path"
+      ],
+      "n_output_paths": 0,
+      "n_tests": 3,
+      "reward": "binary"
+    },
+    {
+      "task": "gravitational-wave-detection",
+      "classes": [
+        "complete",
+        "numfmt",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 1,
+      "n_tests": 9,
+      "reward": "binary"
+    },
+    {
+      "task": "grid-dispatch-operator",
+      "classes": [
+        "numfmt",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 2,
+      "n_tests": 6,
+      "reward": "binary"
+    },
+    {
+      "task": "hvac-control",
+      "classes": [
+        "complete",
+        "numfmt",
+        "schema"
+      ],
+      "n_output_paths": 0,
+      "n_tests": 7,
+      "reward": "binary"
+    },
+    {
+      "task": "invoice-fraud-detection",
+      "classes": [
+        "complete",
+        "path"
+      ],
+      "n_output_paths": 1,
+      "n_tests": 2,
+      "reward": "binary"
+    },
+    {
+      "task": "jax-computing-basics",
+      "classes": [
+        "complete",
+        "numfmt",
+        "path"
+      ],
+      "n_output_paths": 0,
+      "n_tests": 5,
+      "reward": "binary"
+    },
+    {
+      "task": "jpg-ocr-stat",
+      "classes": [
+        "complete",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 0,
+      "n_tests": 1,
+      "reward": "binary"
+    },
+    {
+      "task": "lab-unit-harmonization",
+      "classes": [
+        "complete",
+        "numfmt",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 1,
+      "n_tests": 8,
+      "reward": "partial"
+    },
+    {
+      "task": "lake-warming-attribution",
+      "classes": [
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 2,
+      "n_tests": 2,
+      "reward": "binary"
+    },
+    {
+      "task": "latex-formula-extraction",
+      "classes": [
+        "complete",
+        "path"
+      ],
+      "n_output_paths": 2,
+      "n_tests": 7,
+      "reward": "binary"
+    },
+    {
+      "task": "lean4-proof",
+      "classes": [
+        "path"
+      ],
+      "n_output_paths": 0,
+      "n_tests": 4,
+      "reward": "binary"
+    },
+    {
+      "task": "llm-prefix-cache-replay",
+      "classes": [
+        "path"
+      ],
+      "n_output_paths": 3,
+      "n_tests": 6,
+      "reward": "binary"
+    },
+    {
+      "task": "manufacturing-codebook-normalization",
+      "classes": [
+        "complete",
+        "numfmt",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 0,
+      "n_tests": 16,
+      "reward": "binary"
+    },
+    {
+      "task": "manufacturing-equipment-maintenance",
+      "classes": [
+        "complete",
+        "numfmt",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 0,
+      "n_tests": 7,
+      "reward": "binary"
+    },
+    {
+      "task": "manufacturing-fjsp-optimization",
+      "classes": [
+        "complete",
+        "numfmt",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 0,
+      "n_tests": 15,
+      "reward": "binary"
+    },
+    {
+      "task": "mario-coin-counting",
+      "classes": [
+        "complete",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 2,
+      "n_tests": 3,
+      "reward": "binary"
+    },
+    {
+      "task": "mars-clouds-clustering",
+      "classes": [
+        "complete",
+        "numfmt",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 1,
+      "n_tests": 8,
+      "reward": "binary"
+    },
+    {
+      "task": "multilingual-video-dubbing",
+      "classes": [
+        "complete",
+        "numfmt",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 1,
+      "n_tests": 8,
+      "reward": "binary"
+    },
+    {
+      "task": "offer-letter-generator",
+      "classes": [
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 2,
+      "n_tests": 4,
+      "reward": "binary"
+    },
+    {
+      "task": "organize-messy-files",
+      "classes": [
+        "complete",
+        "schema"
+      ],
+      "n_output_paths": 2,
+      "n_tests": 6,
+      "reward": "binary"
+    },
+    {
+      "task": "paper-anonymizer",
+      "classes": [
+        "numfmt"
+      ],
+      "n_output_paths": 1,
+      "n_tests": 6,
+      "reward": "binary"
+    },
+    {
+      "task": "parallel-tfidf-search",
+      "classes": [
+        "complete",
+        "numfmt"
+      ],
+      "n_output_paths": 1,
+      "n_tests": 5,
+      "reward": "binary"
+    },
+    {
+      "task": "paratransit-routing",
+      "classes": [
+        "complete",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 4,
+      "n_tests": 7,
+      "reward": "binary"
+    },
+    {
+      "task": "pddl-airport-planning",
+      "classes": [
+        "numfmt",
+        "path"
+      ],
+      "n_output_paths": 0,
+      "n_tests": 2,
+      "reward": "binary"
+    },
+    {
+      "task": "pddl-tpp-planning",
+      "classes": [
+        "numfmt",
+        "path"
+      ],
+      "n_output_paths": 0,
+      "n_tests": 2,
+      "reward": "binary"
+    },
+    {
+      "task": "pdf-excel-diff",
+      "classes": [
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 1,
+      "n_tests": 11,
+      "reward": "binary"
+    },
+    {
+      "task": "powerlifting-coef-calc",
+      "classes": [
+        "complete",
+        "numfmt",
+        "schema"
+      ],
+      "n_output_paths": 1,
+      "n_tests": 11,
+      "reward": "binary"
+    },
+    {
+      "task": "pptx-reference-formatting",
+      "classes": [
+        "complete",
+        "numfmt",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 2,
+      "n_tests": 12,
+      "reward": "binary"
+    },
+    {
+      "task": "protein-expression-analysis",
+      "classes": [
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 1,
+      "n_tests": 6,
+      "reward": "binary"
+    },
+    {
+      "task": "python-scala-translation",
+      "classes": [
+        "schema"
+      ],
+      "n_output_paths": 0,
+      "n_tests": 0,
+      "reward": "binary"
+    },
+    {
+      "task": "quantum-numerical-simulation",
+      "classes": [
+        "complete",
+        "numfmt",
+        "path"
+      ],
+      "n_output_paths": 0,
+      "n_tests": 7,
+      "reward": "binary"
+    },
+    {
+      "task": "r2r-mpc-control",
+      "classes": [
+        "complete",
+        "numfmt",
+        "schema"
+      ],
+      "n_output_paths": 0,
+      "n_tests": 6,
+      "reward": "binary"
+    },
+    {
+      "task": "radar-vital-signs",
+      "classes": [
+        "numfmt",
+        "schema"
+      ],
+      "n_output_paths": 1,
+      "n_tests": 5,
+      "reward": "binary"
+    },
+    {
+      "task": "react-performance-debugging",
+      "classes": [
+        "complete",
+        "schema"
+      ],
+      "n_output_paths": 0,
+      "n_tests": 11,
+      "reward": "binary"
+    },
+    {
+      "task": "reserves-at-risk-calc",
+      "classes": [
+        "complete",
+        "numfmt",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 3,
+      "n_tests": 5,
+      "reward": "binary"
+    },
+    {
+      "task": "sales-pivot-analysis",
+      "classes": [
+        "schema"
+      ],
+      "n_output_paths": 3,
+      "n_tests": 10,
+      "reward": "binary"
+    },
+    {
+      "task": "sec-financial-report",
+      "classes": [
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 1,
+      "n_tests": 2,
+      "reward": "binary"
+    },
+    {
+      "task": "seismic-phase-picking",
+      "classes": [
+        "numfmt"
+      ],
+      "n_output_paths": 1,
+      "n_tests": 2,
+      "reward": "binary"
+    },
+    {
+      "task": "shock-analysis-demand",
+      "classes": [
+        "numfmt",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 2,
+      "n_tests": 5,
+      "reward": "binary"
+    },
+    {
+      "task": "shock-analysis-supply",
+      "classes": [
+        "numfmt",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 0,
+      "n_tests": 9,
+      "reward": "binary"
+    },
+    {
+      "task": "simpo-code-reproduction",
+      "classes": [
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 4,
+      "n_tests": 1,
+      "reward": "binary"
+    },
+    {
+      "task": "software-dependency-audit",
+      "classes": [
+        "complete",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 1,
+      "n_tests": 4,
+      "reward": "binary"
+    },
+    {
+      "task": "spring-boot-jakarta-migration",
+      "classes": [
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 0,
+      "n_tests": 10,
+      "reward": "binary"
+    },
+    {
+      "task": "suricata-custom-exfil",
+      "classes": [
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 3,
+      "n_tests": 12,
+      "reward": "binary"
+    },
+    {
+      "task": "syzkaller-ppdev-syzlang",
+      "classes": [
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 0,
+      "n_tests": 7,
+      "reward": "binary"
+    },
+    {
+      "task": "threejs-structure-parser",
+      "classes": [
+        "complete",
+        "path"
+      ],
+      "n_output_paths": 2,
+      "n_tests": 3,
+      "reward": "binary"
+    },
+    {
+      "task": "threejs-to-obj",
+      "classes": [
+        "complete",
+        "path"
+      ],
+      "n_output_paths": 2,
+      "n_tests": 3,
+      "reward": "binary"
+    },
+    {
+      "task": "tictoc-unnecessary-abort-detection",
+      "classes": [
+        "complete",
+        "path"
+      ],
+      "n_output_paths": 1,
+      "n_tests": 3,
+      "reward": "binary"
+    },
+    {
+      "task": "travel-planning",
+      "classes": [
+        "complete",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 0,
+      "n_tests": 10,
+      "reward": "binary"
+    },
+    {
+      "task": "video-silence-remover",
+      "classes": [
+        "complete",
+        "numfmt",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 1,
+      "n_tests": 9,
+      "reward": "binary"
+    },
+    {
+      "task": "weighted-gdp-calc",
+      "classes": [
+        "complete",
+        "numfmt",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 3,
+      "n_tests": 27,
+      "reward": "binary"
+    },
+    {
+      "task": "xlsx-recover-data",
+      "classes": [
+        "numfmt",
+        "path",
+        "schema"
+      ],
+      "n_output_paths": 0,
+      "n_tests": 8,
+      "reward": "binary"
+    }
+  ]
+}
