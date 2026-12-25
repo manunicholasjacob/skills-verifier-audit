@@ -29,7 +29,7 @@ WSL Docker only, \`flock /tmp/LAPTOP_BENCH.lock\`, one task container at a time,
 unless the machine is idle; image pulls and package installs are the task's own. Runner script
 \`scripts/exp_a_run.sh\` is committed before the first run.
 
-## Amendment 1 (26 Dec 2026, before any run)
+## Amendment 1 (25 Dec 2026, before any run)
 Primary outcome: only the six form-only mutations (neighbouring file name, camelCase keys, list wrapped in an object, scientific
 notation, stray index column, renamed column). The missing file, dropped field and empty cell lose content and are reported
 separately. The runner logs oracle exit codes, runs the official verifier twice on the unmodified oracle output, and keeps a task

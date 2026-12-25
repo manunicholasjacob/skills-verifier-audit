@@ -50,7 +50,7 @@ and tag tests as contract or domain.
   enforce and how many of the files they check are named in the task instructions". The distinctive angle stated in
   the paper: stated-contract compliance lift (this paper) vs undeclared-contract disclosure lift (Zhang and Long).
 
-## Round 2 update (26 Dec 2026)
+## Round 2 update (25 Dec 2026)
 
 - **Li et al. (NeurIPS 2026 workshop) corrected.** Per the full abstract on neurips.cc/virtual/2026/172973, their outcome
   mutations and assertion mapping qualify verifiers for tasks they synthesize; SkillsBench v1.1 is used only to evaluate the
