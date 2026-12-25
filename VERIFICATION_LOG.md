@@ -66,3 +66,24 @@ Not done this round (held): Experiment A (oracle mutation through real verifiers
 Experiment B (per-test CTRF reanalysis; needs the 181 MB HuggingFace download
 `benchflow/skillsbench-trajectories-apr2026`, which requires Manu's go-ahead). The paper now says we did not analyse
 the released per-test reports.
+
+## Experiment B (25 Dec 2026)
+
+Data: C:\dev\_d\sb (fetched by the coordinator on Manu's instruction; benchflow/skillsbench-trajectories-apr2026
+revision 841dfc7; 213 ctrf.json). Pre-registration c4bfce0, amendment 5dd674a, blind hand labels 6ecb6c1, all
+committed before the outcome analysis ran.
+
+| Number | Pass 1 (exp_b_ctrf.py) | Pass 2 (exp_b_verify.py, no shared code) |
+|---|---|---|
+| Failed no-skill trials, contract-only | 2/63 | 2/63 |
+| Failed with-skill trials, contract-only | 1/41 | 1/41 |
+| Flips (fail without, pass with), contract-only no-skill failure | 2/31 (22 tasks), boot 0 to 18% | 2/31 |
+| Sensitivity, mixed as contract | flips 15/31 (27 to 70%) | not re-run |
+| Excluded (failing test not in v1.1) | 6 trials | consistent (marked x) |
+| Model identifiers | claude-opus-4-7, claude-sonnet-4-6, agent claude-agent-acp | read from every config.json |
+
+Verdict per pre-registered rule: inconclusive (upper bound 18% > 10%). Secondary (frozen automatic tags, which failed
+their hand check): flips 5/31.
+
+A broken cross-reference ("Section~" + carriage return from an earlier regex replacement) in the discussion was found
+and fixed this round; the previous PDF showed "Section ef{...}" text there.

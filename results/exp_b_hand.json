@@ -1,0 +1,118 @@
+{
+ "n_trials": 988,
+ "n_with_ctrf": 213,
+ "primary_mixed_as_domain": {
+  "class_counts": {
+   "opus47|with|domain": 24,
+   "opus47|with|passed": 32,
+   "opus47|with|no_ctrf": 181,
+   "opus47|with|no_failing_tests": 1,
+   "opus47|with|unmatched": 2,
+   "opus47|without|domain": 32,
+   "opus47|without|passed": 21,
+   "opus47|without|no_ctrf": 215,
+   "opus47|without|no_failing_tests": 1,
+   "opus47|without|unmatched": 2,
+   "opus47|without|contract_only": 1,
+   "sonnet46|with|passed": 30,
+   "sonnet46|with|no_ctrf": 185,
+   "sonnet46|with|domain": 16,
+   "sonnet46|with|contract_only": 1,
+   "sonnet46|with|no_failing_tests": 1,
+   "sonnet46|without|domain": 29,
+   "sonnet46|without|no_ctrf": 194,
+   "sonnet46|without|passed": 16,
+   "sonnet46|without|contract_only": 1,
+   "sonnet46|without|no_failing_tests": 1,
+   "sonnet46|without|unmatched": 2
+  },
+  "contract_only_share_failed_without": {
+   "k": 2,
+   "n": 63,
+   "p": 0.0317,
+   "cluster_boot95": [
+    0.0,
+    0.0833
+   ],
+   "n_tasks": 41
+  },
+  "contract_only_share_failed_with": {
+   "k": 1,
+   "n": 41,
+   "p": 0.0244,
+   "cluster_boot95": [
+    0.0,
+    0.0769
+   ],
+   "n_tasks": 28
+  },
+  "flips": {
+   "k": 2,
+   "n": 31,
+   "p": 0.0645,
+   "cluster_boot95": [
+    0.0,
+    0.1765
+   ],
+   "n_tasks": 22
+  }
+ },
+ "sensitivity_mixed_as_contract": {
+  "class_counts": {
+   "opus47|with|contract_only": 7,
+   "opus47|with|domain": 17,
+   "opus47|with|passed": 32,
+   "opus47|with|no_ctrf": 181,
+   "opus47|with|no_failing_tests": 1,
+   "opus47|with|unmatched": 2,
+   "opus47|without|contract_only": 12,
+   "opus47|without|passed": 21,
+   "opus47|without|no_ctrf": 215,
+   "opus47|without|domain": 21,
+   "opus47|without|no_failing_tests": 1,
+   "opus47|without|unmatched": 2,
+   "sonnet46|with|passed": 30,
+   "sonnet46|with|no_ctrf": 185,
+   "sonnet46|with|contract_only": 6,
+   "sonnet46|with|domain": 11,
+   "sonnet46|with|no_failing_tests": 1,
+   "sonnet46|without|contract_only": 13,
+   "sonnet46|without|no_ctrf": 194,
+   "sonnet46|without|passed": 16,
+   "sonnet46|without|domain": 17,
+   "sonnet46|without|no_failing_tests": 1,
+   "sonnet46|without|unmatched": 2
+  },
+  "contract_only_share_failed_without": {
+   "k": 25,
+   "n": 63,
+   "p": 0.3968,
+   "cluster_boot95": [
+    0.25,
+    0.5556
+   ],
+   "n_tasks": 41
+  },
+  "contract_only_share_failed_with": {
+   "k": 13,
+   "n": 41,
+   "p": 0.3171,
+   "cluster_boot95": [
+    0.1463,
+    0.5
+   ],
+   "n_tasks": 28
+  },
+  "flips": {
+   "k": 15,
+   "n": 31,
+   "p": 0.4839,
+   "cluster_boot95": [
+    0.2667,
+    0.7
+   ],
+   "n_tasks": 22
+  }
+ },
+ "unmatched_trials": 6
+}

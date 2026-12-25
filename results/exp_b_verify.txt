@@ -1,0 +1,3 @@
+without failed 63 contract-only 2
+with failed 41 contract-only 1
+flips 31 contract-only 2
