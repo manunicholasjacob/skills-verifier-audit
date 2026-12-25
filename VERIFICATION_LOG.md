@@ -43,3 +43,26 @@ shell parsing of `then echo`; fixed, not a data error).
   rewards or contract recoverability.
 - Qin et al. numbers are taken from the abstract only; the manuscript cites only the qualitative finding.
 - DMLR has no LLM policy page; confirm on OpenReview at submission time.
+
+## Round 1 (25 Dec 2026)
+
+Changes of record, each computed twice (audit script, then `verify_numbers.py` re-tally or an independent parse;
+`results/verify_numbers_v1.1.txt`: 44 checks, 0 failed).
+
+| Number | Old | New | Pass 1 | Pass 2 |
+|---|---|---|---|---|
+| All-or-nothing | 80/86 | **79/86** (Wilson 84 to 96); 8 of 87 non-binary | coverage_analysis.py now reads helper scripts (tictoc score_outputs.py) | verify_numbers.py string parser over all verifier .py files: 79; robustness.py independent classifier: 79, agreement 86/86 |
+| Mechanical headline | 84/86 any class | **80/86 path or schema on executable code** | assertion_classes_v2.py (AST clean) | verify_numbers.py re-tally; hand check path 17/18, schema 6/8, completeness 5/8, numeric format 1/8 |
+| Numeric format, raw vs clean | 46 | 33 | assertion_classes_v2.py raw vs cleaned | reviewer's comment-and-docstring-only strip gave 38 (prints and assert messages not stripped there); consistent |
+| Tests | n/a | 295 of 584 test functions with a non-numeric mechanical pattern; median 50% (IQR 25 to 81); 5 verifiers with at most 1 test | assertion_classes_v2.py | verify_numbers.py (<=1 test count) |
+| File names in task text | deriver 38/45 | **file name 44/45 tasks (51/52 files); verbatim 37/45; deriver 38/45** | recoverability_v2.py | hand read of all 12 file-name-only matches; verify_numbers.py re-tally |
+| Mutation | 97% vs 65% (all types) | **content-level 33/35 (94%) vs 11/40 (28%); field-level undeclared 0/29; file-level 74/74 by construction** | robustness.py R5b | verify_numbers.py re-tally of per-trial records |
+| Failure-taxonomy bound | n/a | 6.4% vs 6.0% of trials outside verification, about 0.4 pp | make_numbers.py from v4 Table 11 shares x headline fail rates (66.1, 49.5) | verify_numbers.py recomputation; review's own arithmetic |
+| SkillsBench App. F.4 quote | n/a | "encode the exact file-format constraint the verifier inspects" | raw v4 HTML grep | section heading F.4 located in the same grep |
+| SkillsBench "structured packages of procedural knowledge" | n/a | abstract sentence | raw v4 HTML grep | |
+| Zhang and Long Sec. III-A, III-D, Sec. VI rec. 1 | n/a | as described | arXiv HTML v3 (WebFetch) | README of their repository (96% figure, 8,769 trials) |
+
+Not done this round (held): Experiment A (oracle mutation through real verifiers; needs Docker runs, heavy) and
+Experiment B (per-test CTRF reanalysis; needs the 181 MB HuggingFace download
+`benchflow/skillsbench-trajectories-apr2026`, which requires Manu's go-ahead). The paper now says we did not analyse
+the released per-test reports.

@@ -30,3 +30,21 @@ five queries and was not reachable; Google Scholar was not queried directly (no 
 Not a measurement of how much lift is contract recovery (no agent runs). The natural follow-up is to read per-test
 CTRF outcomes from the public trajectories (HuggingFace `benchflow/skillsbench-leaderboard`, large; not downloaded)
 and tag tests as contract or domain.
+
+## Round 1 update (25 Dec 2026)
+
+- **Li, Liu, Cheng, Lyu, Guan, "Verifier Pass Is Not Skill Use"** (NeurIPS 2026 workshop "Who Verifies the Agents?",
+  openreview.net/forum?id=ZuS4dBtlGa). Abstract names SkillsBench v1.1, controlled outcome mutations and mapping of
+  reward-relevant assertions to task, environment or skill, for qualifying verifiers as training data. Closest prior work
+  on mutation probing of SkillsBench verifiers. Cited in the intro and related work from the abstract only; **read the
+  full text before submission**.
+- **Zhang and Long v3, Sec. III-A** ("Grader Requirements Declared Only in Skills") measures lift from requirements the
+  task does not state, with controlled grader runs on 2 tasks; 96% of runs scored exactly 0 or 1; they recommend listing
+  verifier-enforced rules in the prompt and release prompt patches. Now described accurately and credited as precedent
+  for Rec. 2 (built-in skills confound) and Rec. 5.
+- Strict-grader audits added: Beirami et al. 2612.39507 (31% of valid solutions rejected over 20 benchmarks), Buchanan
+  et al. 2611.08417 (about 30% of Terminal-Bench 2.0), Dong et al. 2607.28367 (10.7% of FAIL verdicts false negatives);
+  SWE-Skills-Bench 2603.15401 (92 of 98 skills no significant effect). All checked on arXiv abstract pages.
+- Priority claim narrowed: "first to quantify, across all SkillsBench verifiers, the mechanical requirements they
+  enforce and how many of the files they check are named in the task instructions". The distinctive angle stated in
+  the paper: stated-contract compliance lift (this paper) vs undeclared-contract disclosure lift (Zhang and Long).

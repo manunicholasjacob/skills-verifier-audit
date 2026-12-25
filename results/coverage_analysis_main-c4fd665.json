@@ -1,8 +1,8 @@
 {
   "total_verifiers": 86,
-  "binary_reward": 80,
+  "binary_reward": 79,
   "partial_reward": 3,
-  "graded_reward": 3,
+  "graded_reward": 4,
   "assertion_classes": {
     "path": 71,
     "schema": 59,
@@ -875,7 +875,7 @@
       ],
       "n_output_paths": 1,
       "n_tests": 3,
-      "reward": "binary"
+      "reward": "graded"
     },
     {
       "task": "travel-planning",

@@ -34,9 +34,10 @@ def wilson_quadratic(k, n, z=1.959963984540054):
 def binary_by_hand(task_dir):
     sh_path = os.path.join(task_dir, "verifier", "test.sh")
     py_path = os.path.join(task_dir, "verifier", "test_outputs.py")
-    py = open(py_path, encoding="utf-8").read()
-    if "reward.txt" in py:
-        return False
+    vdir = os.path.dirname(py_path)
+    for f in os.listdir(vdir):
+        if f.endswith(".py") and "reward.txt" in open(os.path.join(vdir, f), encoding="utf-8").read():
+            return False
     sh = open(sh_path, encoding="utf-8").read() if os.path.exists(sh_path) else ""
     written = []
     for line in sh.splitlines():
@@ -101,6 +102,34 @@ def main(snap, res, label):
     content = [t for t in trials if t["mutation"] not in ("mut_missing", "mut_wrong_name")]
     check("content-level caught/applied", f"{sum(t['caught'] for t in content)}/{len(content)}",
           f"{macros['mutContentK']}/{macros['mutContentN']}")
+
+    # round-1 numbers, re-tallied from per-trial and per-path records
+    fileset = ("mut_missing", "mut_wrong_name")
+    fieldset = ("mut_drop_key", "mut_empty_cells", "mut_index_column", "mut_rename_column")
+    for arm, rows, tag in (("declared", dec, "Decl"), ("undeclared", und, "Undecl")):
+        c = [t for t in rows if t["mutation"] not in fileset]
+        check(f"content-level {arm}", f"{sum(t['caught'] for t in c)}/{len(c)}",
+              f"{macros['cont' + tag + 'K']}/{macros['cont' + tag + 'N']}")
+        fl = [t for t in rows if t["mutation"] in fieldset]
+        check(f"field-level {arm}", f"{sum(t['caught'] for t in fl)}/{len(fl)}",
+              f"{macros['field' + tag + 'K']}/{macros['field' + tag + 'N']}")
+    f = [t for t in trials if t["mutation"] in fileset]
+    check("file-level caught", f"{sum(t['caught'] for t in f)}/{len(f)}", f"{macros['fileK']}/{macros['fileN']}")
+    r2 = json.load(open(os.path.join(res, f"recoverability_v2_{label}.json")))
+    rows2 = r2["per_task"]
+    check("gold tasks / paths", f"{len(rows2)}/{sum(len(r['paths']) for r in rows2)}",
+          f"{macros['gTasks']}/{macros['gPaths']}")
+    for k, tag in (("basename", "Base"), ("verbatim", "Verb"), ("deriver", "Der")):
+        check(f"{k} tasks / paths",
+              f"{sum(all(p[k] for p in r['paths']) for r in rows2)}/{sum(p[k] for r in rows2 for p in r['paths'])}",
+              f"{macros['g' + tag + 'Tasks']}/{macros['g' + tag + 'Paths']}")
+    v2 = json.load(open(os.path.join(res, f"classes_v2_{label}.json")))
+    ps = sum(1 for t in v2["per_task"] if "path" in t["classes"] or "schema" in t["classes"])
+    check("path or schema (clean code)", ps, macros["cleanPathSchema"])
+    check("verifiers with <=1 test", sum(t["n_tests"] <= 1 for t in v2["per_task"]), macros["leOneTest"])
+    check("non-binary of 87", 87 - nbin, macros["nNonBinaryAll"])
+    check("bound no-skill pp", f"{66.1 * 0.097:.1f}", macros["boundNoSkill"])
+    check("bound skill pp", f"{49.5 * 0.122:.1f}", macros["boundSkill"])
 
     for stem in ("aon", "mech", "recFull", "recall", "mutAll", "mutDecl", "mutUndecl", "mutContent",
                  "clsPath", "clsSchema", "clsNumfmt", "clsComplete", "misread", "recExact", "recBroad"):

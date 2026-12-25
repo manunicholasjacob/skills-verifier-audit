@@ -96,9 +96,19 @@ def analyse(root: str, detail: bool = False) -> int:
         if os.path.exists(shpath):
             with open(shpath, "r", encoding="utf-8", errors="replace") as fh:
                 sh = fh.read()
+            vdir = os.path.join(tasks_dir, name, "verifier")
+            # a helper script that test.sh calls may write the reward itself
+            # (tictoc-unnecessary-abort-detection: score_outputs.py)
+            helper_writes = any(
+                f.endswith(".py") and f != "test_outputs.py" and f in sh and
+                "reward.txt" in open(os.path.join(vdir, f), encoding="utf-8", errors="replace").read()
+                for f in os.listdir(vdir))
             if RATIO_RE.search(sh) or "PERCENTAGE" in sh:
                 reward = "partial"
                 partial_tasks += 1
+            elif helper_writes:
+                reward = "graded"
+                graded_tasks += 1
             elif LITERAL_RE.search(sh):
                 reward = "binary"
                 binary_tasks += 1

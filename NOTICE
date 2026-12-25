@@ -1,2 +1,7 @@
-vendor/ files are copied unchanged from github.com/manunicholasjacob/skill-lift (MIT).
-SkillsBench task content is not redistributed here; it is fetched from its Apache-2.0 repository by tag.
+vendor/derive_contract.py and vendor/check_deliverable.py are copied unchanged from
+github.com/manunicholasjacob/skill-lift (MIT), track1-static/skills/output-contract/scripts/
+at commit 009f4ce8352cd4ba090f00835b2c652dca0025bb. The deriver was developed on the public
+SkillsBench tasks this repository audits.
+
+SkillsBench task content (Apache-2.0, github.com/benchflow-ai/skillsbench) is not redistributed
+here; scripts/run_all.sh fetches it by tag and checks it against the benchmark's own registry digests.

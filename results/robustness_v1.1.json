@@ -5,12 +5,12 @@
   "bootstrap_reps": 2000,
   "R1": {
     "all_or_nothing": {
-      "k": 80,
+      "k": 79,
       "n": 86,
-      "p": 0.9302,
+      "p": 0.9186,
       "wilson95": [
-        0.856,
-        0.9676
+        0.8414,
+        0.96
       ]
     },
     "any_mechanical": {
@@ -88,12 +88,12 @@
   },
   "R2": {
     "independent_binary": {
-      "k": 80,
+      "k": 79,
       "n": 86,
-      "p": 0.9302,
+      "p": 0.9186,
       "wilson95": [
-        0.856,
-        0.9676
+        0.8414,
+        0.96
       ]
     },
     "agreement_with_primary": "86/86",
@@ -127,6 +127,11 @@
         "task": "lab-unit-harmonization",
         "primary": "partial",
         "independent": "non-binary"
+      },
+      {
+        "task": "tictoc-unnecessary-abort-detection",
+        "primary": "graded",
+        "independent": "non-binary"
       }
     ]
   },
@@ -152,10 +157,10 @@
       "max_after_dropping_one_pattern": 50
     },
     "any_mechanical_if_one_class_removed": {
-      "complete": 84,
-      "numfmt": 81,
+      "path": 79,
       "schema": 82,
-      "path": 79
+      "complete": 84,
+      "numfmt": 81
     }
   },
   "R4": {
@@ -303,6 +308,120 @@
       0.2172,
       0.4
     ]
+  },
+  "R5b_content_by_arm": {
+    "declared": {
+      "content": {
+        "k": 33,
+        "n": 35,
+        "p": 0.9429,
+        "wilson95": [
+          0.8139,
+          0.9842
+        ],
+        "cluster_boot95": [
+          0.875,
+          1.0
+        ],
+        "n_tasks": 16
+      },
+      "file": {
+        "k": 32,
+        "n": 32
+      },
+      "by_type": {
+        "mut_drop_key": {
+          "caught": 13,
+          "applied": 13
+        },
+        "mut_empty_cells": {
+          "caught": 0,
+          "applied": 2
+        },
+        "mut_index_column": {
+          "caught": 2,
+          "applied": 2
+        },
+        "mut_key_drift": {
+          "caught": 14,
+          "applied": 14
+        },
+        "mut_missing": {
+          "caught": 16,
+          "applied": 16
+        },
+        "mut_rename_column": {
+          "caught": 2,
+          "applied": 2
+        },
+        "mut_scientific": {
+          "caught": 1,
+          "applied": 1
+        },
+        "mut_wrapper": {
+          "caught": 1,
+          "applied": 1
+        },
+        "mut_wrong_name": {
+          "caught": 16,
+          "applied": 16
+        }
+      }
+    },
+    "undeclared": {
+      "content": {
+        "k": 11,
+        "n": 40,
+        "p": 0.275,
+        "wilson95": [
+          0.1611,
+          0.4283
+        ],
+        "cluster_boot95": [
+          0.25,
+          0.3235
+        ],
+        "n_tasks": 11
+      },
+      "file": {
+        "k": 42,
+        "n": 42
+      },
+      "by_type": {
+        "mut_drop_key": {
+          "caught": 0,
+          "applied": 2
+        },
+        "mut_empty_cells": {
+          "caught": 0,
+          "applied": 9
+        },
+        "mut_index_column": {
+          "caught": 0,
+          "applied": 9
+        },
+        "mut_missing": {
+          "caught": 21,
+          "applied": 21
+        },
+        "mut_rename_column": {
+          "caught": 0,
+          "applied": 9
+        },
+        "mut_scientific": {
+          "caught": 9,
+          "applied": 9
+        },
+        "mut_wrapper": {
+          "caught": 2,
+          "applied": 2
+        },
+        "mut_wrong_name": {
+          "caught": 21,
+          "applied": 21
+        }
+      }
+    }
   },
   "R6": {
     "leave_one_mutation_type_out": {

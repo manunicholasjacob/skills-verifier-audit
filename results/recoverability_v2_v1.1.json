@@ -1,0 +1,784 @@
+{
+ "tasks": 45,
+ "paths": 52,
+ "tasks_all_verbatim": 37,
+ "paths_verbatim": 39,
+ "tasks_all_basename": 44,
+ "paths_basename": 51,
+ "tasks_all_deriver": 38,
+ "paths_deriver": 41,
+ "basename_misses": [
+  [
+   "flink-query",
+   [
+    "/app/workspace/target/LongestSessionPerJob-jar-with-dependencies.jar"
+   ]
+  ]
+ ],
+ "deriver_misses": [
+  [
+   "adaptive-cruise-control",
+   [
+    "/root/acc_report.md"
+   ]
+  ],
+  [
+   "adaptive-cruise-control",
+   [
+    "/root/acc_system.py"
+   ]
+  ],
+  [
+   "adaptive-cruise-control",
+   [
+    "/root/pid_controller.py"
+   ]
+  ],
+  [
+   "adaptive-cruise-control",
+   [
+    "/root/simulation_results.csv"
+   ]
+  ],
+  [
+   "adaptive-cruise-control",
+   [
+    "/root/tuning_results.yaml"
+   ]
+  ],
+  [
+   "dialogue-parser",
+   [
+    "/app/dialogue.dot",
+    "/root/dialogue.dot"
+   ]
+  ],
+  [
+   "flink-query",
+   [
+    "/app/workspace/target/LongestSessionPerJob-jar-with-dependencies.jar"
+   ]
+  ],
+  [
+   "mario-coin-counting",
+   [
+    "/root/counting_results.csv"
+   ]
+  ],
+  [
+   "offer-letter-generator",
+   [
+    "/root/offer_letter_filled.docx"
+   ]
+  ],
+  [
+   "powerlifting-coef-calc",
+   [
+    "/root/data/openipf.xlsx"
+   ]
+  ],
+  [
+   "simpo-code-reproduction",
+   [
+    "/root/loss.npz"
+   ]
+  ]
+ ],
+ "per_task": [
+  {
+   "task": "3d-scan-calc",
+   "paths": [
+    {
+     "file": "mass_report.json",
+     "alternatives": [
+      "/root/mass_report.json"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "adaptive-cruise-control",
+   "paths": [
+    {
+     "file": "acc_report.md",
+     "alternatives": [
+      "/root/acc_report.md"
+     ],
+     "verbatim": false,
+     "basename": true,
+     "deriver": false
+    },
+    {
+     "file": "acc_system.py",
+     "alternatives": [
+      "/root/acc_system.py"
+     ],
+     "verbatim": false,
+     "basename": true,
+     "deriver": false
+    },
+    {
+     "file": "pid_controller.py",
+     "alternatives": [
+      "/root/pid_controller.py"
+     ],
+     "verbatim": false,
+     "basename": true,
+     "deriver": false
+    },
+    {
+     "file": "simulation_results.csv",
+     "alternatives": [
+      "/root/simulation_results.csv"
+     ],
+     "verbatim": false,
+     "basename": true,
+     "deriver": false
+    },
+    {
+     "file": "tuning_results.yaml",
+     "alternatives": [
+      "/root/tuning_results.yaml"
+     ],
+     "verbatim": false,
+     "basename": true,
+     "deriver": false
+    }
+   ]
+  },
+  {
+   "task": "bike-rebalance",
+   "paths": [
+    {
+     "file": "report.json",
+     "alternatives": [
+      "/root/report.json"
+     ],
+     "verbatim": false,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "citation-check",
+   "paths": [
+    {
+     "file": "answer.json",
+     "alternatives": [
+      "/root/answer.json"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "court-form-filling",
+   "paths": [
+    {
+     "file": "sc100-filled.pdf",
+     "alternatives": [
+      "/root/sc100-filled.pdf"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "dapt-intrusion-detection",
+   "paths": [
+    {
+     "file": "network_stats.csv",
+     "alternatives": [
+      "/root/network_stats.csv"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "dialogue-parser",
+   "paths": [
+    {
+     "file": "dialogue.dot",
+     "alternatives": [
+      "/app/dialogue.dot",
+      "/root/dialogue.dot"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": false
+    },
+    {
+     "file": "dialogue.json",
+     "alternatives": [
+      "/app/dialogue.json",
+      "/root/dialogue.json"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "earthquake-phase-association",
+   "paths": [
+    {
+     "file": "results.csv",
+     "alternatives": [
+      "/root/results.csv"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "earthquake-plate-calculation",
+   "paths": [
+    {
+     "file": "answer.json",
+     "alternatives": [
+      "/root/answer.json"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "econ-detrending-correlation",
+   "paths": [
+    {
+     "file": "answer.txt",
+     "alternatives": [
+      "/root/answer.txt"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "edit-pdf",
+   "paths": [
+    {
+     "file": "output.pdf",
+     "alternatives": [
+      "/root/output/output.pdf"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "energy-ac-optimal-power-flow",
+   "paths": [
+    {
+     "file": "report.json",
+     "alternatives": [
+      "/root/report.json"
+     ],
+     "verbatim": false,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "energy-market-pricing",
+   "paths": [
+    {
+     "file": "report.json",
+     "alternatives": [
+      "/root/report.json"
+     ],
+     "verbatim": false,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "energy-unit-commitment",
+   "paths": [
+    {
+     "file": "report.json",
+     "alternatives": [
+      "/root/report.json"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "enterprise-information-search",
+   "paths": [
+    {
+     "file": "answer.json",
+     "alternatives": [
+      "/root/answer.json"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "exceltable-in-ppt",
+   "paths": [
+    {
+     "file": "results.pptx",
+     "alternatives": [
+      "/root/results.pptx"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "exoplanet-detection-period",
+   "paths": [
+    {
+     "file": "period.txt",
+     "alternatives": [
+      "/root/period.txt"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "financial-modeling-qa",
+   "paths": [
+    {
+     "file": "answer.txt",
+     "alternatives": [
+      "/root/answer.txt"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "flink-query",
+   "paths": [
+    {
+     "file": "longestsessionperjob-jar-with-dependencies.jar",
+     "alternatives": [
+      "/app/workspace/target/LongestSessionPerJob-jar-with-dependencies.jar"
+     ],
+     "verbatim": false,
+     "basename": false,
+     "deriver": false
+    }
+   ]
+  },
+  {
+   "task": "flood-risk-analysis",
+   "paths": [
+    {
+     "file": "flood_results.csv",
+     "alternatives": [
+      "/root/output/flood_results.csv"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "gravitational-wave-detection",
+   "paths": [
+    {
+     "file": "detection_results.csv",
+     "alternatives": [
+      "/root/detection_results.csv"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "grid-dispatch-operator",
+   "paths": [
+    {
+     "file": "report.json",
+     "alternatives": [
+      "/root/report.json"
+     ],
+     "verbatim": false,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "invoice-fraud-detection",
+   "paths": [
+    {
+     "file": "fraud_report.json",
+     "alternatives": [
+      "/root/fraud_report.json"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "jpg-ocr-stat",
+   "paths": [
+    {
+     "file": "stat_ocr.xlsx",
+     "alternatives": [
+      "/app/workspace/stat_ocr.xlsx"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "lab-unit-harmonization",
+   "paths": [
+    {
+     "file": "ckd_lab_data_harmonized.csv",
+     "alternatives": [
+      "/root/ckd_lab_data_harmonized.csv"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "lake-warming-attribution",
+   "paths": [
+    {
+     "file": "dominant_factor.csv",
+     "alternatives": [
+      "/root/output/dominant_factor.csv"
+     ],
+     "verbatim": false,
+     "basename": true,
+     "deriver": true
+    },
+    {
+     "file": "trend_result.csv",
+     "alternatives": [
+      "/root/output/trend_result.csv"
+     ],
+     "verbatim": false,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "latex-formula-extraction",
+   "paths": [
+    {
+     "file": "latex_formula_extraction.md",
+     "alternatives": [
+      "/root/latex_formula_extraction.md"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "llm-prefix-cache-replay",
+   "paths": [
+    {
+     "file": "report.json",
+     "alternatives": [
+      "/root/report.json"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "mario-coin-counting",
+   "paths": [
+    {
+     "file": "counting_results.csv",
+     "alternatives": [
+      "/root/counting_results.csv"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": false
+    }
+   ]
+  },
+  {
+   "task": "mars-clouds-clustering",
+   "paths": [
+    {
+     "file": "pareto_frontier.csv",
+     "alternatives": [
+      "/root/pareto_frontier.csv"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "offer-letter-generator",
+   "paths": [
+    {
+     "file": "offer_letter_filled.docx",
+     "alternatives": [
+      "/root/offer_letter_filled.docx"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": false
+    }
+   ]
+  },
+  {
+   "task": "paratransit-routing",
+   "paths": [
+    {
+     "file": "report.json",
+     "alternatives": [
+      "/root/report.json"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "pdf-excel-diff",
+   "paths": [
+    {
+     "file": "diff_report.json",
+     "alternatives": [
+      "/root/diff_report.json"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "powerlifting-coef-calc",
+   "paths": [
+    {
+     "file": "openipf.xlsx",
+     "alternatives": [
+      "/root/data/openipf.xlsx"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": false
+    }
+   ]
+  },
+  {
+   "task": "pptx-reference-formatting",
+   "paths": [
+    {
+     "file": "awesome-agent-papers_processed.pptx",
+     "alternatives": [
+      "/root/Awesome-Agent-Papers_processed.pptx"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "radar-vital-signs",
+   "paths": [
+    {
+     "file": "results.csv",
+     "alternatives": [
+      "/root/results.csv"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "reserves-at-risk-calc",
+   "paths": [
+    {
+     "file": "rar_result.xlsx",
+     "alternatives": [
+      "/root/output/rar_result.xlsx"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "sales-pivot-analysis",
+   "paths": [
+    {
+     "file": "demographic_analysis.xlsx",
+     "alternatives": [
+      "/root/demographic_analysis.xlsx"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "sec-financial-report",
+   "paths": [
+    {
+     "file": "answers.json",
+     "alternatives": [
+      "/root/answers.json"
+     ],
+     "verbatim": false,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "seismic-phase-picking",
+   "paths": [
+    {
+     "file": "results.csv",
+     "alternatives": [
+      "/root/results.csv"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "simpo-code-reproduction",
+   "paths": [
+    {
+     "file": "loss.npz",
+     "alternatives": [
+      "/root/loss.npz"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": false
+    },
+    {
+     "file": "python_info.txt",
+     "alternatives": [
+      "/root/python_info.txt"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "software-dependency-audit",
+   "paths": [
+    {
+     "file": "security_audit.csv",
+     "alternatives": [
+      "/root/security_audit.csv"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "threejs-to-obj",
+   "paths": [
+    {
+     "file": "object.obj",
+     "alternatives": [
+      "/root/output/object.obj"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "tictoc-unnecessary-abort-detection",
+   "paths": [
+    {
+     "file": "unnecessary_aborts.json",
+     "alternatives": [
+      "/root/unnecessary_aborts.json"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  },
+  {
+   "task": "travel-planning",
+   "paths": [
+    {
+     "file": "itinerary.json",
+     "alternatives": [
+      "/app/output/itinerary.json"
+     ],
+     "verbatim": true,
+     "basename": true,
+     "deriver": true
+    }
+   ]
+  }
+ ]
+}

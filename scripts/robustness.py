@@ -239,7 +239,10 @@ def main(snap, results, label):
         vd = os.path.join(tasks_dir, name, "verifier")
         sh = open(os.path.join(vd, "test.sh"), encoding="utf-8", errors="replace").read() \
             if os.path.exists(os.path.join(vd, "test.sh")) else ""
-        py = open(os.path.join(vd, "test_outputs.py"), encoding="utf-8", errors="replace").read()
+        # every Python file in the verifier, not only test_outputs.py, so a
+        # helper script that writes the reward is seen
+        py = "\n".join(open(os.path.join(vd, f), encoding="utf-8", errors="replace").read()
+                       for f in sorted(os.listdir(vd)) if f.endswith(".py"))
         ind = reward_type_independent(sh, py)
         indep_binary += ind == "binary"
         same = (ind == "binary") == (primary[name] == "binary")
@@ -317,6 +320,24 @@ def main(snap, results, label):
     # file-level mutations (missing, misnamed) are caught by construction once a
     # path is known; report the rate on content-level mutations alone
     content = [t for t in trials if t["mutation"] not in ("mut_missing", "mut_wrong_name")]
+    # content-level mutations by arm (round-1 review, M3): file-level
+    # mutations are caught by construction once the deriver has a path
+    by_arm = {}
+    for arm, rows in (("declared", dec), ("undeclared", und)):
+        c = [t for t in rows if t["mutation"] not in ("mut_missing", "mut_wrong_name")]
+        f = [t for t in rows if t["mutation"] in ("mut_missing", "mut_wrong_name")]
+        by_type = {}
+        for t in rows:
+            k, n_ = by_type.get(t["mutation"], (0, 0))
+            by_type[t["mutation"]] = (k + t["caught"], n_ + 1)
+        by_arm[arm] = {
+            "content": {**fmt(sum(t["caught"] for t in c), len(c)),
+                        "cluster_boot95": [round(x, 4) for x in cluster_boot(clusters_of(c))],
+                        "n_tasks": len(clusters_of(c))},
+            "file": {"k": sum(t["caught"] for t in f), "n": len(f)},
+            "by_type": {m: {"caught": v[0], "applied": v[1]} for m, v in sorted(by_type.items())},
+        }
+    out["R5b_content_by_arm"] = by_arm
     out["R6"] = {"leave_one_mutation_type_out": loo,
                  "min": min(loo.values()), "max": max(loo.values()),
                  "content_level_only": fmt(sum(t["caught"] for t in content), len(content))}

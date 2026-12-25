@@ -1,0 +1,1430 @@
+{
+ "n_verifiers": 86,
+ "class_counts_clean": {
+  "path": 71,
+  "schema": 58,
+  "numfmt": 33,
+  "complete": 36
+ },
+ "class_counts_raw": {
+  "path": 71,
+  "schema": 59,
+  "numfmt": 46,
+  "complete": 36
+ },
+ "any_mechanical_clean": 83,
+ "any_mechanical_clean_excl_numfmt": 81,
+ "verifiers_le1_test": 5,
+ "share_tests_mechanical_excl_numfmt": {
+  "median": 0.5,
+  "q1": 0.25,
+  "q3": 0.809
+ },
+ "total_tests": 584,
+ "tests_with_mechanical_excl_numfmt": 295,
+ "hand_check_sample": {
+  "path": [
+   {
+    "task": "pddl-tpp-planning",
+    "line": "assert os.path.exists(out)"
+   },
+   {
+    "task": "drone-planning-control",
+    "line": "if not (os.path.isfile(tpath) and os.path.isfile(cpath)):"
+   },
+   {
+    "task": "invoice-fraud-detection",
+    "line": "assert os.path.exists('/root/fraud_report.json')"
+   },
+   {
+    "task": "exceltable-in-ppt",
+    "line": "assert os.path.exists(RESULT_FILE)"
+   },
+   {
+    "task": "lean4-proof",
+    "line": "assert os.path.exists('/app/workspace/solution.lean')"
+   },
+   {
+    "task": "travel-planning",
+    "line": "assert os.path.exists(PLAN_PATH)"
+   },
+   {
+    "task": "dialogue-parser",
+    "line": "if os.path.exists(path):"
+   },
+   {
+    "task": "mario-coin-counting",
+    "line": "assert os.path.isfile(OUTPUT_FILE)"
+   }
+  ],
+  "schema": [
+   {
+    "task": "powerlifting-coef-calc",
+    "line": "expected_columns = ['Name', 'Sex', 'BodyweightKg', 'Best3SquatKg', 'Best3BenchKg', 'Best3DeadliftKg', 'TotalKg', 'Dots']"
+   },
+   {
+    "task": "energy-market-pricing",
+    "line": "assert 'base_case' in report"
+   },
+   {
+    "task": "python-scala-translation",
+    "line": "sys.exit(0 if results.get('passed', False) else 1)"
+   },
+   {
+    "task": "3d-scan-calc",
+    "line": "assert 'main_part_mass' in submission"
+   },
+   {
+    "task": "lake-warming-attribution",
+    "line": "p_val = float(row.get('p_value') or row.get('p-value'))"
+   },
+   {
+    "task": "manufacturing-equipment-maintenance",
+    "line": "assert 'run_id' in df.columns"
+   },
+   {
+    "task": "software-dependency-audit",
+    "line": "headers = reader.fieldnames"
+   },
+   {
+    "task": "syzkaller-ppdev-syzlang",
+    "line": "assert 'mask' in struct_body"
+   }
+  ],
+  "numfmt": [
+   {
+    "task": "debug-trl-grpo",
+    "line": "return round(reward, 4)"
+   },
+   {
+    "task": "glm-lake-mendota",
+    "line": "records.append({'datetime': date, 'depth': round(depth), 'temp_sim': float(t_val)})"
+   },
+   {
+    "task": "lab-unit-harmonization",
+    "line": "def test_format_two_decimals(self):"
+   },
+   {
+    "task": "pptx-reference-formatting",
+    "line": "tolerance = slide_width * 0.1"
+   },
+   {
+    "task": "shock-analysis-demand",
+    "line": "TOLERANCE = 0.01"
+   },
+   {
+    "task": "mars-clouds-clustering",
+    "line": "F1_TOLERANCE = 0.0001"
+   },
+   {
+    "task": "drone-planning-control",
+    "line": "out.append(tuple((round(float(x), 9) for x in v)))"
+   },
+   {
+    "task": "manufacturing-codebook-normalization",
+    "line": "return len({round(x, ndigits) for x in xs})"
+   }
+  ],
+  "complete": [
+   {
+    "task": "glm-lake-mendota",
+    "line": "if len(merged) == 0:"
+   },
+   {
+    "task": "jpg-ocr-stat",
+    "line": "assert len(actual_sheets) == 1"
+   },
+   {
+    "task": "organize-messy-files",
+    "line": "assert len(actual_names) == EXPECTED_TOTAL_FILES"
+   },
+   {
+    "task": "manufacturing-fjsp-optimization",
+    "line": "assert len(sched) == len(expected)"
+   },
+   {
+    "task": "pptx-reference-formatting",
+    "line": "assert len(title_infos) == 1"
+   },
+   {
+    "task": "dynamic-object-aware-egomotion",
+    "line": "assert len(parts) == 2"
+   },
+   {
+    "task": "hvac-control",
+    "line": "if len(temperatures) == 0:"
+   },
+   {
+    "task": "mars-clouds-clustering",
+    "line": "assert len(missing) == 0"
+   }
+  ]
+ },
+ "per_task": [
+  {
+   "task": "3d-scan-calc",
+   "classes": [
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "n_tests": 2,
+   "tests_with_mechanical": 2,
+   "tests_with_mechanical_excl_numfmt": 2
+  },
+  {
+   "task": "ada-bathroom-plan-repair",
+   "classes": [
+    "complete",
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "complete",
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "n_tests": 6,
+   "tests_with_mechanical": 5,
+   "tests_with_mechanical_excl_numfmt": 5
+  },
+  {
+   "task": "adaptive-cruise-control",
+   "classes": [
+    "complete",
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "complete",
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "n_tests": 12,
+   "tests_with_mechanical": 10,
+   "tests_with_mechanical_excl_numfmt": 10
+  },
+  {
+   "task": "azure-bgp-oscillation-route-leak",
+   "classes": [
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "path",
+    "schema"
+   ],
+   "n_tests": 4,
+   "tests_with_mechanical": 4,
+   "tests_with_mechanical_excl_numfmt": 4
+  },
+  {
+   "task": "bike-rebalance",
+   "classes": [
+    "complete",
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "complete",
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "n_tests": 20,
+   "tests_with_mechanical": 8,
+   "tests_with_mechanical_excl_numfmt": 8
+  },
+  {
+   "task": "citation-check",
+   "classes": [
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "path",
+    "schema"
+   ],
+   "n_tests": 9,
+   "tests_with_mechanical": 8,
+   "tests_with_mechanical_excl_numfmt": 8
+  },
+  {
+   "task": "civ6-adjacency-optimizer",
+   "classes": [
+    "complete",
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "complete",
+    "path",
+    "schema"
+   ],
+   "n_tests": 10,
+   "tests_with_mechanical": 6,
+   "tests_with_mechanical_excl_numfmt": 6
+  },
+  {
+   "task": "court-form-filling",
+   "classes": [
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "path",
+    "schema"
+   ],
+   "n_tests": 5,
+   "tests_with_mechanical": 3,
+   "tests_with_mechanical_excl_numfmt": 3
+  },
+  {
+   "task": "crystallographic-wyckoff-position-analysis",
+   "classes": [
+    "numfmt"
+   ],
+   "raw_classes": [
+    "numfmt"
+   ],
+   "n_tests": 0,
+   "tests_with_mechanical": 0,
+   "tests_with_mechanical_excl_numfmt": 0
+  },
+  {
+   "task": "dapt-intrusion-detection",
+   "classes": [
+    "numfmt",
+    "schema"
+   ],
+   "raw_classes": [
+    "numfmt",
+    "schema"
+   ],
+   "n_tests": 14,
+   "tests_with_mechanical": 14,
+   "tests_with_mechanical_excl_numfmt": 14
+  },
+  {
+   "task": "data-to-d3",
+   "classes": [
+    "complete",
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "complete",
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "n_tests": 10,
+   "tests_with_mechanical": 8,
+   "tests_with_mechanical_excl_numfmt": 8
+  },
+  {
+   "task": "debug-trl-grpo",
+   "classes": [
+    "numfmt",
+    "path"
+   ],
+   "raw_classes": [
+    "numfmt",
+    "path"
+   ],
+   "n_tests": 12,
+   "tests_with_mechanical": 1,
+   "tests_with_mechanical_excl_numfmt": 1
+  },
+  {
+   "task": "dialogue-parser",
+   "classes": [
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "path",
+    "schema"
+   ],
+   "n_tests": 6,
+   "tests_with_mechanical": 6,
+   "tests_with_mechanical_excl_numfmt": 6
+  },
+  {
+   "task": "drone-planning-control",
+   "classes": [
+    "complete",
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "complete",
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "n_tests": 5,
+   "tests_with_mechanical": 2,
+   "tests_with_mechanical_excl_numfmt": 2
+  },
+  {
+   "task": "dynamic-object-aware-egomotion",
+   "classes": [
+    "complete",
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "complete",
+    "path",
+    "schema"
+   ],
+   "n_tests": 11,
+   "tests_with_mechanical": 8,
+   "tests_with_mechanical_excl_numfmt": 8
+  },
+  {
+   "task": "earthquake-phase-association",
+   "classes": [],
+   "raw_classes": [],
+   "n_tests": 1,
+   "tests_with_mechanical": 0,
+   "tests_with_mechanical_excl_numfmt": 0
+  },
+  {
+   "task": "earthquake-plate-calculation",
+   "classes": [
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "n_tests": 8,
+   "tests_with_mechanical": 7,
+   "tests_with_mechanical_excl_numfmt": 7
+  },
+  {
+   "task": "econ-detrending-correlation",
+   "classes": [
+    "numfmt",
+    "path"
+   ],
+   "raw_classes": [
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "n_tests": 4,
+   "tests_with_mechanical": 2,
+   "tests_with_mechanical_excl_numfmt": 0
+  },
+  {
+   "task": "edit-pdf",
+   "classes": [
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "n_tests": 9,
+   "tests_with_mechanical": 2,
+   "tests_with_mechanical_excl_numfmt": 2
+  },
+  {
+   "task": "energy-ac-optimal-power-flow",
+   "classes": [
+    "complete",
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "complete",
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "n_tests": 24,
+   "tests_with_mechanical": 12,
+   "tests_with_mechanical_excl_numfmt": 11
+  },
+  {
+   "task": "energy-market-pricing",
+   "classes": [
+    "complete",
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "complete",
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "n_tests": 4,
+   "tests_with_mechanical": 2,
+   "tests_with_mechanical_excl_numfmt": 1
+  },
+  {
+   "task": "energy-unit-commitment",
+   "classes": [
+    "complete",
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "complete",
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "n_tests": 14,
+   "tests_with_mechanical": 0,
+   "tests_with_mechanical_excl_numfmt": 0
+  },
+  {
+   "task": "enterprise-information-search",
+   "classes": [
+    "complete",
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "complete",
+    "path",
+    "schema"
+   ],
+   "n_tests": 3,
+   "tests_with_mechanical": 3,
+   "tests_with_mechanical_excl_numfmt": 3
+  },
+  {
+   "task": "exam-block-sequencing",
+   "classes": [
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "n_tests": 3,
+   "tests_with_mechanical": 1,
+   "tests_with_mechanical_excl_numfmt": 1
+  },
+  {
+   "task": "exceltable-in-ppt",
+   "classes": [
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "n_tests": 8,
+   "tests_with_mechanical": 7,
+   "tests_with_mechanical_excl_numfmt": 7
+  },
+  {
+   "task": "exoplanet-detection-period",
+   "classes": [
+    "numfmt",
+    "path"
+   ],
+   "raw_classes": [
+    "numfmt",
+    "path"
+   ],
+   "n_tests": 4,
+   "tests_with_mechanical": 2,
+   "tests_with_mechanical_excl_numfmt": 0
+  },
+  {
+   "task": "financial-modeling-qa",
+   "classes": [
+    "path"
+   ],
+   "raw_classes": [
+    "numfmt",
+    "path"
+   ],
+   "n_tests": 4,
+   "tests_with_mechanical": 2,
+   "tests_with_mechanical_excl_numfmt": 2
+  },
+  {
+   "task": "fix-build-agentops",
+   "classes": [
+    "path"
+   ],
+   "raw_classes": [
+    "path"
+   ],
+   "n_tests": 3,
+   "tests_with_mechanical": 2,
+   "tests_with_mechanical_excl_numfmt": 2
+  },
+  {
+   "task": "fix-build-google-auto",
+   "classes": [
+    "path"
+   ],
+   "raw_classes": [
+    "path"
+   ],
+   "n_tests": 3,
+   "tests_with_mechanical": 2,
+   "tests_with_mechanical_excl_numfmt": 2
+  },
+  {
+   "task": "fix-druid-loophole-cve",
+   "classes": [
+    "complete",
+    "path"
+   ],
+   "raw_classes": [
+    "complete",
+    "path"
+   ],
+   "n_tests": 4,
+   "tests_with_mechanical": 3,
+   "tests_with_mechanical_excl_numfmt": 3
+  },
+  {
+   "task": "fix-erlang-ssh-cve",
+   "classes": [
+    "path"
+   ],
+   "raw_classes": [
+    "path"
+   ],
+   "n_tests": 3,
+   "tests_with_mechanical": 1,
+   "tests_with_mechanical_excl_numfmt": 1
+  },
+  {
+   "task": "fix-visual-stability",
+   "classes": [],
+   "raw_classes": [],
+   "n_tests": 6,
+   "tests_with_mechanical": 0,
+   "tests_with_mechanical_excl_numfmt": 0
+  },
+  {
+   "task": "flink-query",
+   "classes": [
+    "path"
+   ],
+   "raw_classes": [
+    "path"
+   ],
+   "n_tests": 3,
+   "tests_with_mechanical": 2,
+   "tests_with_mechanical_excl_numfmt": 2
+  },
+  {
+   "task": "flood-risk-analysis",
+   "classes": [
+    "path"
+   ],
+   "raw_classes": [
+    "path"
+   ],
+   "n_tests": 2,
+   "tests_with_mechanical": 1,
+   "tests_with_mechanical_excl_numfmt": 1
+  },
+  {
+   "task": "glm-lake-mendota",
+   "classes": [
+    "complete",
+    "numfmt",
+    "path"
+   ],
+   "raw_classes": [
+    "complete",
+    "numfmt",
+    "path"
+   ],
+   "n_tests": 3,
+   "tests_with_mechanical": 1,
+   "tests_with_mechanical_excl_numfmt": 1
+  },
+  {
+   "task": "gravitational-wave-detection",
+   "classes": [
+    "complete",
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "complete",
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "n_tests": 9,
+   "tests_with_mechanical": 8,
+   "tests_with_mechanical_excl_numfmt": 8
+  },
+  {
+   "task": "grid-dispatch-operator",
+   "classes": [
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "n_tests": 6,
+   "tests_with_mechanical": 3,
+   "tests_with_mechanical_excl_numfmt": 1
+  },
+  {
+   "task": "hvac-control",
+   "classes": [
+    "complete",
+    "schema"
+   ],
+   "raw_classes": [
+    "complete",
+    "numfmt",
+    "schema"
+   ],
+   "n_tests": 7,
+   "tests_with_mechanical": 5,
+   "tests_with_mechanical_excl_numfmt": 5
+  },
+  {
+   "task": "invoice-fraud-detection",
+   "classes": [
+    "complete",
+    "path"
+   ],
+   "raw_classes": [
+    "complete",
+    "path"
+   ],
+   "n_tests": 2,
+   "tests_with_mechanical": 2,
+   "tests_with_mechanical_excl_numfmt": 2
+  },
+  {
+   "task": "jax-computing-basics",
+   "classes": [
+    "complete",
+    "path"
+   ],
+   "raw_classes": [
+    "complete",
+    "numfmt",
+    "path"
+   ],
+   "n_tests": 5,
+   "tests_with_mechanical": 3,
+   "tests_with_mechanical_excl_numfmt": 3
+  },
+  {
+   "task": "jpg-ocr-stat",
+   "classes": [
+    "complete",
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "complete",
+    "path",
+    "schema"
+   ],
+   "n_tests": 1,
+   "tests_with_mechanical": 1,
+   "tests_with_mechanical_excl_numfmt": 1
+  },
+  {
+   "task": "lab-unit-harmonization",
+   "classes": [
+    "complete",
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "complete",
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "n_tests": 8,
+   "tests_with_mechanical": 8,
+   "tests_with_mechanical_excl_numfmt": 8
+  },
+  {
+   "task": "lake-warming-attribution",
+   "classes": [
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "path",
+    "schema"
+   ],
+   "n_tests": 2,
+   "tests_with_mechanical": 2,
+   "tests_with_mechanical_excl_numfmt": 2
+  },
+  {
+   "task": "latex-formula-extraction",
+   "classes": [
+    "complete",
+    "path"
+   ],
+   "raw_classes": [
+    "complete",
+    "path"
+   ],
+   "n_tests": 7,
+   "tests_with_mechanical": 4,
+   "tests_with_mechanical_excl_numfmt": 4
+  },
+  {
+   "task": "lean4-proof",
+   "classes": [
+    "path"
+   ],
+   "raw_classes": [
+    "path"
+   ],
+   "n_tests": 4,
+   "tests_with_mechanical": 3,
+   "tests_with_mechanical_excl_numfmt": 3
+  },
+  {
+   "task": "llm-prefix-cache-replay",
+   "classes": [
+    "path"
+   ],
+   "raw_classes": [
+    "path"
+   ],
+   "n_tests": 6,
+   "tests_with_mechanical": 0,
+   "tests_with_mechanical_excl_numfmt": 0
+  },
+  {
+   "task": "manufacturing-codebook-normalization",
+   "classes": [
+    "complete",
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "complete",
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "n_tests": 16,
+   "tests_with_mechanical": 13,
+   "tests_with_mechanical_excl_numfmt": 13
+  },
+  {
+   "task": "manufacturing-equipment-maintenance",
+   "classes": [
+    "complete",
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "complete",
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "n_tests": 7,
+   "tests_with_mechanical": 5,
+   "tests_with_mechanical_excl_numfmt": 5
+  },
+  {
+   "task": "manufacturing-fjsp-optimization",
+   "classes": [
+    "complete",
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "complete",
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "n_tests": 15,
+   "tests_with_mechanical": 4,
+   "tests_with_mechanical_excl_numfmt": 4
+  },
+  {
+   "task": "mario-coin-counting",
+   "classes": [
+    "complete",
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "complete",
+    "path",
+    "schema"
+   ],
+   "n_tests": 3,
+   "tests_with_mechanical": 1,
+   "tests_with_mechanical_excl_numfmt": 1
+  },
+  {
+   "task": "mars-clouds-clustering",
+   "classes": [
+    "complete",
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "complete",
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "n_tests": 8,
+   "tests_with_mechanical": 4,
+   "tests_with_mechanical_excl_numfmt": 3
+  },
+  {
+   "task": "multilingual-video-dubbing",
+   "classes": [
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "n_tests": 8,
+   "tests_with_mechanical": 2,
+   "tests_with_mechanical_excl_numfmt": 2
+  },
+  {
+   "task": "offer-letter-generator",
+   "classes": [
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "path",
+    "schema"
+   ],
+   "n_tests": 4,
+   "tests_with_mechanical": 2,
+   "tests_with_mechanical_excl_numfmt": 2
+  },
+  {
+   "task": "organize-messy-files",
+   "classes": [
+    "complete",
+    "schema"
+   ],
+   "raw_classes": [
+    "complete",
+    "schema"
+   ],
+   "n_tests": 6,
+   "tests_with_mechanical": 1,
+   "tests_with_mechanical_excl_numfmt": 1
+  },
+  {
+   "task": "paper-anonymizer",
+   "classes": [],
+   "raw_classes": [
+    "numfmt"
+   ],
+   "n_tests": 6,
+   "tests_with_mechanical": 0,
+   "tests_with_mechanical_excl_numfmt": 0
+  },
+  {
+   "task": "parallel-tfidf-search",
+   "classes": [
+    "complete"
+   ],
+   "raw_classes": [
+    "complete",
+    "numfmt"
+   ],
+   "n_tests": 5,
+   "tests_with_mechanical": 1,
+   "tests_with_mechanical_excl_numfmt": 1
+  },
+  {
+   "task": "paratransit-routing",
+   "classes": [
+    "complete",
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "complete",
+    "path",
+    "schema"
+   ],
+   "n_tests": 7,
+   "tests_with_mechanical": 2,
+   "tests_with_mechanical_excl_numfmt": 2
+  },
+  {
+   "task": "pddl-airport-planning",
+   "classes": [
+    "path"
+   ],
+   "raw_classes": [
+    "numfmt",
+    "path"
+   ],
+   "n_tests": 2,
+   "tests_with_mechanical": 1,
+   "tests_with_mechanical_excl_numfmt": 1
+  },
+  {
+   "task": "pddl-tpp-planning",
+   "classes": [
+    "path"
+   ],
+   "raw_classes": [
+    "numfmt",
+    "path"
+   ],
+   "n_tests": 2,
+   "tests_with_mechanical": 1,
+   "tests_with_mechanical_excl_numfmt": 1
+  },
+  {
+   "task": "pdf-excel-diff",
+   "classes": [
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "path",
+    "schema"
+   ],
+   "n_tests": 11,
+   "tests_with_mechanical": 5,
+   "tests_with_mechanical_excl_numfmt": 5
+  },
+  {
+   "task": "powerlifting-coef-calc",
+   "classes": [
+    "numfmt",
+    "schema"
+   ],
+   "raw_classes": [
+    "numfmt",
+    "schema"
+   ],
+   "n_tests": 11,
+   "tests_with_mechanical": 4,
+   "tests_with_mechanical_excl_numfmt": 1
+  },
+  {
+   "task": "pptx-reference-formatting",
+   "classes": [
+    "complete",
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "complete",
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "n_tests": 12,
+   "tests_with_mechanical": 8,
+   "tests_with_mechanical_excl_numfmt": 8
+  },
+  {
+   "task": "protein-expression-analysis",
+   "classes": [
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "path",
+    "schema"
+   ],
+   "n_tests": 6,
+   "tests_with_mechanical": 2,
+   "tests_with_mechanical_excl_numfmt": 2
+  },
+  {
+   "task": "python-scala-translation",
+   "classes": [
+    "schema"
+   ],
+   "raw_classes": [
+    "schema"
+   ],
+   "n_tests": 0,
+   "tests_with_mechanical": 0,
+   "tests_with_mechanical_excl_numfmt": 0
+  },
+  {
+   "task": "quantum-numerical-simulation",
+   "classes": [
+    "complete",
+    "numfmt",
+    "path"
+   ],
+   "raw_classes": [
+    "complete",
+    "numfmt",
+    "path"
+   ],
+   "n_tests": 7,
+   "tests_with_mechanical": 4,
+   "tests_with_mechanical_excl_numfmt": 3
+  },
+  {
+   "task": "r2r-mpc-control",
+   "classes": [
+    "complete",
+    "schema"
+   ],
+   "raw_classes": [
+    "complete",
+    "numfmt",
+    "schema"
+   ],
+   "n_tests": 6,
+   "tests_with_mechanical": 3,
+   "tests_with_mechanical_excl_numfmt": 3
+  },
+  {
+   "task": "radar-vital-signs",
+   "classes": [
+    "numfmt",
+    "schema"
+   ],
+   "raw_classes": [
+    "numfmt",
+    "schema"
+   ],
+   "n_tests": 5,
+   "tests_with_mechanical": 3,
+   "tests_with_mechanical_excl_numfmt": 1
+  },
+  {
+   "task": "react-performance-debugging",
+   "classes": [
+    "schema"
+   ],
+   "raw_classes": [
+    "schema"
+   ],
+   "n_tests": 11,
+   "tests_with_mechanical": 3,
+   "tests_with_mechanical_excl_numfmt": 3
+  },
+  {
+   "task": "reserves-at-risk-calc",
+   "classes": [
+    "complete",
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "complete",
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "n_tests": 5,
+   "tests_with_mechanical": 5,
+   "tests_with_mechanical_excl_numfmt": 5
+  },
+  {
+   "task": "sales-pivot-analysis",
+   "classes": [
+    "schema"
+   ],
+   "raw_classes": [
+    "schema"
+   ],
+   "n_tests": 10,
+   "tests_with_mechanical": 2,
+   "tests_with_mechanical_excl_numfmt": 2
+  },
+  {
+   "task": "sec-financial-report",
+   "classes": [
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "path",
+    "schema"
+   ],
+   "n_tests": 2,
+   "tests_with_mechanical": 2,
+   "tests_with_mechanical_excl_numfmt": 2
+  },
+  {
+   "task": "seismic-phase-picking",
+   "classes": [
+    "numfmt"
+   ],
+   "raw_classes": [
+    "numfmt"
+   ],
+   "n_tests": 2,
+   "tests_with_mechanical": 0,
+   "tests_with_mechanical_excl_numfmt": 0
+  },
+  {
+   "task": "shock-analysis-demand",
+   "classes": [
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "n_tests": 5,
+   "tests_with_mechanical": 4,
+   "tests_with_mechanical_excl_numfmt": 3
+  },
+  {
+   "task": "shock-analysis-supply",
+   "classes": [
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "n_tests": 9,
+   "tests_with_mechanical": 1,
+   "tests_with_mechanical_excl_numfmt": 1
+  },
+  {
+   "task": "simpo-code-reproduction",
+   "classes": [
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "path",
+    "schema"
+   ],
+   "n_tests": 1,
+   "tests_with_mechanical": 1,
+   "tests_with_mechanical_excl_numfmt": 1
+  },
+  {
+   "task": "software-dependency-audit",
+   "classes": [
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "path",
+    "schema"
+   ],
+   "n_tests": 4,
+   "tests_with_mechanical": 2,
+   "tests_with_mechanical_excl_numfmt": 2
+  },
+  {
+   "task": "spring-boot-jakarta-migration",
+   "classes": [
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "path",
+    "schema"
+   ],
+   "n_tests": 10,
+   "tests_with_mechanical": 5,
+   "tests_with_mechanical_excl_numfmt": 5
+  },
+  {
+   "task": "suricata-custom-exfil",
+   "classes": [
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "path",
+    "schema"
+   ],
+   "n_tests": 12,
+   "tests_with_mechanical": 2,
+   "tests_with_mechanical_excl_numfmt": 2
+  },
+  {
+   "task": "syzkaller-ppdev-syzlang",
+   "classes": [
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "path",
+    "schema"
+   ],
+   "n_tests": 7,
+   "tests_with_mechanical": 3,
+   "tests_with_mechanical_excl_numfmt": 3
+  },
+  {
+   "task": "threejs-structure-parser",
+   "classes": [
+    "complete",
+    "path"
+   ],
+   "raw_classes": [
+    "complete",
+    "path"
+   ],
+   "n_tests": 3,
+   "tests_with_mechanical": 3,
+   "tests_with_mechanical_excl_numfmt": 3
+  },
+  {
+   "task": "threejs-to-obj",
+   "classes": [
+    "path"
+   ],
+   "raw_classes": [
+    "path"
+   ],
+   "n_tests": 3,
+   "tests_with_mechanical": 2,
+   "tests_with_mechanical_excl_numfmt": 2
+  },
+  {
+   "task": "tictoc-unnecessary-abort-detection",
+   "classes": [
+    "complete",
+    "path"
+   ],
+   "raw_classes": [
+    "complete",
+    "path"
+   ],
+   "n_tests": 3,
+   "tests_with_mechanical": 2,
+   "tests_with_mechanical_excl_numfmt": 2
+  },
+  {
+   "task": "travel-planning",
+   "classes": [
+    "complete",
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "complete",
+    "path",
+    "schema"
+   ],
+   "n_tests": 10,
+   "tests_with_mechanical": 10,
+   "tests_with_mechanical_excl_numfmt": 10
+  },
+  {
+   "task": "video-silence-remover",
+   "classes": [
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "n_tests": 9,
+   "tests_with_mechanical": 4,
+   "tests_with_mechanical_excl_numfmt": 2
+  },
+  {
+   "task": "weighted-gdp-calc",
+   "classes": [
+    "complete",
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "complete",
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "n_tests": 27,
+   "tests_with_mechanical": 18,
+   "tests_with_mechanical_excl_numfmt": 18
+  },
+  {
+   "task": "xlsx-recover-data",
+   "classes": [
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "raw_classes": [
+    "numfmt",
+    "path",
+    "schema"
+   ],
+   "n_tests": 8,
+   "tests_with_mechanical": 3,
+   "tests_with_mechanical_excl_numfmt": 2
+  }
+ ]
+}

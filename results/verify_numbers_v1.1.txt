@@ -1,6 +1,6 @@
 OK   tasks in snapshot                            independent=87           reported=87
 OK   pytest verifiers                             independent=86           reported=86
-OK   all-or-nothing verifiers                     independent=80           reported=80
+OK   all-or-nothing verifiers                     independent=79           reported=79
 OK   tasks with asserted outputs                  independent=45           reported=45
 OK   fully recovered                              independent=38           reported=38
 OK   no literal output path                       independent=41           reported=41
@@ -13,7 +13,21 @@ OK   declared caught/applied                      independent=65/67        repor
 OK   undeclared caught/applied                    independent=53/82        reported=53/82
 OK   tasks in mutation study                      independent=37           reported=37
 OK   content-level caught/applied                 independent=44/75        reported=44/75
-OK   aon pct / Wilson                             independent=93 [86,97]   reported=93 [86,97]
+OK   content-level declared                       independent=33/35        reported=33/35
+OK   field-level declared                         independent=17/19        reported=17/19
+OK   content-level undeclared                     independent=11/40        reported=11/40
+OK   field-level undeclared                       independent=0/29         reported=0/29
+OK   file-level caught                            independent=74/74        reported=74/74
+OK   gold tasks / paths                           independent=45/52        reported=45/52
+OK   basename tasks / paths                       independent=44/51        reported=44/51
+OK   verbatim tasks / paths                       independent=37/39        reported=37/39
+OK   deriver tasks / paths                        independent=38/41        reported=38/41
+OK   path or schema (clean code)                  independent=80           reported=80
+OK   verifiers with <=1 test                      independent=5            reported=5
+OK   non-binary of 87                             independent=8            reported=8
+OK   bound no-skill pp                            independent=6.4          reported=6.4
+OK   bound skill pp                               independent=6.0          reported=6.0
+OK   aon pct / Wilson                             independent=92 [84,96]   reported=92 [84,96]
 OK   mech pct / Wilson                            independent=98 [92,99]   reported=98 [92,99]
 OK   recFull pct / Wilson                         independent=84 [71,92]   reported=84 [71,92]
 OK   recall pct / Wilson                          independent=74 [61,83]   reported=74 [61,83]
