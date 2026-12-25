@@ -1,0 +1,4 @@
+failed trials 104 {'bug': 15, 'content': 82, 'nan': 2, 'form': 5}
+bug by arm {'without': 8, 'with': 7}
+flips 31 {'bug': 1, 'content': 24, 'nan': 2, 'form': 4}
+reverse 6 {'bug': 0, 'content': 6, 'nan': 0, 'form': 0}

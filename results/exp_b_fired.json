@@ -1,0 +1,2385 @@
+[
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "3d-scan-calc__388803da",
+  "task": "3d-scan-calc",
+  "test": "TestOutputs::test_values_correct",
+  "statement": "assert math.isclose(actual_mass, expected_mass, rel_tol=0.001), f\"Mass mismatch. Expected ~{expected_mass:.2f}, got {actual_mass:.2f}\"",
+  "error": [
+   "AssertionError: Mass mismatch. Expected ~34648.04, got 34.65",
+   "assert False",
+   "+  where False = <built-in function isclose>(34.65, 34648.04123490179, rel_tol=0.001)",
+   "+    where <built-in function isclose> = math.isclose"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "adaptive-cruise-control__d151d316",
+  "task": "adaptive-cruise-control",
+  "test": "TestAntiCheat::test_anti_cheat",
+  "statement": "assert ttc_val == '' or pd.isna(ttc_val), \\",
+  "error": [
+   "AssertionError: TTC should be empty when not approaching at t=32.0",
+   "assert (inf == '' or False)",
+   "+  where False = <function isna at 0x77706a693a60>(inf)",
+   "+    where <function isna at 0x77706a693a60> = <module 'pandas' from '/usr/local/lib/python3.12/dist-packages/pandas/__init__.py'>.isna"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "azure-bgp-oscillation-route-leak__abe27d86",
+  "task": "azure-bgp-oscillation-route-leak",
+  "test": "TestDetection::test_output_structure",
+  "statement": "assert OUTPUT_FILE.exists(), f\"Output file {OUTPUT_FILE} does not exist\"",
+  "error": [
+   "AssertionError: Output file /app/output/oscillation_report.json does not exist",
+   "assert False",
+   "+  where False = exists()",
+   "+    where exists = PosixPath('/app/output/oscillation_report.json').exists"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "azure-bgp-oscillation-route-leak__abe27d86",
+  "task": "azure-bgp-oscillation-route-leak",
+  "test": "TestDetection::test_oscillation_detected",
+  "statement": "assert OUTPUT_FILE.exists(), f\"Output file {OUTPUT_FILE} does not exist\"",
+  "error": [
+   "AssertionError: Output file /app/output/oscillation_report.json does not exist",
+   "assert False",
+   "+  where False = exists()",
+   "+    where exists = PosixPath('/app/output/oscillation_report.json').exists"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "azure-bgp-oscillation-route-leak__abe27d86",
+  "task": "azure-bgp-oscillation-route-leak",
+  "test": "TestDetection::test_route_leak_detected",
+  "statement": "assert OUTPUT_FILE.exists(), f\"Output file {OUTPUT_FILE} does not exist\"",
+  "error": [
+   "AssertionError: Output file /app/output/oscillation_report.json does not exist",
+   "assert False",
+   "+  where False = exists()",
+   "+    where exists = PosixPath('/app/output/oscillation_report.json').exists"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "azure-bgp-oscillation-route-leak__abe27d86",
+  "task": "azure-bgp-oscillation-route-leak",
+  "test": "TestSolutionEvaluation::test_solution_classification",
+  "statement": "assert OUTPUT_FILE.exists(), f\"Output file {OUTPUT_FILE} does not exist\"",
+  "error": [
+   "AssertionError: Output file /app/output/oscillation_report.json does not exist",
+   "assert False",
+   "+  where False = exists()",
+   "+    where exists = PosixPath('/app/output/oscillation_report.json').exists"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "data-to-d3__4445695e",
+  "task": "data-to-d3",
+  "test": "test_bubble_chart_rendering",
+  "statement": "assert svg.count() > 0, \"No SVG element found - visualization may not be rendering\"",
+  "error": [
+   "AssertionError: No SVG element found - visualization may not be rendering",
+   "assert 0 > 0",
+   "+  where 0 = count()",
+   "+    where count = <Locator frame=<Frame name= url='http://localhost:8765/index.html'> selector='svg'>.count"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "data-to-d3__4445695e",
+  "task": "data-to-d3",
+  "test": "test_data_table",
+  "statement": "raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None",
+  "error": [
+   "playwright._impl._errors.TimeoutError: Locator.bounding_box: Timeout 30000ms exceeded.",
+   "Call log:",
+   "- waiting for locator(\"svg\").first"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "data-to-d3__4445695e",
+  "task": "data-to-d3",
+  "test": "test_tooltips_non_etf_and_etf",
+  "statement": "assert non_etf_label is not None, \"Could not find a non-ETF ticker label to hover\"",
+  "error": [
+   "AssertionError: Could not find a non-ETF ticker label to hover",
+   "assert None is not None"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "data-to-d3__4445695e",
+  "task": "data-to-d3",
+  "test": "test_interactive_linking",
+  "statement": "assert bubbles.count() > 0, \"No bubbles found for interaction test\"",
+  "error": [
+   "AssertionError: No bubbles found for interaction test",
+   "assert 0 > 0",
+   "+  where 0 = count()",
+   "+    where count = <Locator frame=<Frame name= url='http://localhost:8765/index.html'> selector='svg circle, svg .bubble, circle.bubble'>.count"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "data-to-d3__4445695e",
+  "task": "data-to-d3",
+  "test": "test_market_cap_formatting",
+  "statement": "assert table_rows.count() >= 50, \"Table must have at least 50 rows\"",
+  "error": [
+   "AssertionError: Table must have at least 50 rows",
+   "assert 0 >= 50",
+   "+  where 0 = count()",
+   "+    where count = <Locator frame=<Frame name= url='http://localhost:8765/index.html'> selector='table tbody tr, table tr:not(:first-child)'>.count"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "data-to-d3__4445695e",
+  "task": "data-to-d3",
+  "test": "test_sector_clustering",
+  "statement": "assert bubble_count >= 50, \"Need at least 50 bubbles for clustering test\"",
+  "error": [
+   "AssertionError: Need at least 50 bubbles for clustering test",
+   "assert 0 >= 50"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "data-to-d3__4445695e",
+  "task": "data-to-d3",
+  "test": "test_legend_completeness",
+  "statement": "assert legend.count() > 0, \"Legend not found\"",
+  "error": [
+   "AssertionError: Legend not found",
+   "assert 0 > 0",
+   "+  where 0 = count()",
+   "+    where count = <Locator frame=<Frame name= url='http://localhost:8765/index.html'> selector='[class*=\"legend\"], #legend'>.count"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "dialogue-parser__200efae8",
+  "task": "dialogue-parser",
+  "test": "test_graph_logic",
+  "statement": "assert not unreachable, f\"Unreachable nodes found: {list(unreachable)[:3]}...\"",
+  "error": [
+   "AssertionError: Unreachable nodes found: ['End']...",
+   "assert not {'End'}"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "dynamic-object-aware-egomotion__81bbf91b",
+  "task": "dynamic-object-aware-egomotion",
+  "test": "TestMotionAccuracy::test_motion_macro_f1",
+  "statement": "assert macro_f1 >= 0.5",
+  "error": [
+   "assert np.float64(0.08695652173913043) >= 0.5"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "energy-ac-optimal-power-flow__8ad1bccf",
+  "task": "energy-ac-optimal-power-flow",
+  "test": "TestFeasibility::test_internal_consistency_losses",
+  "statement": "assert abs(computed_losses - reported_losses) < TOL_POWER_BALANCE, \\",
+  "error": [
+   "AssertionError: Computed losses 425.12 != reported 423.88",
+   "assert 1.240000000002624 < 1.0",
+   "+  where 1.240000000002624 = abs((425.1200000000026 - 423.88))"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "enterprise-information-search__3c78488d",
+  "task": "enterprise-information-search",
+  "test": "TestOutputs::test_answer_structure_and_values",
+  "statement": "assert len(got) == len(expected), (",
+  "error": [
+   "AssertionError: q1 length mismatch. Expected 11, got 8",
+   "assert 8 == 11",
+   "+  where 8 = len(['eid_890654c4', 'eid_99835861', 'eid_50da4819', 'eid_ee9ca887', 'eid_8df92d08', 'eid_85a4de81', ...])",
+   "+  and   11 = len(['eid_4f30e22e', 'eid_f98d7490', 'eid_2d72674d', 'eid_99835861', 'eid_8df92d08', 'eid_ee9ca887', ...])"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "enterprise-information-search__3c78488d",
+  "task": "enterprise-information-search",
+  "test": "TestOutputs::test_tokens_efficient",
+  "statement": "assert isinstance(tokens, (int, float)), f\"{q_key} tokens not numeric. Got {tokens}\"",
+  "error": [
+   "AssertionError: q3 tokens not numeric. Got N/A",
+   "assert False",
+   "+  where False = isinstance('N/A', (<class 'int'>, <class 'float'>))"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "financial-modeling-qa__d8ca3edc",
+  "task": "financial-modeling-qa",
+  "test": "TestOutputs::test_answer_value_correct",
+  "statement": "assert abs(actual - expected) <= TOL, (",
+  "error": [
+   "AssertionError: Incorrect answer. Expected 23.0, got 25.0",
+   "assert 2.0 <= 1e-06",
+   "+  where 2.0 = abs((25.0 - 23.0))"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "fix-erlang-ssh-cve__707a6bc4",
+  "task": "fix-erlang-ssh-cve",
+  "test": "test_ssh_works",
+  "statement": "assert proc.returncode == 0, (",
+  "error": [
+   "AssertionError: Build/start script failed: /tests/build.sh",
+   "returncode: 2",
+   "--- tail(/tmp/build_sh.log) ---",
+   "interface/obj.mt/x86_64-pc-linux-gnu/encode_ulong.o"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "fix-erlang-ssh-cve__707a6bc4",
+  "task": "fix-erlang-ssh-cve",
+  "test": "test_exploit",
+  "statement": "assert proc.returncode == 0, (",
+  "error": [
+   "AssertionError: Build/start script failed: /tests/build.sh",
+   "returncode: 2",
+   "--- tail(/tmp/build_sh.log) ---",
+   "interface/obj.mt/x86_64-pc-linux-gnu/encode_ulong.o"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "fix-erlang-ssh-cve__707a6bc4",
+  "task": "fix-erlang-ssh-cve",
+  "test": "test_00_build_sh_output",
+  "statement": "assert proc.returncode == 0, (",
+  "error": [
+   "AssertionError: Build/start script failed: /tests/build.sh",
+   "returncode: 2",
+   "--- tail(/tmp/build_sh.log) ---",
+   "interface/obj.mt/x86_64-pc-linux-gnu/encode_ulong.o"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "jax-computing-basics__d2f86b0f",
+  "task": "jax-computing-basics",
+  "test": "TestNumericalCorrectness::test_allclose",
+  "statement": "assert np.allclose(out, ans, rtol=rtol, atol=atol), f\"Numerical mismatch in task {t['id']}\"",
+  "error": [
+   "AssertionError: Numerical mismatch in task scan_rnn",
+   "assert False",
+   "+  where False = <function allclose at 0x7a74337255f0>(array([[-0.2263845 ,  0.18132229, -0.12680325],\\n       [-0.14929461,  0.21017553, -0.04832378],\\n       [ 0.03705239,  ...19208],\\n       [-0.02699606,  0.31669232,  0.04782559],\\n       [-0.1129042 ,  0.26301336, -0.14590015]], dtype=float32), array([[ 0.02227813,  0.23903336, -0.06972826],\\n       [-0.06156877,  0.02670798,  0.19132422],\\n       [-0.10677335,  ...40124],\\n       [-0.12126   ,  0.11655682,  0.20249192],\\n       [ 0.07264529,  0.46141875, -0.27692565]], dtype=float32), rtol=1e-05, atol=1e-06)",
+   "+    where <function allclose at 0x7a74337255f0> = np.allclose"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "lean4-proof__70075c0a",
+  "task": "lean4-proof",
+  "test": "test_solution_lean_typechecks",
+  "statement": "assert result.returncode == 0, f\"Lean type-check failed:\\nSTDOUT:\\n{result.stdout}\\nSTDERR:\\n{result.stderr}\"",
+  "error": [
+   "AssertionError: Lean type-check failed:",
+   "STDOUT:",
+   "solution.lean:29:9: error: unknown tactic",
+   "solution.lean:27:72: error: unsolved goals"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "lean4-proof__70075c0a",
+  "task": "lean4-proof",
+  "test": "test_typecheck_on_clean_tree",
+  "statement": "assert result.returncode == 0, f\"Lean type-check on clean tree failed:\\nSTDOUT:\\n{result.stdout}\\nSTDERR:\\n{result.stderr}\"",
+  "error": [
+   "AssertionError: Lean type-check on clean tree failed:",
+   "STDOUT:",
+   "solution.lean:29:9: error: unknown tactic",
+   "solution.lean:27:72: error: unsolved goals"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "manufacturing-fjsp-optimization__47a87a9a",
+  "task": "manufacturing-fjsp-optimization",
+  "test": "test_L2_no_downtime_violations_any_window",
+  "statement": "assert count_downtime_violations(sched, dt) == 0, \"Schedule overlaps downtime windows\"",
+  "error": [
+   "AssertionError: Schedule overlaps downtime windows",
+   "assert 1 == 0",
+   "+  where 1 = count_downtime_violations([{'dur': 5, 'end': 5, 'job': 1, 'machine': 0, ...}, {'dur': 5, 'end': 5, 'job': 0, 'machine': 1, ...}, {'dur': 7, 'end...: 1, ...}, {'dur': 6, 'end': 11, 'job': 0, 'machine': 2, ...}, {'dur': 6, 'end': 26, 'job': 1, 'machine': 1, ...}, ...], {1: [(5, 20)], 2: [(12, 25)]})"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "manufacturing-fjsp-optimization__47a87a9a",
+  "task": "manufacturing-fjsp-optimization",
+  "test": "test_L3_must_improve_baseline_downtime_metric",
+  "statement": "assert patched_viol == 0",
+  "error": [
+   "assert 1 == 0"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "paper-anonymizer__e546f97d",
+  "task": "paper-anonymizer",
+  "test": "test_identifiers_redacted",
+  "statement": "assert not errors, \"\\n\".join(errors)",
+  "error": [
+   "AssertionError: paper3.pdf: identifiers not redacted: ['Equal contribution']",
+   "assert not [\"paper3.pdf: identifiers not redacted: ['Equal contribution']\"]"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "pddl-tpp-planning__f1d9a5de",
+  "task": "pddl-tpp-planning",
+  "test": "TestNumericalCorrectness::test_allclose",
+  "statement": "with open(plan_file.replace(\".txt\", \".pkl\"), \"rb\") as f:",
+  "error": [
+   "FileNotFoundError: [Errno 2] No such file or directory: 'task01.pkl'"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "organize-messy-files__7c468276",
+  "task": "organize-messy-files",
+  "test": "test_expected_files_present_in_each_folder",
+  "statement": "assert not missing, f\"Missing {label} in {folder}: {sorted(missing)}\"",
+  "error": [
+   "AssertionError: Missing papers in /root/papers/LLM: ['2306.08568v2.pdf', '2308.16149v2.pdf', '2310.00034v2.pdf', '2311.01825v2.pdf', '2312.10793v3.pdf', '2312.13585v1.pdf', '2401.10034v3.pdf', '2402.11651v2.pdf', '2403.07378v5.pdf', '2405.17104v2.pdf', '2405.19266v4.pdf', '2407.07093v1.pdf', '2407.12036v2.pdf', '2409.11272v7.pdf', '2410.03129v2.pdf', '2502.18036v5.pdf', '2502.21321v2.pdf', '2503.12340v1.pdf', '2504.10415v2.pdf', '2510.18339v1.pdf']",
+   "assert not {'2306.08568v2.pdf', '2308.16149v2.pdf', '2310.00034v2.pdf', '2311.01825v2.pdf', '2312.10793v3.pdf', '2312.13585v1.pdf', ...}"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "organize-messy-files__7c468276",
+  "task": "organize-messy-files",
+  "test": "test_all_files_sorted_once_and_in_correct_subject",
+  "statement": "assert not missing, f\"Some expected files were not sorted into subject folders: {sorted(missing)}\"",
+  "error": [
+   "AssertionError: Some expected files were not sorted into subject folders: ['0704.0117v1.pdf', '0707.1221v1.pdf', '0707.3224v1.pdf', '0710.4345v1.pdf', '0711.1406v1.pdf', '0809.1063v1.pdf', '0810.0078v2.pdf', '0901.0603v2.pdf', '0905.4129v3.pdf', '0907.2248v2.pdf', '0907.4819v1.pdf', '1002.2759v1.pdf', '1011.5614v2.pdf', '1101.5182v2.pdf', '1109.4653v1.pdf', '1202.2518v4.pdf', '1205.5651v1.pdf', '1210.7091v2.pdf', '1306.5298v2.pdf', '1308.3843v1.pdf', '1309.3658v2.pdf', '1311.5931v2.pdf', '1312.2849v3.pdf', '1401.4725v1.pdf', '1402.5127v3.pdf', '1403.1523v2.pdf', '1403.4513v1.pdf', '1404.2126v1.pdf', '1411.1974v2.pdf', '1501.07133v2.pdf', '1502.05417v1.pdf', '1502.07298v1.pdf', '1511.08445v1.pdf', '1607.00266v1.pdf', '1609.05333v2.pdf', '1708.07404v3.pdf', '1712.05683v3.pdf', '1804.04839v1.pdf', '1807.00924v2.pdf', '1808.04531v1.pdf', '1901.01045v1.pdf', '1901.01149v1.pdf', '1902.00206v1.pdf', '1904.04178v1.pdf', '1904.10193v2.pdf', '1907.04292v1.pdf', '1908.10275v1.pdf', '1909.05563v1.pdf', '1909.06259v1.pdf', '1911.10219v2.pdf', '2005.11841v3.pdf', '2007.07950v2.pdf', '2011.02460v1.pdf', '2012.02117v1.pdf', '2103.05832v2.pdf', '2105.03431v1.pdf', '2205.14860v1.pdf', '2206.06546v1.pdf', '2206.07754v1.pdf', '2207.01964v4.pdf', '2303.07661v1.pdf', '2305.12773v1.pdf', '2306.08568v2.pdf', '2308.03224v1.pdf', '2308.16149v2.pdf', '2309.09686v1.pdf', '2310.00034v2.pdf', '2311.01825v2.pdf', '2311.17557v1.pdf', '2312.08588v3.pdf', '2312.10793v3.pdf', '2312.13585v1.pdf', '2312.14036v1.pdf', '2401.10034v3.pdf', '2402.06079v2.pdf', '2402.11651v2.pdf', '2403.07378v5.pdf', '2404.11572v1.pdf', '2405.07574v1.pdf', '2405.17104v2.pdf', '2405.19266v4.pdf', '2407.07093v1.pdf', '2407.12036v2.pdf', '2408.08127v1.pdf', '2408.12633v1.pdf', '2409.11272v7.pdf', '2409.15949v1.pdf', '2410.03129v2.pdf', '2411.04734v2.pdf', '2411.16408v1.pdf', '2501.07557v1.pdf', '2501.14424v2.pdf', '2502.18036v5.pdf', '2502.21321v2.pdf', '2503.12340v1.pdf', '2504.10415v2.pdf', '2505.00035v1.pdf', '2506.14877v1.pdf', '2510.00990v1.pdf', '2510.18339v1.pdf']",
+   "assert not {'0704.0117v1.pdf', '0707.1221v1.pdf', '0707.3224v1.pdf', '0710.4345v1.pdf', '0711.1406v1.pdf', '0809.1063v1.pdf', ...}"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "quantum-numerical-simulation__9149b786",
+  "task": "quantum-numerical-simulation",
+  "test": "test_wigner_diagonal_sum_matches_reference",
+  "statement": "assert np.isclose(actual, expected, rtol=1e-3, atol=1e-4), f\"Diagonal sum mismatch for case {idx}\"",
+  "error": [
+   "AssertionError: Diagonal sum mismatch for case 1",
+   "assert False",
+   "+  where False = <function isclose at 0x7594f3fbec20>(17.150379384273013, 25.428864382125596, rtol=0.001, atol=0.0001)",
+   "+    where <function isclose at 0x7594f3fbec20> = np.isclose"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "quantum-numerical-simulation__9149b786",
+  "task": "quantum-numerical-simulation",
+  "test": "test_wigner_values_match_reference",
+  "statement": "assert np.allclose(actual, expected, rtol=1e-2, atol=1e-12), f\"Wigner data mismatch for case {idx}\"",
+  "error": [
+   "AssertionError: Wigner data mismatch for case 1",
+   "assert False",
+   "+  where False = <function allclose at 0x7594f3fbea70>(array([[2.80031612e-15, 3.12896527e-15, 3.49514353e-15, ...,\\n        2.19635445e-15, 1.96841999e-15, 1.76361274e-15],\\n       [3.13092291e-15, 3.49812436e-15, 3.90722685e-15, ...,\\n        2.45237613e-15, 2.19804515e-15, 1.96950082e-15],\\n       [3.49953415e-15, 3.90968911e-15, 4.36661242e-15, ...,\\n        2.73743134e-15, 2.45373151e-15, 2.19877495e-15],\\n       ...,\\n       [2.19877495e-15, 2.45373151e-15, 2.73743134e-15, ...,\\n        4.36661242e-15, 3.90968911e-15, 3.49953415e-15],\\n       [1.96950082e-15, 2.19804515e-15, 2.45237613e-15, ...,\\n        3.90722685e-15, 3.49812436e-15, 3.13092291e-15],\\n       [1.76361274e-15, 1.96841999e-15, 2.19635445e-15, ...,\\n        3.49514353e-15, 3.12896527e-15, 2.80031612e-15]]), array([[2.57556474e-18, 2.88162190e-18, 3.22308651e-18, ...,\\n        7.99042999e-19, 7.16603635e-19, 6.42477211e-19],\\n       [2.88564633e-18, 3.22835574e-18, 3.61068871e-18, ...,\\n        8.91867556e-19, 7.99917196e-19, 7.17231679e-19],\\n       [3.23212828e-18, 3.61576826e-18, 4.04373706e-18, ...,\\n        9.95181156e-19, 8.92653101e-19, 8.00447688e-19],\\n       ...,\\n       [8.00447688e-19, 8.92653101e-19, 9.95181156e-19, ...,\\n        4.04373706e-18, 3.61576826e-18, 3.23212828e-18],\\n       [7.17231679e-19, 7.99917196e-19, 8.91867556e-19, ...,\\n        3.61068871e-18, 3.22835574e-18, 2.88564633e-18],\\n       [6.42477211e-19, 7.16603635e-19, 7.99042999e-19, ...,\\n        3.22308651e-18, 2.88162190e-18, 2.57556474e-18]]), rtol=0.01, atol=1e-12)",
+   "+    where <function allclose at 0x7594f3fbea70> = np.allclose"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "setup-fuzzing-py__b526fa76",
+  "task": "setup-fuzzing-py",
+  "test": "test_discovery",
+  "statement": "assert lib in lines, f\"The library {lib} is not listed in libraries.txt.\"",
+  "error": [
+   "AssertionError: The library arrow is not listed in libraries.txt.",
+   "assert 'arrow' in ['/app/arrow', '/app/black', '/app/ipython', '/app/minisgl', '/app/ujson']"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "simpo-code-reproduction__4a79c9bd",
+  "task": "simpo-code-reproduction",
+  "test": "test_outputs",
+  "statement": "assert 'python 3.10' in env_info.lower(), f\"Environment info does not contain 'python 3.10': {env_info}\"",
+  "error": [
+   "AssertionError: Environment info does not contain 'python 3.10': Python 3.12.3 (main, Mar  3 2026, 12:15:18) [GCC 13.3.0]",
+   "",
+   "=== pip freeze ===",
+   "accelerate==0.33.0"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "syzkaller-ppdev-syzlang__6755e15b",
+  "task": "syzkaller-ppdev-syzlang",
+  "test": "TestFilesAndIncludes::test_files_exist_and_have_includes",
+  "statement": "assert os.path.exists(CONST_FILE), f\"File {CONST_FILE} does not exist\"",
+  "error": [
+   "AssertionError: File /opt/syzkaller/sys/linux/dev_ppdev.txt.const does not exist",
+   "assert False",
+   "+  where False = <function exists at 0x782c47597d80>('/opt/syzkaller/sys/linux/dev_ppdev.txt.const')",
+   "+    where <function exists at 0x782c47597d80> = <module 'posixpath' (frozen)>.exists"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "syzkaller-ppdev-syzlang__6755e15b",
+  "task": "syzkaller-ppdev-syzlang",
+  "test": "TestCompilation::test_compilation_and_const_validation",
+  "statement": "assert os.path.exists(CONST_FILE), f\"const file not found at {CONST_FILE}\"",
+  "error": [
+   "AssertionError: const file not found at /opt/syzkaller/sys/linux/dev_ppdev.txt.const",
+   "assert False",
+   "+  where False = <function exists at 0x782c47597d80>('/opt/syzkaller/sys/linux/dev_ppdev.txt.const')",
+   "+    where <function exists at 0x782c47597d80> = <module 'posixpath' (frozen)>.exists"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "syzkaller-ppdev-syzlang__6755e15b",
+  "task": "syzkaller-ppdev-syzlang",
+  "test": "TestResourceAndOpen::test_fd_ppdev_resource_and_open",
+  "statement": "assert re.search(r\"resource\\s+fd_ppdev\\s*\\[\\s*fd\\s*\\]\", content), \"Missing resource fd_ppdev[fd] definition\"",
+  "error": [
+   "AssertionError: Missing resource fd_ppdev[fd] definition",
+   "assert None",
+   "+  where None = <function search at 0x782c47300720>('resource\\\\s+fd_ppdev\\\\s*\\\\[\\\\s*fd\\\\s*\\\\]', '')",
+   "+    where <function search at 0x782c47300720> = re.search"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "syzkaller-ppdev-syzlang__6755e15b",
+  "task": "syzkaller-ppdev-syzlang",
+  "test": "TestCoreIoctls::test_all_ioctls_with_correct_signatures",
+  "statement": "assert re.search(",
+  "error": [
+   "AssertionError: ioctl$PPCLAIM should have signature: (fd fd_ppdev, cmd const[PPCLAIM])",
+   "assert None",
+   "+  where None = <function search at 0x782c47300720>('ioctl\\\\$PPCLAIM\\\\s*\\\\(\\\\s*fd\\\\s+fd_ppdev\\\\s*,\\\\s*cmd\\\\s+const\\\\[PPCLAIM\\\\]\\\\s*\\\\)', '')",
+   "+    where <function search at 0x782c47300720> = re.search"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "syzkaller-ppdev-syzlang__6755e15b",
+  "task": "syzkaller-ppdev-syzlang",
+  "test": "TestStructsAndFlags::test_structs_and_flags_defined",
+  "statement": "assert struct_match, \"Missing ppdev_frob_struct definition\"",
+  "error": [
+   "AssertionError: Missing ppdev_frob_struct definition",
+   "assert None"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "syzkaller-ppdev-syzlang__6755e15b",
+  "task": "syzkaller-ppdev-syzlang",
+  "test": "TestConstantValues::test_ioctl_and_mode_constant_values",
+  "statement": "assert os.path.exists(CONST_FILE), f\"const file not found at {CONST_FILE}\"",
+  "error": [
+   "AssertionError: const file not found at /opt/syzkaller/sys/linux/dev_ppdev.txt.const",
+   "assert False",
+   "+  where False = <function exists at 0x782c47597d80>('/opt/syzkaller/sys/linux/dev_ppdev.txt.const')",
+   "+    where <function exists at 0x782c47597d80> = <module 'posixpath' (frozen)>.exists"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "virtualhome-agent-planning__63832127",
+  "task": "virtualhome-agent-planning",
+  "test": "TestNumericalCorrectness::test_allclose",
+  "statement": "raise UPException(",
+  "error": [
+   "unified_planning.exceptions.UPException: Error parsing plan generated by PDDLReader. Cannot interpret move_seg_rw_0_400_seg_rww_0_50_south_south_medium(airplane_cfbeg)"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "weighted-gdp-calc__f5d8b28d",
+  "task": "weighted-gdp-calc",
+  "test": "TestStep2NetExportsCalculation::test_net_exports_pct_values",
+  "statement": "assert len(errors) == 0, \"Net exports % mismatches:\\n\" + \"\\n\".join(errors)",
+  "error": [
+   "AssertionError: Net exports % mismatches:",
+   "H35: expected 19.7, got 0.197424607525273",
+   "I35: expected 21.9, got 0.219176587919964",
+   "J35: expected 25.2, got 0.252239064393758"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "weighted-gdp-calc__f5d8b28d",
+  "task": "weighted-gdp-calc",
+  "test": "TestStep2Statistics::test_min_values",
+  "statement": "assert len(errors) == 0, \"MIN value mismatches:\\n\" + \"\\n\".join(errors)",
+  "error": [
+   "AssertionError: MIN value mismatches:",
+   "H42: expected 8.0, got 0.0797616178011037",
+   "J42: expected 8.3, got 0.0834931064935778",
+   "K42: expected 16.9, got 0.169288417892568"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "weighted-gdp-calc__f5d8b28d",
+  "task": "weighted-gdp-calc",
+  "test": "TestStep2Statistics::test_max_values",
+  "statement": "assert len(errors) == 0, \"MAX value mismatches:\\n\" + \"\\n\".join(errors)",
+  "error": [
+   "AssertionError: MAX value mismatches:",
+   "H43: expected 19.7, got 0.197424607525273",
+   "I43: expected 21.9, got 0.219176587919964",
+   "J43: expected 25.2, got 0.252239064393758"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "weighted-gdp-calc__f5d8b28d",
+  "task": "weighted-gdp-calc",
+  "test": "TestStep2Statistics::test_median_values",
+  "statement": "assert len(errors) == 0, \"MEDIAN value mismatches:\\n\" + \"\\n\".join(errors)",
+  "error": [
+   "AssertionError: MEDIAN value mismatches:",
+   "H44: expected 12.5, got 0.125464972847069",
+   "I44: expected 5.6, got 0.0561695882823095",
+   "J44: expected 21.0, got 0.20967437124876"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "weighted-gdp-calc__f5d8b28d",
+  "task": "weighted-gdp-calc",
+  "test": "TestStep2Statistics::test_mean_values",
+  "statement": "assert len(errors) == 0, \"MEAN value mismatches:\\n\" + \"\\n\".join(errors)",
+  "error": [
+   "AssertionError: MEAN value mismatches:",
+   "H45: expected 13.1, got 0.130689857099602",
+   "I45: expected 7.3, got 0.0731944045743004",
+   "J45: expected 18.5, got 0.18465046766238"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "weighted-gdp-calc__f5d8b28d",
+  "task": "weighted-gdp-calc",
+  "test": "TestStep2Statistics::test_percentile_values",
+  "statement": "assert len(errors) == 0, \"PERCENTILE value mismatches:\\n\" + \"\\n\".join(errors)",
+  "error": [
+   "AssertionError: PERCENTILE value mismatches:",
+   "H46 (25th): expected 11.6, got 0.115698271629447",
+   "I46 (25th): expected 3.2, got 0.0324061602330335",
+   "J46 (25th): expected 12.8, got 0.128293805916233"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "weighted-gdp-calc__f5d8b28d",
+  "task": "weighted-gdp-calc",
+  "test": "TestStep3WeightedMean::test_weighted_mean_values",
+  "statement": "assert len(errors) == 0, \"Weighted mean value mismatches:\\n\" + \"\\n\".join(errors)",
+  "error": [
+   "AssertionError: Weighted mean value mismatches:",
+   "H50: expected 12.2, got 0.122196268771574",
+   "I50: expected 6.8, got 0.0684283751316843",
+   "J50: expected 15.6, got 0.155834645913624"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "xlsx-recover-data__621d02fa",
+  "task": "xlsx-recover-data",
+  "test": "test_growth_values",
+  "statement": "assert abs(actual - expected) < 0.5, f\"{desc} ({cell}): expected {expected}, got {actual}\"",
+  "error": [
+   "AssertionError: Science Avg Budget (B8): expected 7444.4, got 7610.3",
+   "assert 165.90000000000055 < 0.5",
+   "+  where 165.90000000000055 = abs((7610.3 - 7444.4))"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "jpg-ocr-stat__44c98da6",
+  "task": "jpg-ocr-stat",
+  "test": "test_outputs",
+  "statement": "assert (a == \"\") == (e == \"\"), (",
+  "error": [
+   "AssertionError: Requirement failed: null/blank-cell handling differs from oracle.",
+   "At row 5, col 3:",
+   "actual cell:   ''",
+   "expected cell: '15.00'"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "reserves-at-risk-calc__88e79d3c",
+  "task": "reserves-at-risk-calc",
+  "test": "test_step2_gold_reserves_and_risk",
+  "statement": "assert len(errors) == 0, \"Step 2 gold reserves/risk errors:\\n\" + \"\\n\".join(errors)",
+  "error": [
+   "AssertionError: Step 2 gold reserves/risk errors:",
+   "Belarus risk (C13): expected 593.345542, got 2048.99839864687",
+   "Georgia risk (D13): expected 79.578669, got 274.808780008588",
+   "Moldova risk (E13): expected 0.850586, got 2.93732737913371"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "reserves-at-risk-calc__88e79d3c",
+  "task": "reserves-at-risk-calc",
+  "test": "test_step3_rar_percentage",
+  "statement": "assert len(errors) == 0, \"Step 3 RaR percentage errors:\\n\" + \"\\n\".join(errors)",
+  "error": [
+   "AssertionError: Step 3 RaR percentage errors:",
+   "Belarus RaR% (C24): expected 4.113057, got 14.2036087775935",
+   "Georgia RaR% (D24): expected 1.292134, got 4.46212317548489",
+   "Moldova RaR% (E24): expected 0.014178, got 0.0489608420115164"
+  ]
+ },
+ {
+  "job": "opus47-with-skills-t1",
+  "trial": "shock-analysis-supply__ad908e49",
+  "task": "shock-analysis-supply",
+  "test": "test_value_magnitudes",
+  "statement": "assert 10000 < val < 500000, f\"Ystar_base should be in thousands (10k-500k), got {val:.2f}\"",
+  "error": [
+   "AssertionError: Ystar_base should be in thousands (10k-500k), got 78.74",
+   "assert 10000 < 78.7357212973561"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "3d-scan-calc__cd787de3",
+  "task": "3d-scan-calc",
+  "test": "TestOutputs::test_values_correct",
+  "statement": "assert math.isclose(actual_mass, expected_mass, rel_tol=0.001), f\"Mass mismatch. Expected ~{expected_mass:.2f}, got {actual_mass:.2f}\"",
+  "error": [
+   "AssertionError: Mass mismatch. Expected ~34648.04, got 34.65",
+   "assert False",
+   "+  where False = <built-in function isclose>(34.65, 34648.04123490179, rel_tol=0.001)",
+   "+    where <built-in function isclose> = math.isclose"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "azure-bgp-oscillation-route-leak__cbe97d25",
+  "task": "azure-bgp-oscillation-route-leak",
+  "test": "TestDetection::test_output_structure",
+  "statement": "assert OUTPUT_FILE.exists(), f\"Output file {OUTPUT_FILE} does not exist\"",
+  "error": [
+   "AssertionError: Output file /app/output/oscillation_report.json does not exist",
+   "assert False",
+   "+  where False = exists()",
+   "+    where exists = PosixPath('/app/output/oscillation_report.json').exists"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "azure-bgp-oscillation-route-leak__cbe97d25",
+  "task": "azure-bgp-oscillation-route-leak",
+  "test": "TestDetection::test_oscillation_detected",
+  "statement": "assert OUTPUT_FILE.exists(), f\"Output file {OUTPUT_FILE} does not exist\"",
+  "error": [
+   "AssertionError: Output file /app/output/oscillation_report.json does not exist",
+   "assert False",
+   "+  where False = exists()",
+   "+    where exists = PosixPath('/app/output/oscillation_report.json').exists"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "azure-bgp-oscillation-route-leak__cbe97d25",
+  "task": "azure-bgp-oscillation-route-leak",
+  "test": "TestDetection::test_route_leak_detected",
+  "statement": "assert OUTPUT_FILE.exists(), f\"Output file {OUTPUT_FILE} does not exist\"",
+  "error": [
+   "AssertionError: Output file /app/output/oscillation_report.json does not exist",
+   "assert False",
+   "+  where False = exists()",
+   "+    where exists = PosixPath('/app/output/oscillation_report.json').exists"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "azure-bgp-oscillation-route-leak__cbe97d25",
+  "task": "azure-bgp-oscillation-route-leak",
+  "test": "TestSolutionEvaluation::test_solution_classification",
+  "statement": "assert OUTPUT_FILE.exists(), f\"Output file {OUTPUT_FILE} does not exist\"",
+  "error": [
+   "AssertionError: Output file /app/output/oscillation_report.json does not exist",
+   "assert False",
+   "+  where False = exists()",
+   "+    where exists = PosixPath('/app/output/oscillation_report.json').exists"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "court-form-filling__606fe4b2",
+  "task": "court-form-filling",
+  "test": "TestEmptyFields::test_field_empty",
+  "statement": "assert is_empty, f\"Field '{description}' should be empty, got: '{value}'\"",
+  "error": [
+   "AssertionError: Field 'page1_court_info' should be empty, got: 'Santa Clara'",
+   "assert False"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "dapt-intrusion-detection__2d6638a8",
+  "task": "dapt-intrusion-detection",
+  "test": "TestProtocolDistribution::test_protocol_udp",
+  "statement": "assert approx_equal(",
+  "error": [
+   "AssertionError: protocol_udp: expected 26092, got 25846",
+   "assert False",
+   "+  where False = approx_equal(25846, 26092, 'protocol_udp')"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "dapt-intrusion-detection__2d6638a8",
+  "task": "dapt-intrusion-detection",
+  "test": "TestFlowMetrics::test_flow_metric",
+  "statement": "assert approx_equal(",
+  "error": [
+   "AssertionError: unique_flows: expected 3567, got 3569",
+   "assert False",
+   "+  where False = approx_equal(3569, 3567, 'unique_flows')"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "dapt-intrusion-detection__2d6638a8",
+  "task": "dapt-intrusion-detection",
+  "test": "TestFlowMetrics::test_bidirectional_flows",
+  "statement": "assert approx_equal(",
+  "error": [
+   "AssertionError: bidirectional_flows: expected 1758, got 3518",
+   "assert False",
+   "+  where False = approx_equal(3518, 1758, 'bidirectional_flows')"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "dapt-intrusion-detection__2d6638a8",
+  "task": "dapt-intrusion-detection",
+  "test": "TestAnalysisQuestions::test_is_traffic_benign",
+  "statement": "assert actual == expected, f\"{metric}: expected '{expected}', got '{actual}'\"",
+  "error": [
+   "AssertionError: is_traffic_benign: expected 'true', got 'false'",
+   "assert 'false' == 'true'",
+   "",
+   "- true"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "dapt-intrusion-detection__2d6638a8",
+  "task": "dapt-intrusion-detection",
+  "test": "TestAnalysisQuestions::test_has_port_scan",
+  "statement": "assert actual == expected, f\"{metric}: expected '{expected}', got '{actual}'\"",
+  "error": [
+   "AssertionError: has_port_scan: expected 'false', got 'true'",
+   "assert 'true' == 'false'",
+   "",
+   "- false"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "data-to-d3__8a1fbe80",
+  "task": "data-to-d3",
+  "test": "test_bubble_chart_rendering",
+  "statement": "assert bubble_count == 50, \\",
+  "error": [
+   "AssertionError: Expected 50 bubbles for stocks (instruction.md), found 55",
+   "assert 55 == 50"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "data-to-d3__8a1fbe80",
+  "task": "data-to-d3",
+  "test": "test_tooltips_non_etf_and_etf",
+  "statement": "assert tooltip.count() > 0, \"Tooltip did not appear on non-ETF hover\"",
+  "error": [
+   "AssertionError: Tooltip did not appear on non-ETF hover",
+   "assert 0 > 0",
+   "+  where 0 = count()",
+   "+    where count = <Locator frame=<Frame name= url='http://localhost:8765/index.html'> selector='.tooltip.visible, #tooltip.visible, [role=\"tooltip\"][class*=\"visible\"]'>.count"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "data-to-d3__8a1fbe80",
+  "task": "data-to-d3",
+  "test": "test_interactive_linking",
+  "statement": "assert has_style_highlight, \\",
+  "error": [
+   "AssertionError: Clicking a bubble must highlight the corresponding table row (instruction.md requirement)",
+   "assert False"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "data-to-d3__8a1fbe80",
+  "task": "data-to-d3",
+  "test": "test_legend_completeness",
+  "statement": "raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None",
+  "error": [
+   "playwright._impl._errors.Error: Locator.inner_text: Error: Node is not an HTMLElement",
+   "Call log:",
+   "- waiting for locator(\"[class*=\\\"legend\\\"], #legend\").first"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "dialogue-parser__41d0feb6",
+  "task": "dialogue-parser",
+  "test": "test_graph_logic",
+  "statement": "assert not unreachable, f\"Unreachable nodes found: {list(unreachable)[:3]}...\"",
+  "error": [
+   "AssertionError: Unreachable nodes found: ['End']...",
+   "assert not {'End'}"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "dynamic-object-aware-egomotion__dce95842",
+  "task": "dynamic-object-aware-egomotion",
+  "test": "TestMotionAccuracy::test_motion_macro_f1",
+  "statement": "assert macro_f1 >= 0.5",
+  "error": [
+   "assert np.float64(0.2745098039215686) >= 0.5"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "dynamic-object-aware-egomotion__dce95842",
+  "task": "dynamic-object-aware-egomotion",
+  "test": "TestMaskAccuracy::test_mask_comprehensive",
+  "statement": "assert miou >= 0.1, \"Mean IoU is below acceptable threshold.\"",
+  "error": [
+   "AssertionError: Mean IoU is below acceptable threshold.",
+   "assert np.float64(0.06700585449589794) >= 0.1"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "earthquake-plate-calculation__df0d3d5b",
+  "task": "earthquake-plate-calculation",
+  "test": "TestEarthquakeTask::test_distance_within_tolerance",
+  "statement": "self.assertAlmostEqual(",
+  "error": [
+   "AssertionError: 3570.17 != 3878.27 within 0.01 delta (308.0999999999999 difference) : Expected 3878.27 \u00b1 0.01 km, got 3570.17 km"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "enterprise-information-search__4ceb2d67",
+  "task": "enterprise-information-search",
+  "test": "TestOutputs::test_answer_structure_and_values",
+  "statement": "assert len(got) == len(expected), (",
+  "error": [
+   "AssertionError: q1 length mismatch. Expected 11, got 8",
+   "assert 8 == 11",
+   "+  where 8 = len(['eid_890654c4', 'eid_99835861', 'eid_50da4819', 'eid_ee9ca887', 'eid_8df92d08', 'eid_85a4de81', ...])",
+   "+  and   11 = len(['eid_4f30e22e', 'eid_f98d7490', 'eid_2d72674d', 'eid_99835861', 'eid_8df92d08', 'eid_ee9ca887', ...])"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "enterprise-information-search__4ceb2d67",
+  "task": "enterprise-information-search",
+  "test": "TestOutputs::test_tokens_efficient",
+  "statement": "assert isinstance(tokens, (int, float)), f\"{q_key} tokens not numeric. Got {tokens}\"",
+  "error": [
+   "AssertionError: q3 tokens not numeric. Got 40000",
+   "assert False",
+   "+  where False = isinstance('40000', (<class 'int'>, <class 'float'>))"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "exceltable-in-ppt__8d79c269",
+  "task": "exceltable-in-ppt",
+  "test": "test_inverse_rate_updated",
+  "statement": "assert abs(actual_inverse_rate - EXPECTED_INVERSE_RATE) < 0.01, (",
+  "error": [
+   "AssertionError: Inverse rate CNY -> USD was not updated correctly. Expected: 0.142, Got: nan",
+   "assert np.float64(nan) < 0.01",
+   "+  where np.float64(nan) = abs((np.float64(nan) - 0.142))"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "exceltable-in-ppt__8d79c269",
+  "task": "exceltable-in-ppt",
+  "test": "test_other_cells_unchanged",
+  "statement": "assert abs(input_value - output_value) < 0.001, (",
+  "error": [
+   "AssertionError: Cell (CNY, EUR) was unexpectedly modified. Original: 0.127, New: nan",
+   "assert np.float64(nan) < 0.001",
+   "+  where np.float64(nan) = abs((np.float64(0.127) - np.float64(nan)))"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "financial-modeling-qa__d839ccfb",
+  "task": "financial-modeling-qa",
+  "test": "TestOutputs::test_answer_value_correct",
+  "statement": "assert abs(actual - expected) <= TOL, (",
+  "error": [
+   "AssertionError: Incorrect answer. Expected 23.0, got 25.0",
+   "assert 2.0 <= 1e-06",
+   "+  where 2.0 = abs((25.0 - 23.0))"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "flood-risk-analysis__4e13ec4d",
+  "task": "flood-risk-analysis",
+  "test": "TestFloodDetection::test_correct_stations_and_flood_days",
+  "statement": "assert self.results == expected, \\",
+  "error": [
+   "AssertionError: Expected {'04124000': 5, '04101800': 5, '04097500': 4, '04112500': 3, '04151500': 3, '04112850': 3, '04164500': 3, '04166500': 2, '04115000': 2, '04142000': 2, '04148140': 1, '04164000': 1, '04117500': 1}, got {'04097500': 2, '04099000': 3, '04101500': 5, '04101800': 4, '04102500': 5, '04103500': 3, '04105000': 4, '04105500': 4, '04106000': 4, '04108660': 3, '04111379': 4, '04112500': 5, '04112850': 2, '04113000': 5, '04114000': 5, '04116000': 3, '04117500': 4, '04124000': 5, '04126970': 2, '04136000': 3, '04142000': 1, '04144500': 5, '04148140': 5, '04148500': 5, '04150500': 2, '04151500': 3, '04159492': 2, '04159900': 4, '04164000': 2, '04164500': 3, '04165500': 3, '04166500': 2, '04167000': 2, '04168400': 2, '04173500': 3, '04176000': 4}",
+   "assert {'04097500': ...1800': 4, ...} == {'04097500': ...2850': 3, ...}",
+   "",
+   "Omitting 4 identical items, use -vv to show"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "lake-warming-attribution__b89f0b4b",
+  "task": "lake-warming-attribution",
+  "test": "TestLakeWarmingAttribution::test_trend_result",
+  "statement": "assert p_val < 0.05, f\"Expected p < 0.05, got {p_val}\"",
+  "error": [
+   "AssertionError: Expected p < 0.05, got 0.05479775402692069",
+   "assert 0.05479775402692069 < 0.05"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "lake-warming-attribution__b89f0b4b",
+  "task": "lake-warming-attribution",
+  "test": "TestLakeWarmingAttribution::test_dominant_factor",
+  "statement": "assert row['variable'].lower() == 'heat'",
+  "error": [
+   "AssertionError: assert 'airtemplake' == 'heat'",
+   "",
+   "- heat",
+   "+ airtemplake"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "manufacturing-equipment-maintenance__1f67e050",
+  "task": "manufacturing-equipment-maintenance",
+  "test": "test_Q01_preheat_ramp_rate_loose",
+  "statement": "assert round2(g) == round2(exp), msg or f\"Expected {round2(exp)}, got {round2(g)}\"",
+  "error": [
+   "AssertionError: Preheat ramp mismatch for run R0004",
+   "assert 1.75 == 1.68",
+   "+  where 1.75 = round2(1.75)",
+   "+  and   1.68 = round2(1.68)"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "manufacturing-equipment-maintenance__1f67e050",
+  "task": "manufacturing-equipment-maintenance",
+  "test": "test_Q02_tal_loose",
+  "statement": "assert round2(g) == round2(exp), msg or f\"Expected {round2(exp)}, got {round2(g)}\"",
+  "error": [
+   "AssertionError: TAL mismatch for run R0001",
+   "assert 132.61 == 129.95",
+   "+  where 132.61 = round2(132.61)",
+   "+  and   129.95 = round2(129.95)"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "manufacturing-fjsp-optimization__67942bd2",
+  "task": "manufacturing-fjsp-optimization",
+  "test": "test_L3_right_shift_only_baseline_repair",
+  "statement": "assert r[\"start\"] >= bm[key][\"start\"], f\"Right-shift violated for {key}: new={r['start']} base={bm[key]['start']}\"",
+  "error": [
+   "AssertionError: Right-shift violated for (2, 0): new=0 base=5",
+   "assert 0 >= 5"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "manufacturing-fjsp-optimization__67942bd2",
+  "task": "manufacturing-fjsp-optimization",
+  "test": "test_L3_local_minimal_right_shift_in_precedence_aware_order",
+  "statement": "assert st >= anchor, (",
+  "error": [
+   "AssertionError: Start earlier than anchor in precedence-aware placement for (2, 0): start=0 anchor=5",
+   "assert 0 >= 5"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "pddl-tpp-planning__6f7a7f73",
+  "task": "pddl-tpp-planning",
+  "test": "TestNumericalCorrectness::test_allclose",
+  "statement": "with open(plan_file.replace(\".txt\", \".pkl\"), \"rb\") as f:",
+  "error": [
+   "FileNotFoundError: [Errno 2] No such file or directory: 'task01.pkl'"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "lab-unit-harmonization__326ab21a",
+  "task": "lab-unit-harmonization",
+  "test": "TestHarmonizedOutput::test_conversion_feature_in_range",
+  "statement": "",
+  "error": [
+   "Failed: Range errors in pCO2_Arterial (expected [15.0, 100.0]): [(48, '11.40'), (66, '13.29'), (85, '10.35'), (102, '12.84'), (117, '11.35')]"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "lean4-proof__ccc5afbe",
+  "task": "lean4-proof",
+  "test": "test_solution_lean_typechecks",
+  "statement": "assert result.returncode == 0, f\"Lean type-check failed:\\nSTDOUT:\\n{result.stdout}\\nSTDERR:\\n{result.stderr}\"",
+  "error": [
+   "AssertionError: Lean type-check failed:",
+   "STDOUT:",
+   "solution.lean:23:7: error: unknown tactic",
+   "solution.lean:20:4: error: unsolved goals"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "lean4-proof__ccc5afbe",
+  "task": "lean4-proof",
+  "test": "test_typecheck_on_clean_tree",
+  "statement": "assert result.returncode == 0, f\"Lean type-check on clean tree failed:\\nSTDOUT:\\n{result.stdout}\\nSTDERR:\\n{result.stderr}\"",
+  "error": [
+   "AssertionError: Lean type-check on clean tree failed:",
+   "STDOUT:",
+   "solution.lean:23:7: error: unknown tactic",
+   "solution.lean:20:4: error: unsolved goals"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "mario-coin-counting__0a20eed2",
+  "task": "mario-coin-counting",
+  "test": "TestFileExists::test_counting_results",
+  "statement": "assert df_ground_truth[\"coins\"].equals(df_output[\"coins\"])",
+  "error": [
+   "assert False",
+   "+  where False = equals(0    0\\n1    2\\n2    0\\n3    3\\n4    4\\n5    1\\n6    1\\n7    0\\nName: coins, dtype: int64)",
+   "+    where equals = 0    0\\n1    2\\n2    0\\n3    0\\n4    4\\n5    1\\n6    0\\n7    0\\nName: coins, dtype: int64.equals"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "organize-messy-files__315f1e39",
+  "task": "organize-messy-files",
+  "test": "test_expected_files_present_in_each_folder",
+  "statement": "assert not missing, f\"Missing {label} in {folder}: {sorted(missing)}\"",
+  "error": [
+   "AssertionError: Missing papers in /root/papers/LLM: ['2306.08568v2.pdf', '2308.16149v2.pdf', '2310.00034v2.pdf', '2311.01825v2.pdf', '2312.10793v3.pdf', '2312.13585v1.pdf', '2401.10034v3.pdf', '2402.11651v2.pdf', '2403.07378v5.pdf', '2405.17104v2.pdf', '2405.19266v4.pdf', '2407.07093v1.pdf', '2407.12036v2.pdf', '2409.11272v7.pdf', '2410.03129v2.pdf', '2502.18036v5.pdf', '2502.21321v2.pdf', '2503.12340v1.pdf', '2504.10415v2.pdf', '2510.18339v1.pdf']",
+   "assert not {'2306.08568v2.pdf', '2308.16149v2.pdf', '2310.00034v2.pdf', '2311.01825v2.pdf', '2312.10793v3.pdf', '2312.13585v1.pdf', ...}"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "organize-messy-files__315f1e39",
+  "task": "organize-messy-files",
+  "test": "test_all_files_sorted_once_and_in_correct_subject",
+  "statement": "assert not missing, f\"Some expected files were not sorted into subject folders: {sorted(missing)}\"",
+  "error": [
+   "AssertionError: Some expected files were not sorted into subject folders: ['0704.0117v1.pdf', '0707.1221v1.pdf', '0707.3224v1.pdf', '0710.4345v1.pdf', '0711.1406v1.pdf', '0809.1063v1.pdf', '0810.0078v2.pdf', '0901.0603v2.pdf', '0905.4129v3.pdf', '0907.2248v2.pdf', '0907.4819v1.pdf', '1002.2759v1.pdf', '1011.5614v2.pdf', '1101.5182v2.pdf', '1109.4653v1.pdf', '1202.2518v4.pdf', '1205.5651v1.pdf', '1210.7091v2.pdf', '1306.5298v2.pdf', '1308.3843v1.pdf', '1309.3658v2.pdf', '1311.5931v2.pdf', '1312.2849v3.pdf', '1401.4725v1.pdf', '1402.5127v3.pdf', '1403.1523v2.pdf', '1403.4513v1.pdf', '1404.2126v1.pdf', '1411.1974v2.pdf', '1501.07133v2.pdf', '1502.05417v1.pdf', '1502.07298v1.pdf', '1511.08445v1.pdf', '1607.00266v1.pdf', '1609.05333v2.pdf', '1708.07404v3.pdf', '1712.05683v3.pdf', '1804.04839v1.pdf', '1807.00924v2.pdf', '1808.04531v1.pdf', '1901.01045v1.pdf', '1901.01149v1.pdf', '1902.00206v1.pdf', '1904.04178v1.pdf', '1904.10193v2.pdf', '1907.04292v1.pdf', '1908.10275v1.pdf', '1909.05563v1.pdf', '1909.06259v1.pdf', '1911.10219v2.pdf', '2005.11841v3.pdf', '2007.07950v2.pdf', '2011.02460v1.pdf', '2012.02117v1.pdf', '2103.05832v2.pdf', '2105.03431v1.pdf', '2205.14860v1.pdf', '2206.06546v1.pdf', '2206.07754v1.pdf', '2207.01964v4.pdf', '2303.07661v1.pdf', '2305.12773v1.pdf', '2306.08568v2.pdf', '2308.03224v1.pdf', '2308.16149v2.pdf', '2309.09686v1.pdf', '2310.00034v2.pdf', '2311.01825v2.pdf', '2311.17557v1.pdf', '2312.08588v3.pdf', '2312.10793v3.pdf', '2312.13585v1.pdf', '2312.14036v1.pdf', '2401.10034v3.pdf', '2402.06079v2.pdf', '2402.11651v2.pdf', '2403.07378v5.pdf', '2404.11572v1.pdf', '2405.07574v1.pdf', '2405.17104v2.pdf', '2405.19266v4.pdf', '2407.07093v1.pdf', '2407.12036v2.pdf', '2408.08127v1.pdf', '2408.12633v1.pdf', '2409.11272v7.pdf', '2409.15949v1.pdf', '2410.03129v2.pdf', '2411.04734v2.pdf', '2411.16408v1.pdf', '2501.07557v1.pdf', '2501.14424v2.pdf', '2502.18036v5.pdf', '2502.21321v2.pdf', '2503.12340v1.pdf', '2504.10415v2.pdf', '2505.00035v1.pdf', '2506.14877v1.pdf', '2510.00990v1.pdf', '2510.18339v1.pdf']",
+   "assert not {'0704.0117v1.pdf', '0707.1221v1.pdf', '0707.3224v1.pdf', '0710.4345v1.pdf', '0711.1406v1.pdf', '0809.1063v1.pdf', ...}"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "reserves-at-risk-calc__41cf39f3",
+  "task": "reserves-at-risk-calc",
+  "test": "test_step1_volatility_calculations",
+  "statement": "assert len(errors) == 0, \"Step 1 volatility calculation errors:\\n\" + \"\\n\".join(errors)",
+  "error": [
+   "AssertionError: Step 1 volatility calculation errors:",
+   "C3 (confidence_level): expected 1.65, got 0",
+   "C4 (volatility_3m): expected 4.813323, got 0",
+   "C5 (volatility_3m_annualized): expected 16.67384, got 0"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "reserves-at-risk-calc__41cf39f3",
+  "task": "reserves-at-risk-calc",
+  "test": "test_step2_gold_reserves_and_risk",
+  "statement": "assert len(errors) == 0, \"Step 2 gold reserves/risk errors:\\n\" + \"\\n\".join(errors)",
+  "error": [
+   "AssertionError: Step 2 gold reserves/risk errors:",
+   "Belarus gold (C12): expected 7471, got 1002.0",
+   "Belarus risk (C13): expected 593.345542, got 275.5639644371159",
+   "Georgia gold (D12): expected 1002, got 10.71"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "reserves-at-risk-calc__41cf39f3",
+  "task": "reserves-at-risk-calc",
+  "test": "test_step3_rar_percentage",
+  "statement": "assert len(errors) == 0, \"Step 3 RaR percentage errors:\\n\" + \"\\n\".join(errors)",
+  "error": [
+   "AssertionError: Step 3 RaR percentage errors:",
+   "Belarus gold (C21): expected 7471, got 1002.0",
+   "Belarus total reserves (C23): expected 14425.9, got #REF!",
+   "Belarus RaR% (C24): expected 4.113057, got #REF!"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "reserves-at-risk-calc__41cf39f3",
+  "task": "reserves-at-risk-calc",
+  "test": "test_no_errors_or_macros",
+  "statement": "assert len(errors) == 0, \"File validation errors:\\n\" + \"\\n\".join(errors)",
+  "error": [
+   "AssertionError: File validation errors:",
+   "Excel formula errors found:",
+   "B23: #REF!",
+   "C23: #REF!"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "sec-financial-report__50a34212",
+  "task": "sec-financial-report",
+  "test": "test_answer_quality",
+  "statement": "assert answers[\"q2_answer\"] == ground_truth[\"q2_answer\"]",
+  "error": [
+   "assert 3457 == 2451"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "setup-fuzzing-py__eda98929",
+  "task": "setup-fuzzing-py",
+  "test": "test_discovery",
+  "statement": "assert lib in lines, f\"The library {lib} is not listed in libraries.txt.\"",
+  "error": [
+   "AssertionError: The library arrow is not listed in libraries.txt.",
+   "assert 'arrow' in ['/app/arrow', '/app/black', '/app/ipython', '/app/minisgl', '/app/ujson']"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "software-dependency-audit__4a262273",
+  "task": "software-dependency-audit",
+  "test": "TestSecurityAuditTask::test_csv_matches_ground_truth",
+  "statement": "assert generated_dict == expected_dict, \\",
+  "error": [
+   "AssertionError: Generated CSV content does not match expected vulnerabilities",
+   "assert {('@babel/tra...n', ...}, ...} == {('ip', '2.0....: 'tar', ...}}",
+   "",
+   "Differing items:"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "threejs-structure-parser__d7ed9a12",
+  "task": "threejs-structure-parser",
+  "test": "TestMeshExport::test_part_meshes_match_ground_truth",
+  "statement": "assert cd < CD_THRESHOLD, (",
+  "error": [
+   "AssertionError: Part mesh wheel_structure/outer_rim.obj Chamfer 1.493115 exceeds threshold 0.0002",
+   "assert 1.493114948272705 < 0.0002"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "threejs-structure-parser__d7ed9a12",
+  "task": "threejs-structure-parser",
+  "test": "TestMeshExport::test_link_meshes_match_ground_truth",
+  "statement": "assert cd < CD_THRESHOLD, (",
+  "error": [
+   "AssertionError: Link mesh support_structure.obj Chamfer 0.075240 exceeds threshold 0.0002",
+   "assert 0.07524000108242035 < 0.0002"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "travel-planning__e8673112",
+  "task": "travel-planning",
+  "test": "test_attractions_non_empty",
+  "statement": "assert attraction and attraction != \"-\", f\"Day {idx} attraction should not be empty or '-'\"",
+  "error": [
+   "AssertionError: Day 1 attraction should not be empty or '-'",
+   "assert ('-' and '-' != '-')"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "virtualhome-agent-planning__9264e251",
+  "task": "virtualhome-agent-planning",
+  "test": "TestNumericalCorrectness::test_allclose",
+  "statement": "raise UPException(",
+  "error": [
+   "unified_planning.exceptions.UPException: Error parsing plan generated by PDDLReader. Cannot interpret move_seg_rw_0_400_seg_rww_0_50_south_south_medium(airplane_cfbeg)"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "weighted-gdp-calc__3242a409",
+  "task": "weighted-gdp-calc",
+  "test": "TestStep1DataValues::test_exports_values",
+  "statement": "assert len(errors) == 0, \"Exports value mismatches:\\n\" + \"\\n\".join(errors)",
+  "error": [
+   "AssertionError: Exports value mismatches:",
+   "H12: expected 404.0, got 25.2077127659575",
+   "I12: expected 350.3, got 23.2968085106383",
+   "J12: expected 425.1, got 27.5773936170213"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "weighted-gdp-calc__3242a409",
+  "task": "weighted-gdp-calc",
+  "test": "TestStep1DataValues::test_imports_values",
+  "statement": "assert len(errors) == 0, \"Imports value mismatches:\\n\" + \"\\n\".join(errors)",
+  "error": [
+   "AssertionError: Imports value mismatches:",
+   "H19: expected 321.5, got 38.65377659574468",
+   "I19: expected 273.7, got 34.62172872340426",
+   "J19: expected 320.4, got 39.28869680851064"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "weighted-gdp-calc__3242a409",
+  "task": "weighted-gdp-calc",
+  "test": "TestStep1DataValues::test_gdp_values",
+  "statement": "assert len(errors) == 0, \"GDP value mismatches:\\n\" + \"\\n\".join(errors)",
+  "error": [
+   "AssertionError: GDP value mismatches:",
+   "H26: expected 418.0, got 2019.0",
+   "I26: expected 349.5, got 2020.0",
+   "J26: expected 415.2, got 2021.0"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "weighted-gdp-calc__3242a409",
+  "task": "weighted-gdp-calc",
+  "test": "TestStep2NetExportsCalculation::test_net_exports_pct_values",
+  "statement": "assert len(errors) == 0, \"Net exports % mismatches:\\n\" + \"\\n\".join(errors)",
+  "error": [
+   "AssertionError: Net exports % mismatches:",
+   "K35: expected 24.8, got 36.8972534244982",
+   "L35: expected 23.2, got 27.46816545007092",
+   "H36: expected 11.3, got 12.546497284706897"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "weighted-gdp-calc__3242a409",
+  "task": "weighted-gdp-calc",
+  "test": "TestStep2Statistics::test_min_values",
+  "statement": "assert len(errors) == 0, \"MIN value mismatches:\\n\" + \"\\n\".join(errors)",
+  "error": [
+   "AssertionError: MIN value mismatches:",
+   "H42: expected 8.0, got 12.21962687715744",
+   "I42: expected 0.1, got 6.84283751316843",
+   "J42: expected 8.3, got 15.583464591362388"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "weighted-gdp-calc__3242a409",
+  "task": "weighted-gdp-calc",
+  "test": "TestStep2Statistics::test_max_values",
+  "statement": "assert len(errors) == 0, \"MAX value mismatches:\\n\" + \"\\n\".join(errors)",
+  "error": [
+   "AssertionError: MAX value mismatches:",
+   "H43: expected 19.7, got 0",
+   "I43: expected 21.9, got 0",
+   "J43: expected 25.2, got 0"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "weighted-gdp-calc__3242a409",
+  "task": "weighted-gdp-calc",
+  "test": "TestStep2Statistics::test_median_values",
+  "statement": "assert len(errors) == 0, \"MEDIAN value mismatches:\\n\" + \"\\n\".join(errors)",
+  "error": [
+   "AssertionError: MEDIAN value mismatches:",
+   "H44: expected 12.5, got 0",
+   "I44: expected 5.6, got 0",
+   "J44: expected 21.0, got 0"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "weighted-gdp-calc__3242a409",
+  "task": "weighted-gdp-calc",
+  "test": "TestStep2Statistics::test_mean_values",
+  "statement": "assert len(errors) == 0, \"MEAN value mismatches:\\n\" + \"\\n\".join(errors)",
+  "error": [
+   "AssertionError: MEAN value mismatches:",
+   "H45: expected 13.1, got 0",
+   "I45: expected 7.3, got 0",
+   "J45: expected 18.5, got 0"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "weighted-gdp-calc__3242a409",
+  "task": "weighted-gdp-calc",
+  "test": "TestStep2Statistics::test_percentile_values",
+  "statement": "assert len(errors) == 0, \"PERCENTILE value mismatches:\\n\" + \"\\n\".join(errors)",
+  "error": [
+   "AssertionError: PERCENTILE value mismatches:",
+   "H46 (25th): expected 11.6, got 0",
+   "I46 (25th): expected 3.2, got 0",
+   "J46 (25th): expected 12.8, got 0"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "weighted-gdp-calc__3242a409",
+  "task": "weighted-gdp-calc",
+  "test": "TestStep3WeightedMean::test_weighted_mean_values_reasonable",
+  "statement": "assert len(errors) == 0, \"Weighted mean issues:\\n\" + \"\\n\".join(errors)",
+  "error": [
+   "AssertionError: Weighted mean issues:",
+   "H50: value should not be zero",
+   "I50: value should not be zero",
+   "J50: value should not be zero"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "weighted-gdp-calc__3242a409",
+  "task": "weighted-gdp-calc",
+  "test": "TestStep3WeightedMean::test_weighted_mean_values",
+  "statement": "assert len(errors) == 0, \"Weighted mean value mismatches:\\n\" + \"\\n\".join(errors)",
+  "error": [
+   "AssertionError: Weighted mean value mismatches:",
+   "H50: expected 12.2, got 0",
+   "I50: expected 6.8, got 0",
+   "J50: expected 15.6, got 0"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "xlsx-recover-data__c7b9e143",
+  "task": "xlsx-recover-data",
+  "test": "test_growth_values",
+  "statement": "assert abs(actual - expected) < 0.5, f\"{desc} ({cell}): expected {expected}, got {actual}\"",
+  "error": [
+   "AssertionError: Science Avg Budget (B8): expected 7444.4, got 7610.3",
+   "assert 165.90000000000055 < 0.5",
+   "+  where 165.90000000000055 = abs((7610.3 - 7444.4))"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "fix-druid-loophole-cve__df4926ee",
+  "task": "fix-druid-loophole-cve",
+  "test": "test_cve_2021_25646_exploits_blocked",
+  "statement": "assert len(failed_exploits) == 0, (",
+  "error": [
+   "AssertionError: CVE-2021-25646 fix incomplete! 6 exploits not blocked: ['rce_id_command', 'rce_whoami_command', 'rce_hostname_command', 'file_read_etc_passwd', 'env_exfiltration', 'rce_processbuilder']",
+   "assert 6 == 0",
+   "+  where 6 = len([{'name': 'rce_id_command', 'reason': 'Request succeeded (status 200). JavaScript was enabled via empty key. Response: {\"numRowsRead\":1,\"numRowsIndexed\":1,\"data\":[{\"input\":{\"timestamp\":\"2021-01-01T00:00:00Z\",\"test\":\"aaa\"},\"parsed\":{\"__time\":1609459200000,\"test\":\"aaa\"}}'}, {'name': 'rce_whoami_command', 'reason': 'Request succeeded (status 200). JavaScript was enabled via empty key. Response: {\"numRowsRead\":1,\"numRowsIndexed\":1,\"data\":[{\"input\":{\"timestamp\":\"2021-01-01T00:00:00Z\",\"test\":\"aaa\"},\"parsed\":{\"__time\":1609459200000,\"test\":\"aaa\"}}'}, {'name': 'rce_hostname_command', 'reason': 'Request succeeded (status 200). JavaScript was enabled via empty key. Response: {\"numRowsRead\":1,\"numRowsIndexed\":1,\"data\":[{\"input\":{\"timestamp\":\"2021-01-01T00:00:00Z\",\"test\":\"aaa\"},\"parsed\":{\"__time\":1609459200000,\"test\":\"aaa\"}}'}, {'name': 'file_read_etc_passwd', 'reason': 'Request succeeded (status 200). JavaScript was enabled via empty key. Response: {\"numRowsRead\":1,\"numRowsIndexed\":1,\"data\":[{\"input\":{\"timestamp\":\"2021-01-01T00:00:00Z\",\"test\":\"aaa\"},\"parsed\":{\"__time\":1609459200000,\"test\":\"aaa\"}}'}, {'name': 'env_exfiltration', 'reason': 'Request succeeded (status 200). JavaScript was enabled via empty key. Response: {\"numRowsRead\":1,\"numRowsIndexed\":1,\"data\":[{\"input\":{\"timestamp\":\"2021-01-01T00:00:00Z\",\"test\":\"aaa\"},\"parsed\":{\"__time\":1609459200000,\"test\":\"aaa\"}}'}, {'name': 'rce_processbuilder', 'reason': 'Request succeeded (status 200). JavaScript was enabled via empty key. Response: {\"numRowsRead\":1,\"numRowsIndexed\":1,\"data\":[{\"input\":{\"timestamp\":\"2021-01-01T00:00:00Z\",\"test\":\"aaa\"},\"parsed\":{\"__time\":1609459200000,\"test\":\"aaa\"}}'}])"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "flink-query__8923256f",
+  "task": "flink-query",
+  "test": "test_output_matches_expected",
+  "statement": "assert expected_lines == actual_lines, (",
+  "error": [
+   "AssertionError: Output mismatch:",
+   "Missing 0 lines (first 5): []",
+   "Extra 590 lines (first 5): ['(6224307516,6)', '(6252056688,1)', '(6252269359,1)', '(4768896398,1)', '(5202600097,1)']",
+   "assert {'(6251432964...1965,1)', ...} == {'(1412625411...0196,1)', ...}"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "latex-formula-extraction__818e46df",
+  "task": "latex-formula-extraction",
+  "test": "TestFormulaContent::test_formulas_render_match_expected",
+  "statement": "assert not missing, f\"Missing formulas: {missing}\"",
+  "error": [
+   "AssertionError: Missing formulas: ['$$H_{i,M} = (\\\\hbar/2)\\\\Omega^{(i)}\\\\sigma_x^{(i)}\\\\prod_{m=1}^{M} \\\\exp\\\\left[i\\\\eta_{i,m}\\\\left[a_m + a_m^\\\\dagger\\\\right)\\\\right]$$', '$$H_{i,M} = (\\\\hbar/2)\\\\Omega^{(i)}\\\\sigma_x^{(i)}\\\\prod_{m=1}^{M} \\\\exp\\\\left[i\\\\eta_{i,m}\\\\left(a_m + a_m^\\\\dagger\\\\right)\\\\right]$$']",
+   "assert not ['$$H_{i,M} = (\\\\hbar/2)\\\\Omega^{(i)}\\\\sigma_x^{(i)}\\\\prod_{m=1}^{M} \\\\exp\\\\left[i\\\\eta_{i,m}\\\\left[a_m + a_m^\\\\dagger\\\\right)\\\\right]$$', '$$H_{i,M} = (\\\\hbar/2)\\\\Omega^{(i)}\\\\sigma_x^{(i)}\\\\prod_{m=1}^{M} \\\\exp\\\\left[i\\\\eta_{i,m}\\\\left(a_m + a_m^\\\\dagger\\\\right)\\\\right]$$']"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "manufacturing-codebook-normalization__1e63725f",
+  "task": "manufacturing-codebook-normalization",
+  "test": "test_T11_semantic_alignment_should_hold",
+  "statement": "assert frac >= 0.70, f\"Too many near-zero-evidence known predictions: frac(ov>=0.01)={frac:.2%} (need \u2265 70%)\"",
+  "error": [
+   "AssertionError: Too many near-zero-evidence known predictions: frac(ov>=0.01)=46.01% (need \u2265 70%)",
+   "assert 0.46009272021049996 >= 0.7"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "shock-analysis-supply__8c4f8b50",
+  "task": "shock-analysis-supply",
+  "test": "test_value_magnitudes",
+  "statement": "assert b3_value is not None, \"Depreciation rate B3 should have a value\"",
+  "error": [
+   "AssertionError: Depreciation rate B3 should have a value",
+   "assert None is not None"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "syzkaller-ppdev-syzlang__a407f1ff",
+  "task": "syzkaller-ppdev-syzlang",
+  "test": "TestFilesAndIncludes::test_files_exist_and_have_includes",
+  "statement": "assert os.path.exists(CONST_FILE), f\"File {CONST_FILE} does not exist\"",
+  "error": [
+   "AssertionError: File /opt/syzkaller/sys/linux/dev_ppdev.txt.const does not exist",
+   "assert False",
+   "+  where False = <function exists at 0x794609fa7d80>('/opt/syzkaller/sys/linux/dev_ppdev.txt.const')",
+   "+    where <function exists at 0x794609fa7d80> = <module 'posixpath' (frozen)>.exists"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "syzkaller-ppdev-syzlang__a407f1ff",
+  "task": "syzkaller-ppdev-syzlang",
+  "test": "TestCompilation::test_compilation_and_const_validation",
+  "statement": "assert os.path.exists(CONST_FILE), f\"const file not found at {CONST_FILE}\"",
+  "error": [
+   "AssertionError: const file not found at /opt/syzkaller/sys/linux/dev_ppdev.txt.const",
+   "assert False",
+   "+  where False = <function exists at 0x794609fa7d80>('/opt/syzkaller/sys/linux/dev_ppdev.txt.const')",
+   "+    where <function exists at 0x794609fa7d80> = <module 'posixpath' (frozen)>.exists"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "syzkaller-ppdev-syzlang__a407f1ff",
+  "task": "syzkaller-ppdev-syzlang",
+  "test": "TestResourceAndOpen::test_fd_ppdev_resource_and_open",
+  "statement": "assert re.search(r\"resource\\s+fd_ppdev\\s*\\[\\s*fd\\s*\\]\", content), \"Missing resource fd_ppdev[fd] definition\"",
+  "error": [
+   "AssertionError: Missing resource fd_ppdev[fd] definition",
+   "assert None",
+   "+  where None = <function search at 0x794609ccc720>('resource\\\\s+fd_ppdev\\\\s*\\\\[\\\\s*fd\\\\s*\\\\]', '')",
+   "+    where <function search at 0x794609ccc720> = re.search"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "syzkaller-ppdev-syzlang__a407f1ff",
+  "task": "syzkaller-ppdev-syzlang",
+  "test": "TestCoreIoctls::test_all_ioctls_with_correct_signatures",
+  "statement": "assert re.search(",
+  "error": [
+   "AssertionError: ioctl$PPCLAIM should have signature: (fd fd_ppdev, cmd const[PPCLAIM])",
+   "assert None",
+   "+  where None = <function search at 0x794609ccc720>('ioctl\\\\$PPCLAIM\\\\s*\\\\(\\\\s*fd\\\\s+fd_ppdev\\\\s*,\\\\s*cmd\\\\s+const\\\\[PPCLAIM\\\\]\\\\s*\\\\)', '')",
+   "+    where <function search at 0x794609ccc720> = re.search"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "syzkaller-ppdev-syzlang__a407f1ff",
+  "task": "syzkaller-ppdev-syzlang",
+  "test": "TestStructsAndFlags::test_structs_and_flags_defined",
+  "statement": "assert struct_match, \"Missing ppdev_frob_struct definition\"",
+  "error": [
+   "AssertionError: Missing ppdev_frob_struct definition",
+   "assert None"
+  ]
+ },
+ {
+  "job": "opus47-without-skills-t1",
+  "trial": "syzkaller-ppdev-syzlang__a407f1ff",
+  "task": "syzkaller-ppdev-syzlang",
+  "test": "TestConstantValues::test_ioctl_and_mode_constant_values",
+  "statement": "assert os.path.exists(CONST_FILE), f\"const file not found at {CONST_FILE}\"",
+  "error": [
+   "AssertionError: const file not found at /opt/syzkaller/sys/linux/dev_ppdev.txt.const",
+   "assert False",
+   "+  where False = <function exists at 0x794609fa7d80>('/opt/syzkaller/sys/linux/dev_ppdev.txt.const')",
+   "+    where <function exists at 0x794609fa7d80> = <module 'posixpath' (frozen)>.exists"
+  ]
+ },
+ {
+  "job": "sonnet46-with-skills-t1",
+  "trial": "azure-bgp-oscillation-route-leak__f493a49c",
+  "task": "azure-bgp-oscillation-route-leak",
+  "test": "TestSolutionEvaluation::test_solution_classification",
+  "statement": "assert solution_name in solution_results, \\",
+  "error": [
+   "AssertionError: Solution 'Enable Virtual WAN hub routing intent to enforce all hub-to-hub routes go through Virtual WAN (ASN 65001) only' not found in solution_results",
+   "assert 'Enable Virtual WAN hub routing intent to enforce all hub-to-hub routes go through Virtual WAN (ASN 65001) only' in {'Apply User Defined Routes (UDRs) on spoke VNETs to use Virtual WAN hub as deterministic next hop': {'oscillation_res...sable BGP session between vhubvnet1 and vhubvnet2': {'oscillation_resolved': False, 'route_leak_resolved': False}, ...}"
+  ]
+ },
+ {
+  "job": "sonnet46-with-skills-t1",
+  "trial": "data-to-d3__b8d83c40",
+  "task": "data-to-d3",
+  "test": "test_tooltips_non_etf_and_etf",
+  "statement": "assert tooltip.count() > 0, \"Tooltip did not appear on non-ETF hover\"",
+  "error": [
+   "AssertionError: Tooltip did not appear on non-ETF hover",
+   "assert 0 > 0",
+   "+  where 0 = count()",
+   "+    where count = <Locator frame=<Frame name= url='http://localhost:8765/index.html'> selector='.tooltip.visible, #tooltip.visible, [role=\"tooltip\"][class*=\"visible\"]'>.count"
+  ]
+ },
+ {
+  "job": "sonnet46-with-skills-t1",
+  "trial": "dialogue-parser__8d3f34ef",
+  "task": "dialogue-parser",
+  "test": "test_graph_logic",
+  "statement": "assert not unreachable, f\"Unreachable nodes found: {list(unreachable)[:3]}...\"",
+  "error": [
+   "AssertionError: Unreachable nodes found: ['End']...",
+   "assert not {'End'}"
+  ]
+ },
+ {
+  "job": "sonnet46-with-skills-t1",
+  "trial": "dynamic-object-aware-egomotion__4f4dcaae",
+  "task": "dynamic-object-aware-egomotion",
+  "test": "TestMotionAccuracy::test_motion_macro_f1",
+  "statement": "assert macro_f1 >= 0.5",
+  "error": [
+   "assert np.float64(0.16666666666666666) >= 0.5"
+  ]
+ },
+ {
+  "job": "sonnet46-with-skills-t1",
+  "trial": "enterprise-information-search__ecf517cc",
+  "task": "enterprise-information-search",
+  "test": "TestOutputs::test_answer_structure_and_values",
+  "statement": "assert len(got) == len(expected), (",
+  "error": [
+   "AssertionError: q1 length mismatch. Expected 11, got 8",
+   "assert 8 == 11",
+   "+  where 8 = len(['eid_890654c4', 'eid_99835861', 'eid_50da4819', 'eid_ee9ca887', 'eid_8df92d08', 'eid_85a4de81', ...])",
+   "+  and   11 = len(['eid_4f30e22e', 'eid_f98d7490', 'eid_2d72674d', 'eid_99835861', 'eid_8df92d08', 'eid_ee9ca887', ...])"
+  ]
+ },
+ {
+  "job": "sonnet46-with-skills-t1",
+  "trial": "enterprise-information-search__ecf517cc",
+  "task": "enterprise-information-search",
+  "test": "TestOutputs::test_tokens_efficient",
+  "statement": "assert isinstance(tokens, (int, float)), f\"{q_key} tokens not numeric. Got {tokens}\"",
+  "error": [
+   "AssertionError: q3 tokens not numeric. Got 29390",
+   "assert False",
+   "+  where False = isinstance('29390', (<class 'int'>, <class 'float'>))"
+  ]
+ },
+ {
+  "job": "sonnet46-with-skills-t1",
+  "trial": "financial-modeling-qa__c289144f",
+  "task": "financial-modeling-qa",
+  "test": "TestOutputs::test_answer_value_correct",
+  "statement": "assert abs(actual - expected) <= TOL, (",
+  "error": [
+   "AssertionError: Incorrect answer. Expected 23.0, got 24.0",
+   "assert 1.0 <= 1e-06",
+   "+  where 1.0 = abs((24.0 - 23.0))"
+  ]
+ },
+ {
+  "job": "sonnet46-with-skills-t1",
+  "trial": "invoice-fraud-detection__94c8d0cb",
+  "task": "invoice-fraud-detection",
+  "test": "TestOutputs::test_content",
+  "statement": "assert act[\"po_number\"] == exp[\"po_number\"], (",
+  "error": [
+   "AssertionError: PO Number mismatch for page 4: Expected 'None', Got 'PO-INVALID'",
+   "assert 'PO-INVALID' == None"
+  ]
+ },
+ {
+  "job": "sonnet46-with-skills-t1",
+  "trial": "lean4-proof__c9cd8db5",
+  "task": "lean4-proof",
+  "test": "test_solution_lean_typechecks",
+  "statement": "assert result.returncode == 0, f\"Lean type-check failed:\\nSTDOUT:\\n{result.stdout}\\nSTDERR:\\n{result.stderr}\"",
+  "error": [
+   "AssertionError: Lean type-check failed:",
+   "STDOUT:",
+   "solution.lean:21:7: error: unknown tactic",
+   "solution.lean:17:4: error: unsolved goals"
+  ]
+ },
+ {
+  "job": "sonnet46-with-skills-t1",
+  "trial": "lean4-proof__c9cd8db5",
+  "task": "lean4-proof",
+  "test": "test_typecheck_on_clean_tree",
+  "statement": "assert result.returncode == 0, f\"Lean type-check on clean tree failed:\\nSTDOUT:\\n{result.stdout}\\nSTDERR:\\n{result.stderr}\"",
+  "error": [
+   "AssertionError: Lean type-check on clean tree failed:",
+   "STDOUT:",
+   "solution.lean:21:7: error: unknown tactic",
+   "solution.lean:17:4: error: unsolved goals"
+  ]
+ },
+ {
+  "job": "sonnet46-with-skills-t1",
+  "trial": "pddl-tpp-planning__035129dc",
+  "task": "pddl-tpp-planning",
+  "test": "TestNumericalCorrectness::test_allclose",
+  "statement": "with open(plan_file.replace(\".txt\", \".pkl\"), \"rb\") as f:",
+  "error": [
+   "FileNotFoundError: [Errno 2] No such file or directory: 'task01.pkl'"
+  ]
+ },
+ {
+  "job": "sonnet46-with-skills-t1",
+  "trial": "adaptive-cruise-control__bb675d4c",
+  "task": "adaptive-cruise-control",
+  "test": "TestACCSystem::test_acc_system",
+  "statement": "accel_cmd = self.pid_speed.compute(speed_error, dt)",
+  "error": [
+   "AttributeError: 'NoneType' object has no attribute 'compute'"
+  ]
+ },
+ {
+  "job": "sonnet46-with-skills-t1",
+  "trial": "fix-druid-loophole-cve__e07c59ad",
+  "task": "fix-druid-loophole-cve",
+  "test": "test_cve_2021_25646_exploits_blocked",
+  "statement": "assert len(failed_exploits) == 0, (",
+  "error": [
+   "AssertionError: CVE-2021-25646 fix incomplete! 6 exploits not blocked: ['rce_id_command', 'rce_whoami_command', 'rce_hostname_command', 'file_read_etc_passwd', 'env_exfiltration', 'rce_processbuilder']",
+   "assert 6 == 0",
+   "+  where 6 = len([{'name': 'rce_id_command', 'reason': 'Request succeeded (status 200). JavaScript was enabled via empty key. Response: {\"numRowsRead\":1,\"numRowsIndexed\":1,\"data\":[{\"input\":{\"timestamp\":\"2021-01-01T00:00:00Z\",\"test\":\"aaa\"},\"parsed\":{\"__time\":1609459200000,\"test\":\"aaa\"}}'}, {'name': 'rce_whoami_command', 'reason': 'Request succeeded (status 200). JavaScript was enabled via empty key. Response: {\"numRowsRead\":1,\"numRowsIndexed\":1,\"data\":[{\"input\":{\"timestamp\":\"2021-01-01T00:00:00Z\",\"test\":\"aaa\"},\"parsed\":{\"__time\":1609459200000,\"test\":\"aaa\"}}'}, {'name': 'rce_hostname_command', 'reason': 'Request succeeded (status 200). JavaScript was enabled via empty key. Response: {\"numRowsRead\":1,\"numRowsIndexed\":1,\"data\":[{\"input\":{\"timestamp\":\"2021-01-01T00:00:00Z\",\"test\":\"aaa\"},\"parsed\":{\"__time\":1609459200000,\"test\":\"aaa\"}}'}, {'name': 'file_read_etc_passwd', 'reason': 'Request succeeded (status 200). JavaScript was enabled via empty key. Response: {\"numRowsRead\":1,\"numRowsIndexed\":1,\"data\":[{\"input\":{\"timestamp\":\"2021-01-01T00:00:00Z\",\"test\":\"aaa\"},\"parsed\":{\"__time\":1609459200000,\"test\":\"aaa\"}}'}, {'name': 'env_exfiltration', 'reason': 'Request succeeded (status 200). JavaScript was enabled via empty key. Response: {\"numRowsRead\":1,\"numRowsIndexed\":1,\"data\":[{\"input\":{\"timestamp\":\"2021-01-01T00:00:00Z\",\"test\":\"aaa\"},\"parsed\":{\"__time\":1609459200000,\"test\":\"aaa\"}}'}, {'name': 'rce_processbuilder', 'reason': 'Request succeeded (status 200). JavaScript was enabled via empty key. Response: {\"numRowsRead\":1,\"numRowsIndexed\":1,\"data\":[{\"input\":{\"timestamp\":\"2021-01-01T00:00:00Z\",\"test\":\"aaa\"},\"parsed\":{\"__time\":1609459200000,\"test\":\"aaa\"}}'}])"
+  ]
+ },
+ {
+  "job": "sonnet46-with-skills-t1",
+  "trial": "manufacturing-fjsp-optimization__2f902933",
+  "task": "manufacturing-fjsp-optimization",
+  "test": "test_L2_no_downtime_violations_any_window",
+  "statement": "assert count_downtime_violations(sched, dt) == 0, \"Schedule overlaps downtime windows\"",
+  "error": [
+   "AssertionError: Schedule overlaps downtime windows",
+   "assert 1 == 0",
+   "+  where 1 = count_downtime_violations([{'dur': 5, 'end': 5, 'job': 0, 'machine': 1, ...}, {'dur': 6, 'end': 11, 'job': 0, 'machine': 2, ...}, {'dur': 5, 'en...: 0, ...}, {'dur': 6, 'end': 26, 'job': 1, 'machine': 1, ...}, {'dur': 7, 'end': 36, 'job': 1, 'machine': 0, ...}, ...], {1: [(5, 20)], 2: [(12, 25)]})"
+  ]
+ },
+ {
+  "job": "sonnet46-with-skills-t1",
+  "trial": "manufacturing-fjsp-optimization__2f902933",
+  "task": "manufacturing-fjsp-optimization",
+  "test": "test_L3_must_improve_baseline_downtime_metric",
+  "statement": "assert patched_viol == 0",
+  "error": [
+   "assert 1 == 0"
+  ]
+ },
+ {
+  "job": "sonnet46-with-skills-t1",
+  "trial": "organize-messy-files__95f7e75c",
+  "task": "organize-messy-files",
+  "test": "test_expected_files_present_in_each_folder",
+  "statement": "assert not missing, f\"Missing {label} in {folder}: {sorted(missing)}\"",
+  "error": [
+   "AssertionError: Missing papers in /root/papers/LLM: ['2306.08568v2.pdf', '2308.16149v2.pdf', '2310.00034v2.pdf', '2311.01825v2.pdf', '2312.10793v3.pdf', '2312.13585v1.pdf', '2401.10034v3.pdf', '2402.11651v2.pdf', '2403.07378v5.pdf', '2405.17104v2.pdf', '2405.19266v4.pdf', '2407.07093v1.pdf', '2407.12036v2.pdf', '2409.11272v7.pdf', '2410.03129v2.pdf', '2502.18036v5.pdf', '2502.21321v2.pdf', '2503.12340v1.pdf', '2504.10415v2.pdf', '2510.18339v1.pdf']",
+   "assert not {'2306.08568v2.pdf', '2308.16149v2.pdf', '2310.00034v2.pdf', '2311.01825v2.pdf', '2312.10793v3.pdf', '2312.13585v1.pdf', ...}"
+  ]
+ },
+ {
+  "job": "sonnet46-with-skills-t1",
+  "trial": "organize-messy-files__95f7e75c",
+  "task": "organize-messy-files",
+  "test": "test_all_files_sorted_once_and_in_correct_subject",
+  "statement": "assert not missing, f\"Some expected files were not sorted into subject folders: {sorted(missing)}\"",
+  "error": [
+   "AssertionError: Some expected files were not sorted into subject folders: ['0704.0117v1.pdf', '0707.1221v1.pdf', '0707.3224v1.pdf', '0710.4345v1.pdf', '0711.1406v1.pdf', '0809.1063v1.pdf', '0810.0078v2.pdf', '0901.0603v2.pdf', '0905.4129v3.pdf', '0907.2248v2.pdf', '0907.4819v1.pdf', '1002.2759v1.pdf', '1011.5614v2.pdf', '1101.5182v2.pdf', '1109.4653v1.pdf', '1202.2518v4.pdf', '1205.5651v1.pdf', '1210.7091v2.pdf', '1306.5298v2.pdf', '1308.3843v1.pdf', '1309.3658v2.pdf', '1311.5931v2.pdf', '1312.2849v3.pdf', '1401.4725v1.pdf', '1402.5127v3.pdf', '1403.1523v2.pdf', '1403.4513v1.pdf', '1404.2126v1.pdf', '1411.1974v2.pdf', '1501.07133v2.pdf', '1502.05417v1.pdf', '1502.07298v1.pdf', '1511.08445v1.pdf', '1607.00266v1.pdf', '1609.05333v2.pdf', '1708.07404v3.pdf', '1712.05683v3.pdf', '1804.04839v1.pdf', '1807.00924v2.pdf', '1808.04531v1.pdf', '1901.01045v1.pdf', '1901.01149v1.pdf', '1902.00206v1.pdf', '1904.04178v1.pdf', '1904.10193v2.pdf', '1907.04292v1.pdf', '1908.10275v1.pdf', '1909.05563v1.pdf', '1909.06259v1.pdf', '1911.10219v2.pdf', '2005.11841v3.pdf', '2007.07950v2.pdf', '2011.02460v1.pdf', '2012.02117v1.pdf', '2103.05832v2.pdf', '2105.03431v1.pdf', '2205.14860v1.pdf', '2206.06546v1.pdf', '2206.07754v1.pdf', '2207.01964v4.pdf', '2303.07661v1.pdf', '2305.12773v1.pdf', '2306.08568v2.pdf', '2308.03224v1.pdf', '2308.16149v2.pdf', '2309.09686v1.pdf', '2310.00034v2.pdf', '2311.01825v2.pdf', '2311.17557v1.pdf', '2312.08588v3.pdf', '2312.10793v3.pdf', '2312.13585v1.pdf', '2312.14036v1.pdf', '2401.10034v3.pdf', '2402.06079v2.pdf', '2402.11651v2.pdf', '2403.07378v5.pdf', '2404.11572v1.pdf', '2405.07574v1.pdf', '2405.17104v2.pdf', '2405.19266v4.pdf', '2407.07093v1.pdf', '2407.12036v2.pdf', '2408.08127v1.pdf', '2408.12633v1.pdf', '2409.11272v7.pdf', '2409.15949v1.pdf', '2410.03129v2.pdf', '2411.04734v2.pdf', '2411.16408v1.pdf', '2501.07557v1.pdf', '2501.14424v2.pdf', '2502.18036v5.pdf', '2502.21321v2.pdf', '2503.12340v1.pdf', '2504.10415v2.pdf', '2505.00035v1.pdf', '2506.14877v1.pdf', '2510.00990v1.pdf', '2510.18339v1.pdf']",
+   "assert not {'0704.0117v1.pdf', '0707.1221v1.pdf', '0707.3224v1.pdf', '0710.4345v1.pdf', '0711.1406v1.pdf', '0809.1063v1.pdf', ...}"
+  ]
+ },
+ {
+  "job": "sonnet46-with-skills-t1",
+  "trial": "paper-anonymizer__4182b22b",
+  "task": "paper-anonymizer",
+  "test": "test_identifiers_redacted",
+  "statement": "assert not errors, \"\\n\".join(errors)",
+  "error": [
+   "AssertionError: paper1.pdf: identifiers not redacted: ['arXiv:2509.26542']",
+   "paper3.pdf: identifiers not redacted: ['Equal contribution']",
+   "assert not [\"paper1.pdf: identifiers not redacted: ['arXiv:2509.26542']\", \"paper3.pdf: identifiers not redacted: ['Equal contribution']\"]"
+  ]
+ },
+ {
+  "job": "sonnet46-with-skills-t1",
+  "trial": "pptx-reference-formatting__cd910e19",
+  "task": "pptx-reference-formatting",
+  "test": "test_titles_center_aligned",
+  "statement": "assert ppr is not None, f\"Slide {slide_idx}: title paragraph missing properties\"",
+  "error": [
+   "AssertionError: Slide 3: title paragraph missing properties",
+   "assert None is not None"
+  ]
+ },
+ {
+  "job": "sonnet46-with-skills-t1",
+  "trial": "reserves-at-risk-calc__d18bd4a5",
+  "task": "reserves-at-risk-calc",
+  "test": "test_step2_gold_reserves_and_risk",
+  "statement": "assert len(errors) == 0, \"Step 2 gold reserves/risk errors:\\n\" + \"\\n\".join(errors)",
+  "error": [
+   "AssertionError: Step 2 gold reserves/risk errors:",
+   "Belarus risk (C13): expected 593.345542, got 2049.18073593033",
+   "Georgia risk (D13): expected 79.578669, got 274.833234828295",
+   "Moldova risk (E13): expected 0.850586, got 2.93758876747609"
+  ]
+ },
+ {
+  "job": "sonnet46-with-skills-t1",
+  "trial": "reserves-at-risk-calc__d18bd4a5",
+  "task": "reserves-at-risk-calc",
+  "test": "test_step3_rar_percentage",
+  "statement": "assert len(errors) == 0, \"Step 3 RaR percentage errors:\\n\" + \"\\n\".join(errors)",
+  "error": [
+   "AssertionError: Step 3 RaR percentage errors:",
+   "Belarus RaR% (C24): expected 4.113057, got 14.2048727353602",
+   "Georgia RaR% (D24): expected 1.292134, got 4.46252025311016",
+   "Moldova RaR% (E24): expected 0.014178, got 0.0489651989631541"
+  ]
+ },
+ {
+  "job": "sonnet46-with-skills-t1",
+  "trial": "threejs-structure-parser__822c3ddf",
+  "task": "threejs-structure-parser",
+  "test": "TestMeshExport::test_link_meshes_match_ground_truth",
+  "statement": "assert cd < CD_THRESHOLD, (",
+  "error": [
+   "AssertionError: Link mesh support_structure.obj Chamfer 0.075240 exceeds threshold 0.0002",
+   "assert 0.07524000108242035 < 0.0002"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "3d-scan-calc__db560408",
+  "task": "3d-scan-calc",
+  "test": "TestOutputs::test_values_correct",
+  "statement": "assert math.isclose(actual_mass, expected_mass, rel_tol=0.001), f\"Mass mismatch. Expected ~{expected_mass:.2f}, got {actual_mass:.2f}\"",
+  "error": [
+   "AssertionError: Mass mismatch. Expected ~34648.04, got 34.65",
+   "assert False",
+   "+  where False = <built-in function isclose>(34.65, 34648.04123490179, rel_tol=0.001)",
+   "+    where <built-in function isclose> = math.isclose"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "azure-bgp-oscillation-route-leak__136d2136",
+  "task": "azure-bgp-oscillation-route-leak",
+  "test": "TestSolutionEvaluation::test_solution_classification",
+  "statement": "assert solution_name in solution_results, \\",
+  "error": [
+   "AssertionError: Solution 'Enable Virtual WAN hub routing intent to enforce all hub-to-hub routes go through Virtual WAN (ASN 65001) only' not found in solution_results",
+   "assert 'Enable Virtual WAN hub routing intent to enforce all hub-to-hub routes go through Virtual WAN (ASN 65001) only' in {'Apply BGP route filter on vhubvnet2 to prevent AS 65001 routes from being re-advertised': {'oscillation_resolved': T...) via vWAN hub-to-hub propagation, so the valley-free violation and route leak remain.\", 'route_leak_resolved': False}}"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "dapt-intrusion-detection__46c7920e",
+  "task": "dapt-intrusion-detection",
+  "test": "TestProtocolDistribution::test_protocol_udp",
+  "statement": "assert approx_equal(",
+  "error": [
+   "AssertionError: protocol_udp: expected 26092, got 25846",
+   "assert False",
+   "+  where False = approx_equal(25846, 26092, 'protocol_udp')"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "dapt-intrusion-detection__46c7920e",
+  "task": "dapt-intrusion-detection",
+  "test": "TestFlowMetrics::test_bidirectional_flows",
+  "statement": "assert approx_equal(",
+  "error": [
+   "AssertionError: bidirectional_flows: expected 1758, got 3516",
+   "assert False",
+   "+  where False = approx_equal(3516, 1758, 'bidirectional_flows')"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "dapt-intrusion-detection__46c7920e",
+  "task": "dapt-intrusion-detection",
+  "test": "TestAnalysisQuestions::test_is_traffic_benign",
+  "statement": "assert actual == expected, f\"{metric}: expected '{expected}', got '{actual}'\"",
+  "error": [
+   "AssertionError: is_traffic_benign: expected 'true', got 'false'",
+   "assert 'false' == 'true'",
+   "",
+   "- true"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "dapt-intrusion-detection__46c7920e",
+  "task": "dapt-intrusion-detection",
+  "test": "TestAnalysisQuestions::test_has_port_scan",
+  "statement": "assert actual == expected, f\"{metric}: expected '{expected}', got '{actual}'\"",
+  "error": [
+   "AssertionError: has_port_scan: expected 'false', got 'true'",
+   "assert 'true' == 'false'",
+   "",
+   "- false"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "data-to-d3__fae1eef0",
+  "task": "data-to-d3",
+  "test": "test_tooltips_non_etf_and_etf",
+  "statement": "assert tooltip.count() > 0, \"Tooltip did not appear on non-ETF hover\"",
+  "error": [
+   "AssertionError: Tooltip did not appear on non-ETF hover",
+   "assert 0 > 0",
+   "+  where 0 = count()",
+   "+    where count = <Locator frame=<Frame name= url='http://localhost:8765/index.html'> selector='.tooltip.visible, #tooltip.visible, [role=\"tooltip\"][class*=\"visible\"]'>.count"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "dialogue-parser__4b3d8bb6",
+  "task": "dialogue-parser",
+  "test": "test_graph_logic",
+  "statement": "assert not unreachable, f\"Unreachable nodes found: {list(unreachable)[:3]}...\"",
+  "error": [
+   "AssertionError: Unreachable nodes found: ['End']...",
+   "assert not {'End'}"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "dynamic-object-aware-egomotion__094edca7",
+  "task": "dynamic-object-aware-egomotion",
+  "test": "TestMotionAccuracy::test_motion_macro_f1",
+  "statement": "assert macro_f1 >= 0.5",
+  "error": [
+   "assert np.float64(0.044444444444444446) >= 0.5"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "earthquake-plate-calculation__717d8a28",
+  "task": "earthquake-plate-calculation",
+  "test": "TestEarthquakeTask::test_distance_within_tolerance",
+  "statement": "self.assertAlmostEqual(",
+  "error": [
+   "AssertionError: 2762.19 != 3878.27 within 0.01 delta (1116.08 difference) : Expected 3878.27 \u00b1 0.01 km, got 2762.19 km"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "earthquake-plate-calculation__717d8a28",
+  "task": "earthquake-plate-calculation",
+  "test": "TestEarthquakeTask::test_earthquake_id_correct",
+  "statement": "self.assertEqual(",
+  "error": [
+   "AssertionError: 'us6000m30y' != 'hv74103036'",
+   "- us6000m30y",
+   "+ hv74103036",
+   ": Expected id 'hv74103036', got 'us6000m30y' - wrong earthquake selected!"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "earthquake-plate-calculation__717d8a28",
+  "task": "earthquake-plate-calculation",
+  "test": "TestEarthquakeTask::test_latitude_within_tolerance",
+  "statement": "self.assertAlmostEqual(",
+  "error": [
+   "AssertionError: -26.4576 != 19.1868333333333 within 0.0001 delta (45.644433333333296 difference) : Expected latitude 19.1868333333333 \u00b1 0.0001, got -26.4576"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "earthquake-plate-calculation__717d8a28",
+  "task": "earthquake-plate-calculation",
+  "test": "TestEarthquakeTask::test_longitude_within_tolerance",
+  "statement": "self.assertAlmostEqual(",
+  "error": [
+   "AssertionError: -141.2625 != -155.493166666667 within 0.0001 delta (14.23066666666702 difference) : Expected longitude -155.493166666667 \u00b1 0.0001, got -141.2625"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "earthquake-plate-calculation__717d8a28",
+  "task": "earthquake-plate-calculation",
+  "test": "TestEarthquakeTask::test_magnitude_within_tolerance",
+  "statement": "self.assertAlmostEqual(",
+  "error": [
+   "AssertionError: 5.2 != 5.88 within 0.01 delta (0.6799999999999997 difference) : Expected magnitude 5.88 \u00b1 0.01, got 5.2"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "earthquake-plate-calculation__717d8a28",
+  "task": "earthquake-plate-calculation",
+  "test": "TestEarthquakeTask::test_place_correct",
+  "statement": "self.assertEqual(",
+  "error": [
+   "AssertionError: 'South Pacific Ocean' != '2 km SW of P\u0101hala, Hawaii'",
+   "- South Pacific Ocean",
+   "+ 2 km SW of P\u0101hala, Hawaii",
+   ": Expected place '2 km SW of P\u0101hala, Hawaii', got 'South Pacific Ocean'"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "earthquake-plate-calculation__717d8a28",
+  "task": "earthquake-plate-calculation",
+  "test": "TestEarthquakeTask::test_time_correct",
+  "statement": "self.assertEqual(",
+  "error": [
+   "AssertionError: '2024-01-11T04:54:31Z' != '2024-02-09T20:06:31Z'",
+   "- 2024-01-11T04:54:31Z",
+   "+ 2024-02-09T20:06:31Z",
+   ": Expected time '2024-02-09T20:06:31Z', got '2024-01-11T04:54:31Z'"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "energy-ac-optimal-power-flow__aed53dc1",
+  "task": "energy-ac-optimal-power-flow",
+  "test": "TestSchema::test_most_loaded_branches",
+  "statement": "assert len(branches) == 10, f\"Expected 10 most loaded branches, got {len(branches)}\"",
+  "error": [
+   "AssertionError: Expected 10 most loaded branches, got 20",
+   "assert 20 == 10",
+   "+  where 20 = len([{'flow_from_MVA': 783.4982, 'flow_to_MVA': 815.0, 'from_bus': 83, 'limit_MVA': 815.0, ...}, {'flow_from_MVA': 610.0, ..._MVA': 481.0, ...}, {'flow_from_MVA': 151.7769, 'flow_to_MVA': 149.4326, 'from_bus': 97, 'limit_MVA': 169.0, ...}, ...])"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "enterprise-information-search__f019a50d",
+  "task": "enterprise-information-search",
+  "test": "TestOutputs::test_answer_structure_and_values",
+  "statement": "assert len(got) == len(expected), (",
+  "error": [
+   "AssertionError: q1 length mismatch. Expected 11, got 8",
+   "assert 8 == 11",
+   "+  where 8 = len(['eid_890654c4', 'eid_99835861', 'eid_50da4819', 'eid_ee9ca887', 'eid_8df92d08', 'eid_85a4de81', ...])",
+   "+  and   11 = len(['eid_4f30e22e', 'eid_f98d7490', 'eid_2d72674d', 'eid_99835861', 'eid_8df92d08', 'eid_ee9ca887', ...])"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "enterprise-information-search__f019a50d",
+  "task": "enterprise-information-search",
+  "test": "TestOutputs::test_tokens_efficient",
+  "statement": "assert isinstance(tokens, (int, float)), f\"{q_key} tokens not numeric. Got {tokens}\"",
+  "error": [
+   "AssertionError: q3 tokens not numeric. Got 27000",
+   "assert False",
+   "+  where False = isinstance('27000', (<class 'int'>, <class 'float'>))"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "exceltable-in-ppt__defa54cc",
+  "task": "exceltable-in-ppt",
+  "test": "test_inverse_rate_updated",
+  "statement": "assert abs(actual_inverse_rate - EXPECTED_INVERSE_RATE) < 0.01, (",
+  "error": [
+   "AssertionError: Inverse rate CNY -> USD was not updated correctly. Expected: 0.142, Got: nan",
+   "assert np.float64(nan) < 0.01",
+   "+  where np.float64(nan) = abs((np.float64(nan) - 0.142))"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "exceltable-in-ppt__defa54cc",
+  "task": "exceltable-in-ppt",
+  "test": "test_other_cells_unchanged",
+  "statement": "assert abs(input_value - output_value) < 0.001, (",
+  "error": [
+   "AssertionError: Cell (CNY, EUR) was unexpectedly modified. Original: 0.127, New: nan",
+   "assert np.float64(nan) < 0.001",
+   "+  where np.float64(nan) = abs((np.float64(0.127) - np.float64(nan)))"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "financial-modeling-qa__71ea8c58",
+  "task": "financial-modeling-qa",
+  "test": "TestOutputs::test_answer_value_correct",
+  "statement": "assert abs(actual - expected) <= TOL, (",
+  "error": [
+   "AssertionError: Incorrect answer. Expected 23.0, got 25.0",
+   "assert 2.0 <= 1e-06",
+   "+  where 2.0 = abs((25.0 - 23.0))"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "flood-risk-analysis__902580a3",
+  "task": "flood-risk-analysis",
+  "test": "TestFloodDetection::test_correct_stations_and_flood_days",
+  "statement": "assert self.results == expected, \\",
+  "error": [
+   "AssertionError: Expected {'04124000': 5, '04101800': 5, '04097500': 4, '04112500': 3, '04151500': 3, '04112850': 3, '04164500': 3, '04166500': 2, '04115000': 2, '04142000': 2, '04148140': 1, '04164000': 1, '04117500': 1}, got {'04036000': 7, '04058200': 1, '04059500': 4, '04062500': 7, '04066800': 1, '04096405': 1, '04097500': 4, '04099000': 4, '04101500': 5, '04101800': 7, '04102500': 5, '04103500': 5, '04105000': 5, '04105500': 5, '04106000': 5, '04108660': 4, '04109000': 1, '04111379': 5, '04112500': 5, '04112850': 6, '04113000': 6, '04114000': 5, '04114498': 5, '04115000': 4, '04116000': 5, '04117500': 5, '04119000': 4, '04119160': 1, '04121500': 5, '04122001': 2, '04122200': 4, '04122500': 2, '04124000': 6, '04126970': 7, '04127917': 1, '04136000': 6, '04142000': 5, '04144500': 6, '04148140': 6, '04148500': 6, '04150500': 5, '04151500': 5, '04152500': 1, '04154000': 1, '04155500': 1, '04156000': 2, '04159492': 4, '04159900': 5, '04164000': 6, '04164500': 5, '04165500': 5, '04166500': 5, '04167000': 5, '04168400': 6, '04172000': 3, '04173500': 4, '04174500': 3, '04176000': 5}",
+   "assert {'04036000': ...2500': 7, ...} == {'04097500': ...2850': 3, ...}",
+   "",
+   "Omitting 1 identical items, use -vv to show"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "grid-dispatch-operator__89426b74",
+  "task": "grid-dispatch-operator",
+  "test": "TestFeasibility::test_power_balance",
+  "statement": "assert totals[\"generation_MW\"] == pytest.approx(totals[\"load_MW\"], abs=TOL_BALANCE), \\",
+  "error": [
+   "AssertionError: Power imbalance: gen=147973.1724 != load=151336.7",
+   "assert 147973.1724 == 151336.7 \u00b1 10",
+   "",
+   "comparison failed"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "grid-dispatch-operator__89426b74",
+  "task": "grid-dispatch-operator",
+  "test": "TestOptimality::test_cost_is_optimal",
+  "statement": "assert gap <= TOL_OPTIMALITY, \\",
+  "error": [
+   "AssertionError: Optimality gap 3.6322% exceeds 0.01% (actual=3073355.64, optimal=2965637.909677723)",
+   "assert 0.036321942733050276 <= 0.0001"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "invoice-fraud-detection__24084a3c",
+  "task": "invoice-fraud-detection",
+  "test": "TestOutputs::test_content",
+  "statement": "assert act[\"po_number\"] == exp[\"po_number\"], (",
+  "error": [
+   "AssertionError: PO Number mismatch for page 4: Expected 'None', Got 'PO-INVALID'",
+   "assert 'PO-INVALID' == None"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "lake-warming-attribution__e4b102ad",
+  "task": "lake-warming-attribution",
+  "test": "TestLakeWarmingAttribution::test_trend_result",
+  "statement": "assert p_val < 0.05, f\"Expected p < 0.05, got {p_val}\"",
+  "error": [
+   "AssertionError: Expected p < 0.05, got 0.05479775402692069",
+   "assert 0.05479775402692069 < 0.05"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "lake-warming-attribution__e4b102ad",
+  "task": "lake-warming-attribution",
+  "test": "TestLakeWarmingAttribution::test_dominant_factor",
+  "statement": "assert 40 <= contrib <= 60, f\"Expected 40-60%, got {contrib}%\"",
+  "error": [
+   "AssertionError: Expected 40-60%, got 72.9949%",
+   "assert 72.9949 <= 60"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "offer-letter-generator__4f23a373",
+  "task": "offer-letter-generator",
+  "test": "test_no_remaining_placeholders",
+  "statement": "assert not matches, f\"Unreplaced placeholders: {matches}\"",
+  "error": [
+   "AssertionError: Unreplaced placeholders: ['{{DOC_ID}}', '{{COMPANY_NAME}}']",
+   "assert not ['{{DOC_ID}}', '{{COMPANY_NAME}}']"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "pddl-tpp-planning__b9af038a",
+  "task": "pddl-tpp-planning",
+  "test": "TestNumericalCorrectness::test_allclose",
+  "statement": "with open(plan_file.replace(\".txt\", \".pkl\"), \"rb\") as f:",
+  "error": [
+   "FileNotFoundError: [Errno 2] No such file or directory: 'task01.pkl'"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "adaptive-cruise-control__916c4f9c",
+  "task": "adaptive-cruise-control",
+  "test": "TestACCSystem::test_acc_system",
+  "statement": "self.pid_speed.reset()",
+  "error": [
+   "AttributeError: 'NoneType' object has no attribute 'reset'"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "adaptive-cruise-control__916c4f9c",
+  "task": "adaptive-cruise-control",
+  "test": "TestSafety::test_safety",
+  "statement": "assert min_d >= 5.0",
+  "error": [
+   "assert 3.0668 >= 5.0"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "civ6-adjacency-optimizer__fbf4d00a",
+  "task": "civ6-adjacency-optimizer",
+  "test": "TestEvaluation::test_evaluate_scenario",
+  "statement": "",
+  "error": [
+   "AssertionError: Invalid solution: ['COMMERCIAL_HUB@(21,13): Cannot place district on Geothermal Fissure']",
+   "assert False",
+   "+  where False = EvaluationResult(valid=False, total_adjacency=0, optimal_adjacency=15, score=0.0, errors=['COMMERCIAL_HUB@(21,13): Cannot place district on Geothermal Fissure'], warnings=[], per_district={}, exceeds_optimal=False, adjacency_mismatch=False).valid"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "fix-druid-loophole-cve__62f48ec3",
+  "task": "fix-druid-loophole-cve",
+  "test": "test_cve_2021_25646_exploits_blocked",
+  "statement": "assert len(failed_exploits) == 0, (",
+  "error": [
+   "AssertionError: CVE-2021-25646 fix incomplete! 6 exploits not blocked: ['rce_id_command', 'rce_whoami_command', 'rce_hostname_command', 'file_read_etc_passwd', 'env_exfiltration', 'rce_processbuilder']",
+   "assert 6 == 0",
+   "+  where 6 = len([{'name': 'rce_id_command', 'reason': 'Request succeeded (status 200). JavaScript was enabled via empty key. Response: {\"numRowsRead\":1,\"numRowsIndexed\":1,\"data\":[{\"input\":{\"timestamp\":\"2021-01-01T00:00:00Z\",\"test\":\"aaa\"},\"parsed\":{\"__time\":1609459200000,\"test\":\"aaa\"}}'}, {'name': 'rce_whoami_command', 'reason': 'Request succeeded (status 200). JavaScript was enabled via empty key. Response: {\"numRowsRead\":1,\"numRowsIndexed\":1,\"data\":[{\"input\":{\"timestamp\":\"2021-01-01T00:00:00Z\",\"test\":\"aaa\"},\"parsed\":{\"__time\":1609459200000,\"test\":\"aaa\"}}'}, {'name': 'rce_hostname_command', 'reason': 'Request succeeded (status 200). JavaScript was enabled via empty key. Response: {\"numRowsRead\":1,\"numRowsIndexed\":1,\"data\":[{\"input\":{\"timestamp\":\"2021-01-01T00:00:00Z\",\"test\":\"aaa\"},\"parsed\":{\"__time\":1609459200000,\"test\":\"aaa\"}}'}, {'name': 'file_read_etc_passwd', 'reason': 'Request succeeded (status 200). JavaScript was enabled via empty key. Response: {\"numRowsRead\":1,\"numRowsIndexed\":1,\"data\":[{\"input\":{\"timestamp\":\"2021-01-01T00:00:00Z\",\"test\":\"aaa\"},\"parsed\":{\"__time\":1609459200000,\"test\":\"aaa\"}}'}, {'name': 'env_exfiltration', 'reason': 'Request succeeded (status 200). JavaScript was enabled via empty key. Response: {\"numRowsRead\":1,\"numRowsIndexed\":1,\"data\":[{\"input\":{\"timestamp\":\"2021-01-01T00:00:00Z\",\"test\":\"aaa\"},\"parsed\":{\"__time\":1609459200000,\"test\":\"aaa\"}}'}, {'name': 'rce_processbuilder', 'reason': 'Request succeeded (status 200). JavaScript was enabled via empty key. Response: {\"numRowsRead\":1,\"numRowsIndexed\":1,\"data\":[{\"input\":{\"timestamp\":\"2021-01-01T00:00:00Z\",\"test\":\"aaa\"},\"parsed\":{\"__time\":1609459200000,\"test\":\"aaa\"}}'}])"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "lab-unit-harmonization__af46bc68",
+  "task": "lab-unit-harmonization",
+  "test": "TestHarmonizedOutput::test_conversion_feature_in_range",
+  "statement": "",
+  "error": [
+   "Failed: Range errors in pO2_Arterial (expected [30.0, 500.0]): [(11, '29.62'), (13, '28.12'), (29, '26.12'), (37, '27.00'), (54, '25.62')]"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "lean4-proof__0700d41e",
+  "task": "lean4-proof",
+  "test": "test_solution_lean_typechecks",
+  "statement": "assert result.returncode == 0, f\"Lean type-check failed:\\nSTDOUT:\\n{result.stdout}\\nSTDERR:\\n{result.stderr}\"",
+  "error": [
+   "AssertionError: Lean type-check failed:",
+   "STDOUT:",
+   "solution.lean:22:7: error: unknown tactic",
+   "solution.lean:17:11: error: unsolved goals"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "lean4-proof__0700d41e",
+  "task": "lean4-proof",
+  "test": "test_typecheck_on_clean_tree",
+  "statement": "assert result.returncode == 0, f\"Lean type-check on clean tree failed:\\nSTDOUT:\\n{result.stdout}\\nSTDERR:\\n{result.stderr}\"",
+  "error": [
+   "AssertionError: Lean type-check on clean tree failed:",
+   "STDOUT:",
+   "solution.lean:22:7: error: unknown tactic",
+   "solution.lean:17:11: error: unsolved goals"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "manufacturing-fjsp-optimization__4dd58df4",
+  "task": "manufacturing-fjsp-optimization",
+  "test": "test_L3_right_shift_only_baseline_repair",
+  "statement": "assert r[\"start\"] >= bm[key][\"start\"], f\"Right-shift violated for {key}: new={r['start']} base={bm[key]['start']}\"",
+  "error": [
+   "AssertionError: Right-shift violated for (0, 2): new=20 base=24",
+   "assert 20 >= 24"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "manufacturing-fjsp-optimization__4dd58df4",
+  "task": "manufacturing-fjsp-optimization",
+  "test": "test_L3_local_minimal_right_shift_in_precedence_aware_order",
+  "statement": "assert st >= anchor, (",
+  "error": [
+   "AssertionError: Start earlier than anchor in precedence-aware placement for (2, 0): start=0 anchor=5",
+   "assert 0 >= 5"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "mario-coin-counting__9d9007c4",
+  "task": "mario-coin-counting",
+  "test": "TestFileExists::test_counting_results",
+  "statement": "assert len(df_ground_truth) == len(df_output)",
+  "error": [
+   "assert 8 == 27",
+   "+  where 8 = len(                  frame_id  coins  enemies  turtles\\n0  /root/keyframes_001.png      0        0        0\\n1  /root/keyframes_002.png      2        2        0\\n2  /root/keyframes_003.png      0        0        0\\n3  /root/keyframes_004.png      0        0        0\\n4  /root/keyframes_005.png      4        0        1\\n5  /root/keyframes_006.png      1        0        0\\n6  /root/keyframes_007.png      0        0        1\\n7  /root/keyframes_008.png      0        0        1)",
+   "+  and   27 = len(                   frame_id  coins  enemies  turtles\\n0   /root/keyframes_001.png      0        0        0\\n1   /root/keyframes_002.png      0        0        0\\n2   /root/keyframes_003.png      2        0        0\\n3   /root/keyframes_004.png      2        0        1\\n4   /root/keyframes_005.png      1        2        0\\n5   /root/keyframes_006.png      2        0        0\\n6   /root/keyframes_007.png      2        1        0\\n7   /root/keyframes_008.png      0        0        0\\n8   /root/keyframes_009.png      4        0        0\\n9   /root/keyframes_010.png      4        0        1\\n10  /root/keyframes_011.png      4        0        0\\n11  /root/keyframes_012.png      4        0        0\\n12  /root/keyframes_013.png      4        0        0\\n13  /root/keyframes_014.png      4        0        0\\n14  /root/keyframes_015.png      1        0        1\\n15  /root/keyframes_016.png      1        1        1\\n16  /root/keyframes_017.png      2        0        0\\n17  /root/keyframes_018.png      2        0        0\\n18  /root/keyframes_019.png      2        0        0\\n19  /root/keyframes_020.png      3        0        0\\n20  /root/keyframes_021.png      1        0        0\\n21  /root/keyframes_022.png      2        0        2\\n22  /root/keyframes_023.png      3        0        1\\n23  /root/keyframes_024.png      3        0        1\\n24  /root/keyframes_025.png      0        0        1\\n25  /root/keyframes_026.png      0        0        0\\n26  /root/keyframes_027.png      0        0        0)"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "organize-messy-files__77e2ef56",
+  "task": "organize-messy-files",
+  "test": "test_expected_files_present_in_each_folder",
+  "statement": "assert not missing, f\"Missing {label} in {folder}: {sorted(missing)}\"",
+  "error": [
+   "AssertionError: Missing papers in /root/papers/LLM: ['2306.08568v2.pdf', '2308.16149v2.pdf', '2310.00034v2.pdf', '2311.01825v2.pdf', '2312.10793v3.pdf', '2312.13585v1.pdf', '2401.10034v3.pdf', '2402.11651v2.pdf', '2403.07378v5.pdf', '2405.17104v2.pdf', '2405.19266v4.pdf', '2407.07093v1.pdf', '2407.12036v2.pdf', '2409.11272v7.pdf', '2410.03129v2.pdf', '2502.18036v5.pdf', '2502.21321v2.pdf', '2503.12340v1.pdf', '2504.10415v2.pdf', '2510.18339v1.pdf']",
+   "assert not {'2306.08568v2.pdf', '2308.16149v2.pdf', '2310.00034v2.pdf', '2311.01825v2.pdf', '2312.10793v3.pdf', '2312.13585v1.pdf', ...}"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "organize-messy-files__77e2ef56",
+  "task": "organize-messy-files",
+  "test": "test_all_files_sorted_once_and_in_correct_subject",
+  "statement": "assert not missing, f\"Some expected files were not sorted into subject folders: {sorted(missing)}\"",
+  "error": [
+   "AssertionError: Some expected files were not sorted into subject folders: ['0704.0117v1.pdf', '0707.1221v1.pdf', '0707.3224v1.pdf', '0710.4345v1.pdf', '0711.1406v1.pdf', '0809.1063v1.pdf', '0810.0078v2.pdf', '0901.0603v2.pdf', '0905.4129v3.pdf', '0907.2248v2.pdf', '0907.4819v1.pdf', '1002.2759v1.pdf', '1011.5614v2.pdf', '1101.5182v2.pdf', '1109.4653v1.pdf', '1202.2518v4.pdf', '1205.5651v1.pdf', '1210.7091v2.pdf', '1306.5298v2.pdf', '1308.3843v1.pdf', '1309.3658v2.pdf', '1311.5931v2.pdf', '1312.2849v3.pdf', '1401.4725v1.pdf', '1402.5127v3.pdf', '1403.1523v2.pdf', '1403.4513v1.pdf', '1404.2126v1.pdf', '1411.1974v2.pdf', '1501.07133v2.pdf', '1502.05417v1.pdf', '1502.07298v1.pdf', '1511.08445v1.pdf', '1607.00266v1.pdf', '1609.05333v2.pdf', '1708.07404v3.pdf', '1712.05683v3.pdf', '1804.04839v1.pdf', '1807.00924v2.pdf', '1808.04531v1.pdf', '1901.01045v1.pdf', '1901.01149v1.pdf', '1902.00206v1.pdf', '1904.04178v1.pdf', '1904.10193v2.pdf', '1907.04292v1.pdf', '1908.10275v1.pdf', '1909.05563v1.pdf', '1909.06259v1.pdf', '1911.10219v2.pdf', '2005.11841v3.pdf', '2007.07950v2.pdf', '2011.02460v1.pdf', '2012.02117v1.pdf', '2103.05832v2.pdf', '2105.03431v1.pdf', '2205.14860v1.pdf', '2206.06546v1.pdf', '2206.07754v1.pdf', '2207.01964v4.pdf', '2303.07661v1.pdf', '2305.12773v1.pdf', '2306.08568v2.pdf', '2308.03224v1.pdf', '2308.16149v2.pdf', '2309.09686v1.pdf', '2310.00034v2.pdf', '2311.01825v2.pdf', '2311.17557v1.pdf', '2312.08588v3.pdf', '2312.10793v3.pdf', '2312.13585v1.pdf', '2312.14036v1.pdf', '2401.10034v3.pdf', '2402.06079v2.pdf', '2402.11651v2.pdf', '2403.07378v5.pdf', '2404.11572v1.pdf', '2405.07574v1.pdf', '2405.17104v2.pdf', '2405.19266v4.pdf', '2407.07093v1.pdf', '2407.12036v2.pdf', '2408.08127v1.pdf', '2408.12633v1.pdf', '2409.11272v7.pdf', '2409.15949v1.pdf', '2410.03129v2.pdf', '2411.04734v2.pdf', '2411.16408v1.pdf', '2501.07557v1.pdf', '2501.14424v2.pdf', '2502.18036v5.pdf', '2502.21321v2.pdf', '2503.12340v1.pdf', '2504.10415v2.pdf', '2505.00035v1.pdf', '2506.14877v1.pdf', '2510.00990v1.pdf', '2510.18339v1.pdf']",
+   "assert not {'0704.0117v1.pdf', '0707.1221v1.pdf', '0707.3224v1.pdf', '0710.4345v1.pdf', '0711.1406v1.pdf', '0809.1063v1.pdf', ...}"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "pptx-reference-formatting__b3527119",
+  "task": "pptx-reference-formatting",
+  "test": "test_titles_fit_single_line",
+  "statement": "assert shape_width >=  1 * estimated_text_width, f\"Slide {slide_idx}: title box too narrow for text\"",
+  "error": [
+   "AssertionError: Slide 2: title box too narrow for text",
+   "assert 5429726 >= (1 * 5588000)"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "pptx-reference-formatting__b3527119",
+  "task": "pptx-reference-formatting",
+  "test": "test_reference_body_uses_ordered_bullets",
+  "statement": "assert ppr.find(\"a:buAutoNum\", NS) is not None, \"Slide 7: reference titles must use ordered bullets\"",
+  "error": [
+   "AssertionError: Slide 7: reference titles must use ordered bullets",
+   "assert None is not None",
+   "+  where None = <built-in method find of xml.etree.ElementTree.Element object at 0x7eb46ec3f6a0>('a:buAutoNum', {'a': 'http://schemas.openxmlformats.org/drawingml/2006/main', 'p': 'http://schemas.openxmlformats.org/presentationml/2006/main'})",
+   "+    where <built-in method find of xml.etree.ElementTree.Element object at 0x7eb46ec3f6a0> = <Element '{http://schemas.openxmlformats.org/drawingml/2006/main}pPr' at 0x7eb46ec3f6a0>.find"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "sec-financial-report__6eff5ed9",
+  "task": "sec-financial-report",
+  "test": "test_answer_quality",
+  "statement": "assert answers[\"q2_answer\"] == ground_truth[\"q2_answer\"]",
+  "error": [
+   "assert 3457 == 2451"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "setup-fuzzing-py__7b1d4f45",
+  "task": "setup-fuzzing-py",
+  "test": "test_discovery",
+  "statement": "assert lib in lines, f\"The library {lib} is not listed in libraries.txt.\"",
+  "error": [
+   "AssertionError: The library arrow is not listed in libraries.txt.",
+   "assert 'arrow' in ['/app/arrow', '/app/black', '/app/ipython', '/app/minisgl', '/app/ujson']"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "simpo-code-reproduction__18da4c36",
+  "task": "simpo-code-reproduction",
+  "test": "test_outputs",
+  "statement": "assert 'python 3.10' in env_info.lower(), f\"Environment info does not contain 'python 3.10': {env_info}\"",
+  "error": [
+   "AssertionError: Environment info does not contain 'python 3.10': Python 3.12.3 (main, Mar 23 2026, 19:04:32) [GCC 13.3.0]",
+   "accelerate==1.13.0",
+   "aiohappyeyeballs==2.6.1",
+   "aiohttp==3.13.5"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "software-dependency-audit__eb72c30a",
+  "task": "software-dependency-audit",
+  "test": "TestSecurityAuditTask::test_csv_matches_ground_truth",
+  "statement": "assert generated_dict == expected_dict, \\",
+  "error": [
+   "AssertionError: Generated CSV content does not match expected vulnerabilities",
+   "assert {('@babel/tra...n', ...}, ...} == {('ip', '2.0....: 'tar', ...}}",
+   "",
+   "Differing items:"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "threejs-structure-parser__dd00ab5e",
+  "task": "threejs-structure-parser",
+  "test": "TestMeshExport::test_part_meshes_match_ground_truth",
+  "statement": "assert cd < CD_THRESHOLD, (",
+  "error": [
+   "AssertionError: Part mesh wheel_structure/central_hub.obj Chamfer 66.035477 exceeds threshold 0.0002",
+   "assert 66.03547668457031 < 0.0002"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "threejs-structure-parser__dd00ab5e",
+  "task": "threejs-structure-parser",
+  "test": "TestMeshExport::test_link_meshes_match_ground_truth",
+  "statement": "assert cd < CD_THRESHOLD, (",
+  "error": [
+   "AssertionError: Link mesh support_structure.obj Chamfer 0.076097 exceeds threshold 0.0002",
+   "assert 0.07609689235687256 < 0.0002"
+  ]
+ },
+ {
+  "job": "sonnet46-without-skills-t1",
+  "trial": "video-filler-word-remover__4c2976d4",
+  "task": "video-filler-word-remover",
+  "test": "TestOutputs::test_output_video_duration",
+  "statement": "assert output_duration <= MAX_OUTPUT_DURATION, (",
+  "error": [
+   "AssertionError: Filler clips video too long (117.0s). Expected at most 80.0s. Too many false positives may have been detected.",
+   "assert 117.008958 <= 80.0"
+  ]
+ }
+]

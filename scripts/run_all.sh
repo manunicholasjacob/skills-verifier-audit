@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # Rebuild every result from a SkillsBench checkout. Standard library Python only.
-# Usage: scripts/run_all.sh /path/to/skillsbench-git-clone
+# Usage: scripts/run_all.sh /path/to/skillsbench-git-clone [/path/to/trial-records]
 # Network: only if the clone lacks the v1.0/v1.1 tags or commit c4fd665, in which case
 # the script runs `git fetch --tags origin` once.
 set -euo pipefail
 PY=${PYTHON:-python3}
 SB=${1:?path to a git clone of github.com/benchflow-ai/skillsbench}
+TRIALS=${2:-}   # optional: folder with the public trial records (Experiment B)
 MAIN=c4fd665ad7221c9071263668fd77adf6ad3703d7
 HERE=$(cd "$(dirname "$0")/.." && pwd)
 cd "$HERE"
@@ -35,3 +36,11 @@ done
 "$PY" scripts/make_numbers.py results v1.1 results/numbers.tex
 "$PY" scripts/compare_versions.py results | tee results/compare_versions.txt
 "$PY" scripts/verify_numbers.py snapshots/v1.1 results v1.1 | tee results/verify_numbers_v1.1.txt
+if [ -n "$TRIALS" ]; then
+  "$PY" -I scripts/exp_b_ctrf.py "$TRIALS" results/test_labels_hand.json results/exp_b_hand.json > results/exp_b_hand.txt
+  "$PY" -I scripts/exp_b_fired.py "$TRIALS" results/exp_b_fired.json
+  "$PY" -I scripts/exp_b_trace.py "$TRIALS" results/exp_b_fired.json results/test_labels_hand.json results/exp_b_trace.json > results/exp_b_trace.txt
+  "$PY" -I scripts/exp_b_trace_verify.py "$TRIALS" | tee results/exp_b_trace_verify.txt
+  "$PY" -I scripts/exp_b_verify.py "$TRIALS" results/test_labels_hand.json | tee results/exp_b_verify.txt
+  "$PY" scripts/make_numbers.py results v1.1 results/numbers.tex
+fi

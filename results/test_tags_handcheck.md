@@ -1,7 +1,7 @@
-# Hand check of the frozen test tags (25 Dec 2026, before any trial data was downloaded or read)
+# Precision check of the frozen test tags (25 Dec 2026, before any trial data was downloaded or read)
 
 Stratified sample, 15 test functions per tag, `random.Random(20261226)`, read from the cleaned verifier
-source (asserts shown by the sampling script). Single rater (the author). Question per test: does the tag
+source (asserts shown by the sampling script). Judged by a large language model (Claude). Question per test: does the tag
 match what the test checks (form of the output vs correctness of its content)?
 
 | tag | agrees | main failure mode |
@@ -13,4 +13,4 @@ match what the test checks (form of the output vs correctness of its content)?
 
 Verdict: the automatic tagger is not valid at test level (contract precision about one in three). Per the
 pre-registration the frozen tags are not edited; instead the primary analysis of Experiment B is amended
-before any data is read (see PREREG_B.md, Amendment 1) to use hand labels.
+before any data is read (see PREREG_B.md, Amendment 1) to use labels made from the verifier source by a large language model.

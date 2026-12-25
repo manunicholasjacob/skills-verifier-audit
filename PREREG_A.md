@@ -28,3 +28,9 @@ excludes zero is reported as a difference; otherwise "no detectable difference".
 WSL Docker only, \`flock /tmp/LAPTOP_BENCH.lock\`, one task container at a time, outside 13:00 to 23:00 UTC
 unless the machine is idle; image pulls and package installs are the task's own. Runner script
 \`scripts/exp_a_run.sh\` is committed before the first run.
+
+## Amendment 1 (26 Dec 2026, before any run)
+Primary outcome: only the six form-only mutations (neighbouring file name, camelCase keys, list wrapped in an object, scientific
+notation, stray index column, renamed column). The missing file, dropped field and empty cell lose content and are reported
+separately. The runner logs oracle exit codes, runs the official verifier twice on the unmodified oracle output, and keeps a task
+only if both runs score 1. The "stated" labels will be made before any run and the method of labelling recorded with them.

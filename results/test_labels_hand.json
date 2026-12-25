@@ -4,7 +4,7 @@
   "domain": "checks the content: values against ground truth or problem constraints, including formatting when formatting is the task itself",
   "mixed": "one test function checks both"
  },
- "labeller": "author, blind to model/arm/outcome (exp_b_label_list.py shows task, test, source only)",
+ "labeller": "large language model (Claude), shown only task, test name and cleaned verifier source; model, arm and outcome hidden",
  "tags": {
   "3d-scan-calc": {
    "TestOutputs::test_values_correct": "mixed"

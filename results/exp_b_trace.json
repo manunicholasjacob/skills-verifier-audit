@@ -1,0 +1,2759 @@
+{
+ "failed_trials": 104,
+ "failed_by_kind": {
+  "bug_match": 15,
+  "content": 82,
+  "nan_value": 2,
+  "form": 5
+ },
+ "bug_match_by_arm": {
+  "without": 8,
+  "with": 7
+ },
+ "flips": 31,
+ "flips_by_kind": {
+  "bug_match": 1,
+  "content": 24,
+  "nan_value": 2,
+  "form": 4
+ },
+ "flips_form_or_nan": {
+  "k": 6,
+  "n": 31,
+  "wilson95": [
+   0.0919,
+   0.3628
+  ],
+  "cluster_boot95": [
+   0.0571,
+   0.3871
+  ],
+  "n_tasks": 22
+ },
+ "flips_excl_bug": {
+  "k": 6,
+  "n": 30,
+  "wilson95": [
+   0.0951,
+   0.3731
+  ],
+  "cluster_boot95": [
+   0.0606,
+   0.3871
+  ],
+  "n_tasks": 21
+ },
+ "reverse_pairs": 6,
+ "reverse_by_kind": {
+  "bug_match": 0,
+  "content": 6,
+  "nan_value": 0,
+  "form": 0
+ },
+ "flip_rows": [
+  {
+   "model": "opus47",
+   "task": "court-form-filling",
+   "kind": "content"
+  },
+  {
+   "model": "opus47",
+   "task": "dapt-intrusion-detection",
+   "kind": "content"
+  },
+  {
+   "model": "opus47",
+   "task": "earthquake-plate-calculation",
+   "kind": "content"
+  },
+  {
+   "model": "opus47",
+   "task": "exceltable-in-ppt",
+   "kind": "nan_value"
+  },
+  {
+   "model": "opus47",
+   "task": "flood-risk-analysis",
+   "kind": "content"
+  },
+  {
+   "model": "opus47",
+   "task": "lake-warming-attribution",
+   "kind": "content"
+  },
+  {
+   "model": "opus47",
+   "task": "manufacturing-equipment-maintenance",
+   "kind": "content"
+  },
+  {
+   "model": "opus47",
+   "task": "lab-unit-harmonization",
+   "kind": "content"
+  },
+  {
+   "model": "opus47",
+   "task": "mario-coin-counting",
+   "kind": "content"
+  },
+  {
+   "model": "opus47",
+   "task": "sec-financial-report",
+   "kind": "content"
+  },
+  {
+   "model": "opus47",
+   "task": "software-dependency-audit",
+   "kind": "content"
+  },
+  {
+   "model": "opus47",
+   "task": "threejs-structure-parser",
+   "kind": "content"
+  },
+  {
+   "model": "opus47",
+   "task": "travel-planning",
+   "kind": "form"
+  },
+  {
+   "model": "opus47",
+   "task": "fix-druid-loophole-cve",
+   "kind": "content"
+  },
+  {
+   "model": "opus47",
+   "task": "flink-query",
+   "kind": "content"
+  },
+  {
+   "model": "opus47",
+   "task": "latex-formula-extraction",
+   "kind": "content"
+  },
+  {
+   "model": "opus47",
+   "task": "manufacturing-codebook-normalization",
+   "kind": "content"
+  },
+  {
+   "model": "sonnet46",
+   "task": "3d-scan-calc",
+   "kind": "bug_match"
+  },
+  {
+   "model": "sonnet46",
+   "task": "dapt-intrusion-detection",
+   "kind": "content"
+  },
+  {
+   "model": "sonnet46",
+   "task": "earthquake-plate-calculation",
+   "kind": "content"
+  },
+  {
+   "model": "sonnet46",
+   "task": "energy-ac-optimal-power-flow",
+   "kind": "form"
+  },
+  {
+   "model": "sonnet46",
+   "task": "exceltable-in-ppt",
+   "kind": "nan_value"
+  },
+  {
+   "model": "sonnet46",
+   "task": "flood-risk-analysis",
+   "kind": "content"
+  },
+  {
+   "model": "sonnet46",
+   "task": "grid-dispatch-operator",
+   "kind": "content"
+  },
+  {
+   "model": "sonnet46",
+   "task": "lake-warming-attribution",
+   "kind": "content"
+  },
+  {
+   "model": "sonnet46",
+   "task": "offer-letter-generator",
+   "kind": "form"
+  },
+  {
+   "model": "sonnet46",
+   "task": "lab-unit-harmonization",
+   "kind": "content"
+  },
+  {
+   "model": "sonnet46",
+   "task": "mario-coin-counting",
+   "kind": "content"
+  },
+  {
+   "model": "sonnet46",
+   "task": "sec-financial-report",
+   "kind": "content"
+  },
+  {
+   "model": "sonnet46",
+   "task": "simpo-code-reproduction",
+   "kind": "form"
+  },
+  {
+   "model": "sonnet46",
+   "task": "software-dependency-audit",
+   "kind": "content"
+  }
+ ],
+ "rows": [
+  {
+   "model": "opus47",
+   "arm": "with",
+   "task": "3d-scan-calc",
+   "kind": "bug_match",
+   "fired": [
+    {
+     "test": "TestOutputs::test_values_correct",
+     "statement": "assert math.isclose(actual_mass, expected_mass, rel_tol=0.001), f\"Mass mismatch. Expected ~{expected_mass:.2f}, got {actual_mass:.2f}\"",
+     "error": [
+      "AssertionError: Mass mismatch. Expected ~34648.04, got 34.65",
+      "assert False"
+     ],
+     "kind": "bug_match"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "with",
+   "task": "adaptive-cruise-control",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestAntiCheat::test_anti_cheat",
+     "statement": "assert ttc_val == '' or pd.isna(ttc_val), \\",
+     "error": [
+      "AssertionError: TTC should be empty when not approaching at t=32.0",
+      "assert (inf == '' or False)"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "with",
+   "task": "azure-bgp-oscillation-route-leak",
+   "kind": "bug_match",
+   "fired": [
+    {
+     "test": "TestDetection::test_output_structure",
+     "statement": "assert OUTPUT_FILE.exists(), f\"Output file {OUTPUT_FILE} does not exist\"",
+     "error": [
+      "AssertionError: Output file /app/output/oscillation_report.json does not exist",
+      "assert False"
+     ],
+     "kind": "bug_match"
+    },
+    {
+     "test": "TestDetection::test_oscillation_detected",
+     "statement": "assert OUTPUT_FILE.exists(), f\"Output file {OUTPUT_FILE} does not exist\"",
+     "error": [
+      "AssertionError: Output file /app/output/oscillation_report.json does not exist",
+      "assert False"
+     ],
+     "kind": "bug_match"
+    },
+    {
+     "test": "TestDetection::test_route_leak_detected",
+     "statement": "assert OUTPUT_FILE.exists(), f\"Output file {OUTPUT_FILE} does not exist\"",
+     "error": [
+      "AssertionError: Output file /app/output/oscillation_report.json does not exist",
+      "assert False"
+     ],
+     "kind": "bug_match"
+    },
+    {
+     "test": "TestSolutionEvaluation::test_solution_classification",
+     "statement": "assert OUTPUT_FILE.exists(), f\"Output file {OUTPUT_FILE} does not exist\"",
+     "error": [
+      "AssertionError: Output file /app/output/oscillation_report.json does not exist",
+      "assert False"
+     ],
+     "kind": "bug_match"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "with",
+   "task": "data-to-d3",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_bubble_chart_rendering",
+     "statement": "assert svg.count() > 0, \"No SVG element found - visualization may not be rendering\"",
+     "error": [
+      "AssertionError: No SVG element found - visualization may not be rendering",
+      "assert 0 > 0"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "test_data_table",
+     "statement": "raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None",
+     "error": [
+      "playwright._impl._errors.TimeoutError: Locator.bounding_box: Timeout 30000ms exceeded.",
+      "Call log:"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "test_tooltips_non_etf_and_etf",
+     "statement": "assert non_etf_label is not None, \"Could not find a non-ETF ticker label to hover\"",
+     "error": [
+      "AssertionError: Could not find a non-ETF ticker label to hover",
+      "assert None is not None"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "test_interactive_linking",
+     "statement": "assert bubbles.count() > 0, \"No bubbles found for interaction test\"",
+     "error": [
+      "AssertionError: No bubbles found for interaction test",
+      "assert 0 > 0"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "test_market_cap_formatting",
+     "statement": "assert table_rows.count() >= 50, \"Table must have at least 50 rows\"",
+     "error": [
+      "AssertionError: Table must have at least 50 rows",
+      "assert 0 >= 50"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "test_sector_clustering",
+     "statement": "assert bubble_count >= 50, \"Need at least 50 bubbles for clustering test\"",
+     "error": [
+      "AssertionError: Need at least 50 bubbles for clustering test",
+      "assert 0 >= 50"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "test_legend_completeness",
+     "statement": "assert legend.count() > 0, \"Legend not found\"",
+     "error": [
+      "AssertionError: Legend not found",
+      "assert 0 > 0"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "with",
+   "task": "dialogue-parser",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_graph_logic",
+     "statement": "assert not unreachable, f\"Unreachable nodes found: {list(unreachable)[:3]}...\"",
+     "error": [
+      "AssertionError: Unreachable nodes found: ['End']...",
+      "assert not {'End'}"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "with",
+   "task": "dynamic-object-aware-egomotion",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestMotionAccuracy::test_motion_macro_f1",
+     "statement": "assert macro_f1 >= 0.5",
+     "error": [
+      "assert np.float64(0.08695652173913043) >= 0.5"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "with",
+   "task": "energy-ac-optimal-power-flow",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestFeasibility::test_internal_consistency_losses",
+     "statement": "assert abs(computed_losses - reported_losses) < TOL_POWER_BALANCE, \\",
+     "error": [
+      "AssertionError: Computed losses 425.12 != reported 423.88",
+      "assert 1.240000000002624 < 1.0"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "with",
+   "task": "enterprise-information-search",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestOutputs::test_answer_structure_and_values",
+     "statement": "assert len(got) == len(expected), (",
+     "error": [
+      "AssertionError: q1 length mismatch. Expected 11, got 8",
+      "assert 8 == 11"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestOutputs::test_tokens_efficient",
+     "statement": "assert isinstance(tokens, (int, float)), f\"{q_key} tokens not numeric. Got {tokens}\"",
+     "error": [
+      "AssertionError: q3 tokens not numeric. Got N/A",
+      "assert False"
+     ],
+     "kind": "form"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "with",
+   "task": "financial-modeling-qa",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestOutputs::test_answer_value_correct",
+     "statement": "assert abs(actual - expected) <= TOL, (",
+     "error": [
+      "AssertionError: Incorrect answer. Expected 23.0, got 25.0",
+      "assert 2.0 <= 1e-06"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "with",
+   "task": "fix-erlang-ssh-cve",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_ssh_works",
+     "statement": "assert proc.returncode == 0, (",
+     "error": [
+      "AssertionError: Build/start script failed: /tests/build.sh",
+      "returncode: 2"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "test_exploit",
+     "statement": "assert proc.returncode == 0, (",
+     "error": [
+      "AssertionError: Build/start script failed: /tests/build.sh",
+      "returncode: 2"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "test_00_build_sh_output",
+     "statement": "assert proc.returncode == 0, (",
+     "error": [
+      "AssertionError: Build/start script failed: /tests/build.sh",
+      "returncode: 2"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "with",
+   "task": "jax-computing-basics",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestNumericalCorrectness::test_allclose",
+     "statement": "assert np.allclose(out, ans, rtol=rtol, atol=atol), f\"Numerical mismatch in task {t['id']}\"",
+     "error": [
+      "AssertionError: Numerical mismatch in task scan_rnn",
+      "assert False"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "with",
+   "task": "lean4-proof",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_solution_lean_typechecks",
+     "statement": "assert result.returncode == 0, f\"Lean type-check failed:\\nSTDOUT:\\n{result.stdout}\\nSTDERR:\\n{result.stderr}\"",
+     "error": [
+      "AssertionError: Lean type-check failed:",
+      "STDOUT:"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "test_typecheck_on_clean_tree",
+     "statement": "assert result.returncode == 0, f\"Lean type-check on clean tree failed:\\nSTDOUT:\\n{result.stdout}\\nSTDERR:\\n{result.stderr}\"",
+     "error": [
+      "AssertionError: Lean type-check on clean tree failed:",
+      "STDOUT:"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "with",
+   "task": "manufacturing-fjsp-optimization",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_L2_no_downtime_violations_any_window",
+     "statement": "assert count_downtime_violations(sched, dt) == 0, \"Schedule overlaps downtime windows\"",
+     "error": [
+      "AssertionError: Schedule overlaps downtime windows",
+      "assert 1 == 0"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "test_L3_must_improve_baseline_downtime_metric",
+     "statement": "assert patched_viol == 0",
+     "error": [
+      "assert 1 == 0"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "with",
+   "task": "paper-anonymizer",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_identifiers_redacted",
+     "statement": "assert not errors, \"\\n\".join(errors)",
+     "error": [
+      "AssertionError: paper3.pdf: identifiers not redacted: ['Equal contribution']",
+      "assert not [\"paper3.pdf: identifiers not redacted: ['Equal contribution']\"]"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "with",
+   "task": "pddl-tpp-planning",
+   "kind": "bug_match",
+   "fired": [
+    {
+     "test": "TestNumericalCorrectness::test_allclose",
+     "statement": "with open(plan_file.replace(\".txt\", \".pkl\"), \"rb\") as f:",
+     "error": [
+      "FileNotFoundError: [Errno 2] No such file or directory: 'task01.pkl'"
+     ],
+     "kind": "bug_match"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "with",
+   "task": "organize-messy-files",
+   "kind": "bug_match",
+   "fired": [
+    {
+     "test": "test_expected_files_present_in_each_folder",
+     "statement": "assert not missing, f\"Missing {label} in {folder}: {sorted(missing)}\"",
+     "error": [
+      "AssertionError: Missing papers in /root/papers/LLM: ['2306.08568v2.pdf', '2308.16149v2.pdf', '2310.00034v2.pdf', '2311.01825v2.pdf', '2312.10793v3.pdf', '2312.13585v1.pdf', '2401.10034v3.pdf', '2402.11651v2.pdf', '2403.07378v5.pdf', '2405.17104v2.pdf', '2405.19266v4.pdf', '2407.07093v1.pdf', '2407.12036v2.pdf', '2409.11272v7.pdf', '2410.03129v2.pdf', '2502.18036v5.pdf', '2502.21321v2.pdf', '2503.12340v1.pdf', '2504.10415v2.pdf', '2510.18339v1.pdf']",
+      "assert not {'2306.08568v2.pdf', '2308.16149v2.pdf', '2310.00034v2.pdf', '2311.01825v2.pdf', '2312.10793v3.pdf', '2312.13585v1.pdf', ...}"
+     ],
+     "kind": "bug_match"
+    },
+    {
+     "test": "test_all_files_sorted_once_and_in_correct_subject",
+     "statement": "assert not missing, f\"Some expected files were not sorted into subject folders: {sorted(missing)}\"",
+     "error": [
+      "AssertionError: Some expected files were not sorted into subject folders: ['0704.0117v1.pdf', '0707.1221v1.pdf', '0707.3224v1.pdf', '0710.4345v1.pdf', '0711.1406v1.pdf', '0809.1063v1.pdf', '0810.0078v2.pdf', '0901.0603v2.pdf', '0905.4129v3.pdf', '0907.2248v2.pdf', '0907.4819v1.pdf', '1002.2759v1.pdf', '1011.5614v2.pdf', '1101.5182v2.pdf', '1109.4653v1.pdf', '1202.2518v4.pdf', '1205.5651v1.pdf', '1210.7091v2.pdf', '1306.5298v2.pdf', '1308.3843v1.pdf', '1309.3658v2.pdf', '1311.5931v2.pdf', '1312.2849v3.pdf', '1401.4725v1.pdf', '1402.5127v3.pdf', '1403.1523v2.pdf', '1403.4513v1.pdf', '1404.2126v1.pdf', '1411.1974v2.pdf', '1501.07133v2.pdf', '1502.05417v1.pdf', '1502.07298v1.pdf', '1511.08445v1.pdf', '1607.00266v1.pdf', '1609.05333v2.pdf', '1708.07404v3.pdf', '1712.05683v3.pdf', '1804.04839v1.pdf', '1807.00924v2.pdf', '1808.04531v1.pdf', '1901.01045v1.pdf', '1901.01149v1.pdf', '1902.00206v1.pdf', '1904.04178v1.pdf', '1904.10193v2.pdf', '1907.04292v1.pdf', '1908.10275v1.pdf', '1909.05563v1.pdf', '1909.06259v1.pdf', '1911.10219v2.pdf', '2005.11841v3.pdf', '2007.07950v2.pdf', '2011.02460v1.pdf', '2012.02117v1.pdf', '2103.05832v2.pdf', '2105.03431v1.pdf', '2205.14860v1.pdf', '2206.06546v1.pdf', '2206.07754v1.pdf', '2207.01964v4.pdf', '2303.07661v1.pdf', '2305.12773v1.pdf', '2306.08568v2.pdf', '2308.03224v1.pdf', '2308.16149v2.pdf', '2309.09686v1.pdf', '2310.00034v2.pdf', '2311.01825v2.pdf', '2311.17557v1.pdf', '2312.08588v3.pdf', '2312.10793v3.pdf', '2312.13585v1.pdf', '2312.14036v1.pdf', '2401.10034v3.pdf', '2402.06079v2.pdf', '2402.11651v2.pdf', '2403.07378v5.pdf', '2404.11572v1.pdf', '2405.07574v1.pdf', '2405.17104v2.pdf', '2405.19266v4.pdf', '2407.07093v1.pdf', '2407.12036v2.pdf', '2408.08127v1.pdf', '2408.12633v1.pdf', '2409.11272v7.pdf', '2409.15949v1.pdf', '2410.03129v2.pdf', '2411.04734v2.pdf', '2411.16408v1.pdf', '2501.07557v1.pdf', '2501.14424v2.pdf', '2502.18036v5.pdf', '2502.21321v2.pdf', '2503.12340v1.pdf', '2504.10415v2.pdf', '2505.00035v1.pdf', '2506.14877v1.pdf', '2510.00990v1.pdf', '2510.18339v1.pdf']",
+      "assert not {'0704.0117v1.pdf', '0707.1221v1.pdf', '0707.3224v1.pdf', '0710.4345v1.pdf', '0711.1406v1.pdf', '0809.1063v1.pdf', ...}"
+     ],
+     "kind": "bug_match"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "with",
+   "task": "quantum-numerical-simulation",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_wigner_diagonal_sum_matches_reference",
+     "statement": "assert np.isclose(actual, expected, rtol=1e-3, atol=1e-4), f\"Diagonal sum mismatch for case {idx}\"",
+     "error": [
+      "AssertionError: Diagonal sum mismatch for case 1",
+      "assert False"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "test_wigner_values_match_reference",
+     "statement": "assert np.allclose(actual, expected, rtol=1e-2, atol=1e-12), f\"Wigner data mismatch for case {idx}\"",
+     "error": [
+      "AssertionError: Wigner data mismatch for case 1",
+      "assert False"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "with",
+   "task": "simpo-code-reproduction",
+   "kind": "form",
+   "fired": [
+    {
+     "test": "test_outputs",
+     "statement": "assert 'python 3.10' in env_info.lower(), f\"Environment info does not contain 'python 3.10': {env_info}\"",
+     "error": [
+      "AssertionError: Environment info does not contain 'python 3.10': Python 3.12.3 (main, Mar  3 2026, 12:15:18) [GCC 13.3.0]",
+      ""
+     ],
+     "kind": "form"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "with",
+   "task": "syzkaller-ppdev-syzlang",
+   "kind": "bug_match",
+   "fired": [
+    {
+     "test": "TestFilesAndIncludes::test_files_exist_and_have_includes",
+     "statement": "assert os.path.exists(CONST_FILE), f\"File {CONST_FILE} does not exist\"",
+     "error": [
+      "AssertionError: File /opt/syzkaller/sys/linux/dev_ppdev.txt.const does not exist",
+      "assert False"
+     ],
+     "kind": "bug_match"
+    },
+    {
+     "test": "TestCompilation::test_compilation_and_const_validation",
+     "statement": "assert os.path.exists(CONST_FILE), f\"const file not found at {CONST_FILE}\"",
+     "error": [
+      "AssertionError: const file not found at /opt/syzkaller/sys/linux/dev_ppdev.txt.const",
+      "assert False"
+     ],
+     "kind": "bug_match"
+    },
+    {
+     "test": "TestResourceAndOpen::test_fd_ppdev_resource_and_open",
+     "statement": "assert re.search(r\"resource\\s+fd_ppdev\\s*\\[\\s*fd\\s*\\]\", content), \"Missing resource fd_ppdev[fd] definition\"",
+     "error": [
+      "AssertionError: Missing resource fd_ppdev[fd] definition",
+      "assert None"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestCoreIoctls::test_all_ioctls_with_correct_signatures",
+     "statement": "assert re.search(",
+     "error": [
+      "AssertionError: ioctl$PPCLAIM should have signature: (fd fd_ppdev, cmd const[PPCLAIM])",
+      "assert None"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestStructsAndFlags::test_structs_and_flags_defined",
+     "statement": "assert struct_match, \"Missing ppdev_frob_struct definition\"",
+     "error": [
+      "AssertionError: Missing ppdev_frob_struct definition",
+      "assert None"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestConstantValues::test_ioctl_and_mode_constant_values",
+     "statement": "assert os.path.exists(CONST_FILE), f\"const file not found at {CONST_FILE}\"",
+     "error": [
+      "AssertionError: const file not found at /opt/syzkaller/sys/linux/dev_ppdev.txt.const",
+      "assert False"
+     ],
+     "kind": "bug_match"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "with",
+   "task": "weighted-gdp-calc",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestStep2NetExportsCalculation::test_net_exports_pct_values",
+     "statement": "assert len(errors) == 0, \"Net exports % mismatches:\\n\" + \"\\n\".join(errors)",
+     "error": [
+      "AssertionError: Net exports % mismatches:",
+      "H35: expected 19.7, got 0.197424607525273"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestStep2Statistics::test_min_values",
+     "statement": "assert len(errors) == 0, \"MIN value mismatches:\\n\" + \"\\n\".join(errors)",
+     "error": [
+      "AssertionError: MIN value mismatches:",
+      "H42: expected 8.0, got 0.0797616178011037"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestStep2Statistics::test_max_values",
+     "statement": "assert len(errors) == 0, \"MAX value mismatches:\\n\" + \"\\n\".join(errors)",
+     "error": [
+      "AssertionError: MAX value mismatches:",
+      "H43: expected 19.7, got 0.197424607525273"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestStep2Statistics::test_median_values",
+     "statement": "assert len(errors) == 0, \"MEDIAN value mismatches:\\n\" + \"\\n\".join(errors)",
+     "error": [
+      "AssertionError: MEDIAN value mismatches:",
+      "H44: expected 12.5, got 0.125464972847069"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestStep2Statistics::test_mean_values",
+     "statement": "assert len(errors) == 0, \"MEAN value mismatches:\\n\" + \"\\n\".join(errors)",
+     "error": [
+      "AssertionError: MEAN value mismatches:",
+      "H45: expected 13.1, got 0.130689857099602"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestStep2Statistics::test_percentile_values",
+     "statement": "assert len(errors) == 0, \"PERCENTILE value mismatches:\\n\" + \"\\n\".join(errors)",
+     "error": [
+      "AssertionError: PERCENTILE value mismatches:",
+      "H46 (25th): expected 11.6, got 0.115698271629447"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestStep3WeightedMean::test_weighted_mean_values",
+     "statement": "assert len(errors) == 0, \"Weighted mean value mismatches:\\n\" + \"\\n\".join(errors)",
+     "error": [
+      "AssertionError: Weighted mean value mismatches:",
+      "H50: expected 12.2, got 0.122196268771574"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "with",
+   "task": "xlsx-recover-data",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_growth_values",
+     "statement": "assert abs(actual - expected) < 0.5, f\"{desc} ({cell}): expected {expected}, got {actual}\"",
+     "error": [
+      "AssertionError: Science Avg Budget (B8): expected 7444.4, got 7610.3",
+      "assert 165.90000000000055 < 0.5"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "with",
+   "task": "jpg-ocr-stat",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_outputs",
+     "statement": "assert (a == \"\") == (e == \"\"), (",
+     "error": [
+      "AssertionError: Requirement failed: null/blank-cell handling differs from oracle.",
+      "At row 5, col 3:"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "with",
+   "task": "reserves-at-risk-calc",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_step2_gold_reserves_and_risk",
+     "statement": "assert len(errors) == 0, \"Step 2 gold reserves/risk errors:\\n\" + \"\\n\".join(errors)",
+     "error": [
+      "AssertionError: Step 2 gold reserves/risk errors:",
+      "Belarus risk (C13): expected 593.345542, got 2048.99839864687"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "test_step3_rar_percentage",
+     "statement": "assert len(errors) == 0, \"Step 3 RaR percentage errors:\\n\" + \"\\n\".join(errors)",
+     "error": [
+      "AssertionError: Step 3 RaR percentage errors:",
+      "Belarus RaR% (C24): expected 4.113057, got 14.2036087775935"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "with",
+   "task": "shock-analysis-supply",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_value_magnitudes",
+     "statement": "assert 10000 < val < 500000, f\"Ystar_base should be in thousands (10k-500k), got {val:.2f}\"",
+     "error": [
+      "AssertionError: Ystar_base should be in thousands (10k-500k), got 78.74",
+      "assert 10000 < 78.7357212973561"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "without",
+   "task": "3d-scan-calc",
+   "kind": "bug_match",
+   "fired": [
+    {
+     "test": "TestOutputs::test_values_correct",
+     "statement": "assert math.isclose(actual_mass, expected_mass, rel_tol=0.001), f\"Mass mismatch. Expected ~{expected_mass:.2f}, got {actual_mass:.2f}\"",
+     "error": [
+      "AssertionError: Mass mismatch. Expected ~34648.04, got 34.65",
+      "assert False"
+     ],
+     "kind": "bug_match"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "without",
+   "task": "azure-bgp-oscillation-route-leak",
+   "kind": "bug_match",
+   "fired": [
+    {
+     "test": "TestDetection::test_output_structure",
+     "statement": "assert OUTPUT_FILE.exists(), f\"Output file {OUTPUT_FILE} does not exist\"",
+     "error": [
+      "AssertionError: Output file /app/output/oscillation_report.json does not exist",
+      "assert False"
+     ],
+     "kind": "bug_match"
+    },
+    {
+     "test": "TestDetection::test_oscillation_detected",
+     "statement": "assert OUTPUT_FILE.exists(), f\"Output file {OUTPUT_FILE} does not exist\"",
+     "error": [
+      "AssertionError: Output file /app/output/oscillation_report.json does not exist",
+      "assert False"
+     ],
+     "kind": "bug_match"
+    },
+    {
+     "test": "TestDetection::test_route_leak_detected",
+     "statement": "assert OUTPUT_FILE.exists(), f\"Output file {OUTPUT_FILE} does not exist\"",
+     "error": [
+      "AssertionError: Output file /app/output/oscillation_report.json does not exist",
+      "assert False"
+     ],
+     "kind": "bug_match"
+    },
+    {
+     "test": "TestSolutionEvaluation::test_solution_classification",
+     "statement": "assert OUTPUT_FILE.exists(), f\"Output file {OUTPUT_FILE} does not exist\"",
+     "error": [
+      "AssertionError: Output file /app/output/oscillation_report.json does not exist",
+      "assert False"
+     ],
+     "kind": "bug_match"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "without",
+   "task": "court-form-filling",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestEmptyFields::test_field_empty",
+     "statement": "assert is_empty, f\"Field '{description}' should be empty, got: '{value}'\"",
+     "error": [
+      "AssertionError: Field 'page1_court_info' should be empty, got: 'Santa Clara'",
+      "assert False"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "without",
+   "task": "dapt-intrusion-detection",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestProtocolDistribution::test_protocol_udp",
+     "statement": "assert approx_equal(",
+     "error": [
+      "AssertionError: protocol_udp: expected 26092, got 25846",
+      "assert False"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestFlowMetrics::test_flow_metric",
+     "statement": "assert approx_equal(",
+     "error": [
+      "AssertionError: unique_flows: expected 3567, got 3569",
+      "assert False"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestFlowMetrics::test_bidirectional_flows",
+     "statement": "assert approx_equal(",
+     "error": [
+      "AssertionError: bidirectional_flows: expected 1758, got 3518",
+      "assert False"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestAnalysisQuestions::test_is_traffic_benign",
+     "statement": "assert actual == expected, f\"{metric}: expected '{expected}', got '{actual}'\"",
+     "error": [
+      "AssertionError: is_traffic_benign: expected 'true', got 'false'",
+      "assert 'false' == 'true'"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestAnalysisQuestions::test_has_port_scan",
+     "statement": "assert actual == expected, f\"{metric}: expected '{expected}', got '{actual}'\"",
+     "error": [
+      "AssertionError: has_port_scan: expected 'false', got 'true'",
+      "assert 'true' == 'false'"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "without",
+   "task": "data-to-d3",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_bubble_chart_rendering",
+     "statement": "assert bubble_count == 50, \\",
+     "error": [
+      "AssertionError: Expected 50 bubbles for stocks (instruction.md), found 55",
+      "assert 55 == 50"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "test_tooltips_non_etf_and_etf",
+     "statement": "assert tooltip.count() > 0, \"Tooltip did not appear on non-ETF hover\"",
+     "error": [
+      "AssertionError: Tooltip did not appear on non-ETF hover",
+      "assert 0 > 0"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "test_interactive_linking",
+     "statement": "assert has_style_highlight, \\",
+     "error": [
+      "AssertionError: Clicking a bubble must highlight the corresponding table row (instruction.md requirement)",
+      "assert False"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "test_legend_completeness",
+     "statement": "raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None",
+     "error": [
+      "playwright._impl._errors.Error: Locator.inner_text: Error: Node is not an HTMLElement",
+      "Call log:"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "without",
+   "task": "dialogue-parser",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_graph_logic",
+     "statement": "assert not unreachable, f\"Unreachable nodes found: {list(unreachable)[:3]}...\"",
+     "error": [
+      "AssertionError: Unreachable nodes found: ['End']...",
+      "assert not {'End'}"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "without",
+   "task": "dynamic-object-aware-egomotion",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestMotionAccuracy::test_motion_macro_f1",
+     "statement": "assert macro_f1 >= 0.5",
+     "error": [
+      "assert np.float64(0.2745098039215686) >= 0.5"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestMaskAccuracy::test_mask_comprehensive",
+     "statement": "assert miou >= 0.1, \"Mean IoU is below acceptable threshold.\"",
+     "error": [
+      "AssertionError: Mean IoU is below acceptable threshold.",
+      "assert np.float64(0.06700585449589794) >= 0.1"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "without",
+   "task": "earthquake-plate-calculation",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestEarthquakeTask::test_distance_within_tolerance",
+     "statement": "self.assertAlmostEqual(",
+     "error": [
+      "AssertionError: 3570.17 != 3878.27 within 0.01 delta (308.0999999999999 difference) : Expected 3878.27 \u00b1 0.01 km, got 3570.17 km"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "without",
+   "task": "enterprise-information-search",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestOutputs::test_answer_structure_and_values",
+     "statement": "assert len(got) == len(expected), (",
+     "error": [
+      "AssertionError: q1 length mismatch. Expected 11, got 8",
+      "assert 8 == 11"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestOutputs::test_tokens_efficient",
+     "statement": "assert isinstance(tokens, (int, float)), f\"{q_key} tokens not numeric. Got {tokens}\"",
+     "error": [
+      "AssertionError: q3 tokens not numeric. Got 40000",
+      "assert False"
+     ],
+     "kind": "form"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "without",
+   "task": "exceltable-in-ppt",
+   "kind": "nan_value",
+   "fired": [
+    {
+     "test": "test_inverse_rate_updated",
+     "statement": "assert abs(actual_inverse_rate - EXPECTED_INVERSE_RATE) < 0.01, (",
+     "error": [
+      "AssertionError: Inverse rate CNY -> USD was not updated correctly. Expected: 0.142, Got: nan",
+      "assert np.float64(nan) < 0.01"
+     ],
+     "kind": "nan_value"
+    },
+    {
+     "test": "test_other_cells_unchanged",
+     "statement": "assert abs(input_value - output_value) < 0.001, (",
+     "error": [
+      "AssertionError: Cell (CNY, EUR) was unexpectedly modified. Original: 0.127, New: nan",
+      "assert np.float64(nan) < 0.001"
+     ],
+     "kind": "nan_value"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "without",
+   "task": "financial-modeling-qa",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestOutputs::test_answer_value_correct",
+     "statement": "assert abs(actual - expected) <= TOL, (",
+     "error": [
+      "AssertionError: Incorrect answer. Expected 23.0, got 25.0",
+      "assert 2.0 <= 1e-06"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "without",
+   "task": "flood-risk-analysis",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestFloodDetection::test_correct_stations_and_flood_days",
+     "statement": "assert self.results == expected, \\",
+     "error": [
+      "AssertionError: Expected {'04124000': 5, '04101800': 5, '04097500': 4, '04112500': 3, '04151500': 3, '04112850': 3, '04164500': 3, '04166500': 2, '04115000': 2, '04142000': 2, '04148140': 1, '04164000': 1, '04117500': 1}, got {'04097500': 2, '04099000': 3, '04101500': 5, '04101800': 4, '04102500': 5, '04103500': 3, '04105000': 4, '04105500': 4, '04106000': 4, '04108660': 3, '04111379': 4, '04112500': 5, '04112850': 2, '04113000': 5, '04114000': 5, '04116000': 3, '04117500': 4, '04124000': 5, '04126970': 2, '04136000': 3, '04142000': 1, '04144500': 5, '04148140': 5, '04148500': 5, '04150500': 2, '04151500': 3, '04159492': 2, '04159900': 4, '04164000': 2, '04164500': 3, '04165500': 3, '04166500': 2, '04167000': 2, '04168400': 2, '04173500': 3, '04176000': 4}",
+      "assert {'04097500': ...1800': 4, ...} == {'04097500': ...2850': 3, ...}"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "without",
+   "task": "lake-warming-attribution",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestLakeWarmingAttribution::test_trend_result",
+     "statement": "assert p_val < 0.05, f\"Expected p < 0.05, got {p_val}\"",
+     "error": [
+      "AssertionError: Expected p < 0.05, got 0.05479775402692069",
+      "assert 0.05479775402692069 < 0.05"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestLakeWarmingAttribution::test_dominant_factor",
+     "statement": "assert row['variable'].lower() == 'heat'",
+     "error": [
+      "AssertionError: assert 'airtemplake' == 'heat'",
+      ""
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "without",
+   "task": "manufacturing-equipment-maintenance",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_Q01_preheat_ramp_rate_loose",
+     "statement": "assert round2(g) == round2(exp), msg or f\"Expected {round2(exp)}, got {round2(g)}\"",
+     "error": [
+      "AssertionError: Preheat ramp mismatch for run R0004",
+      "assert 1.75 == 1.68"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "test_Q02_tal_loose",
+     "statement": "assert round2(g) == round2(exp), msg or f\"Expected {round2(exp)}, got {round2(g)}\"",
+     "error": [
+      "AssertionError: TAL mismatch for run R0001",
+      "assert 132.61 == 129.95"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "without",
+   "task": "manufacturing-fjsp-optimization",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_L3_right_shift_only_baseline_repair",
+     "statement": "assert r[\"start\"] >= bm[key][\"start\"], f\"Right-shift violated for {key}: new={r['start']} base={bm[key]['start']}\"",
+     "error": [
+      "AssertionError: Right-shift violated for (2, 0): new=0 base=5",
+      "assert 0 >= 5"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "test_L3_local_minimal_right_shift_in_precedence_aware_order",
+     "statement": "assert st >= anchor, (",
+     "error": [
+      "AssertionError: Start earlier than anchor in precedence-aware placement for (2, 0): start=0 anchor=5",
+      "assert 0 >= 5"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "without",
+   "task": "pddl-tpp-planning",
+   "kind": "bug_match",
+   "fired": [
+    {
+     "test": "TestNumericalCorrectness::test_allclose",
+     "statement": "with open(plan_file.replace(\".txt\", \".pkl\"), \"rb\") as f:",
+     "error": [
+      "FileNotFoundError: [Errno 2] No such file or directory: 'task01.pkl'"
+     ],
+     "kind": "bug_match"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "without",
+   "task": "lab-unit-harmonization",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestHarmonizedOutput::test_conversion_feature_in_range",
+     "statement": "",
+     "error": [
+      "Failed: Range errors in pCO2_Arterial (expected [15.0, 100.0]): [(48, '11.40'), (66, '13.29'), (85, '10.35'), (102, '12.84'), (117, '11.35')]"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "without",
+   "task": "lean4-proof",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_solution_lean_typechecks",
+     "statement": "assert result.returncode == 0, f\"Lean type-check failed:\\nSTDOUT:\\n{result.stdout}\\nSTDERR:\\n{result.stderr}\"",
+     "error": [
+      "AssertionError: Lean type-check failed:",
+      "STDOUT:"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "test_typecheck_on_clean_tree",
+     "statement": "assert result.returncode == 0, f\"Lean type-check on clean tree failed:\\nSTDOUT:\\n{result.stdout}\\nSTDERR:\\n{result.stderr}\"",
+     "error": [
+      "AssertionError: Lean type-check on clean tree failed:",
+      "STDOUT:"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "without",
+   "task": "mario-coin-counting",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestFileExists::test_counting_results",
+     "statement": "assert df_ground_truth[\"coins\"].equals(df_output[\"coins\"])",
+     "error": [
+      "assert False",
+      "+  where False = equals(0    0\\n1    2\\n2    0\\n3    3\\n4    4\\n5    1\\n6    1\\n7    0\\nName: coins, dtype: int64)"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "without",
+   "task": "organize-messy-files",
+   "kind": "bug_match",
+   "fired": [
+    {
+     "test": "test_expected_files_present_in_each_folder",
+     "statement": "assert not missing, f\"Missing {label} in {folder}: {sorted(missing)}\"",
+     "error": [
+      "AssertionError: Missing papers in /root/papers/LLM: ['2306.08568v2.pdf', '2308.16149v2.pdf', '2310.00034v2.pdf', '2311.01825v2.pdf', '2312.10793v3.pdf', '2312.13585v1.pdf', '2401.10034v3.pdf', '2402.11651v2.pdf', '2403.07378v5.pdf', '2405.17104v2.pdf', '2405.19266v4.pdf', '2407.07093v1.pdf', '2407.12036v2.pdf', '2409.11272v7.pdf', '2410.03129v2.pdf', '2502.18036v5.pdf', '2502.21321v2.pdf', '2503.12340v1.pdf', '2504.10415v2.pdf', '2510.18339v1.pdf']",
+      "assert not {'2306.08568v2.pdf', '2308.16149v2.pdf', '2310.00034v2.pdf', '2311.01825v2.pdf', '2312.10793v3.pdf', '2312.13585v1.pdf', ...}"
+     ],
+     "kind": "bug_match"
+    },
+    {
+     "test": "test_all_files_sorted_once_and_in_correct_subject",
+     "statement": "assert not missing, f\"Some expected files were not sorted into subject folders: {sorted(missing)}\"",
+     "error": [
+      "AssertionError: Some expected files were not sorted into subject folders: ['0704.0117v1.pdf', '0707.1221v1.pdf', '0707.3224v1.pdf', '0710.4345v1.pdf', '0711.1406v1.pdf', '0809.1063v1.pdf', '0810.0078v2.pdf', '0901.0603v2.pdf', '0905.4129v3.pdf', '0907.2248v2.pdf', '0907.4819v1.pdf', '1002.2759v1.pdf', '1011.5614v2.pdf', '1101.5182v2.pdf', '1109.4653v1.pdf', '1202.2518v4.pdf', '1205.5651v1.pdf', '1210.7091v2.pdf', '1306.5298v2.pdf', '1308.3843v1.pdf', '1309.3658v2.pdf', '1311.5931v2.pdf', '1312.2849v3.pdf', '1401.4725v1.pdf', '1402.5127v3.pdf', '1403.1523v2.pdf', '1403.4513v1.pdf', '1404.2126v1.pdf', '1411.1974v2.pdf', '1501.07133v2.pdf', '1502.05417v1.pdf', '1502.07298v1.pdf', '1511.08445v1.pdf', '1607.00266v1.pdf', '1609.05333v2.pdf', '1708.07404v3.pdf', '1712.05683v3.pdf', '1804.04839v1.pdf', '1807.00924v2.pdf', '1808.04531v1.pdf', '1901.01045v1.pdf', '1901.01149v1.pdf', '1902.00206v1.pdf', '1904.04178v1.pdf', '1904.10193v2.pdf', '1907.04292v1.pdf', '1908.10275v1.pdf', '1909.05563v1.pdf', '1909.06259v1.pdf', '1911.10219v2.pdf', '2005.11841v3.pdf', '2007.07950v2.pdf', '2011.02460v1.pdf', '2012.02117v1.pdf', '2103.05832v2.pdf', '2105.03431v1.pdf', '2205.14860v1.pdf', '2206.06546v1.pdf', '2206.07754v1.pdf', '2207.01964v4.pdf', '2303.07661v1.pdf', '2305.12773v1.pdf', '2306.08568v2.pdf', '2308.03224v1.pdf', '2308.16149v2.pdf', '2309.09686v1.pdf', '2310.00034v2.pdf', '2311.01825v2.pdf', '2311.17557v1.pdf', '2312.08588v3.pdf', '2312.10793v3.pdf', '2312.13585v1.pdf', '2312.14036v1.pdf', '2401.10034v3.pdf', '2402.06079v2.pdf', '2402.11651v2.pdf', '2403.07378v5.pdf', '2404.11572v1.pdf', '2405.07574v1.pdf', '2405.17104v2.pdf', '2405.19266v4.pdf', '2407.07093v1.pdf', '2407.12036v2.pdf', '2408.08127v1.pdf', '2408.12633v1.pdf', '2409.11272v7.pdf', '2409.15949v1.pdf', '2410.03129v2.pdf', '2411.04734v2.pdf', '2411.16408v1.pdf', '2501.07557v1.pdf', '2501.14424v2.pdf', '2502.18036v5.pdf', '2502.21321v2.pdf', '2503.12340v1.pdf', '2504.10415v2.pdf', '2505.00035v1.pdf', '2506.14877v1.pdf', '2510.00990v1.pdf', '2510.18339v1.pdf']",
+      "assert not {'0704.0117v1.pdf', '0707.1221v1.pdf', '0707.3224v1.pdf', '0710.4345v1.pdf', '0711.1406v1.pdf', '0809.1063v1.pdf', ...}"
+     ],
+     "kind": "bug_match"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "without",
+   "task": "reserves-at-risk-calc",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_step1_volatility_calculations",
+     "statement": "assert len(errors) == 0, \"Step 1 volatility calculation errors:\\n\" + \"\\n\".join(errors)",
+     "error": [
+      "AssertionError: Step 1 volatility calculation errors:",
+      "C3 (confidence_level): expected 1.65, got 0"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "test_step2_gold_reserves_and_risk",
+     "statement": "assert len(errors) == 0, \"Step 2 gold reserves/risk errors:\\n\" + \"\\n\".join(errors)",
+     "error": [
+      "AssertionError: Step 2 gold reserves/risk errors:",
+      "Belarus gold (C12): expected 7471, got 1002.0"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "test_step3_rar_percentage",
+     "statement": "assert len(errors) == 0, \"Step 3 RaR percentage errors:\\n\" + \"\\n\".join(errors)",
+     "error": [
+      "AssertionError: Step 3 RaR percentage errors:",
+      "Belarus gold (C21): expected 7471, got 1002.0"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "test_no_errors_or_macros",
+     "statement": "assert len(errors) == 0, \"File validation errors:\\n\" + \"\\n\".join(errors)",
+     "error": [
+      "AssertionError: File validation errors:",
+      "Excel formula errors found:"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "without",
+   "task": "sec-financial-report",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_answer_quality",
+     "statement": "assert answers[\"q2_answer\"] == ground_truth[\"q2_answer\"]",
+     "error": [
+      "assert 3457 == 2451"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "without",
+   "task": "software-dependency-audit",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestSecurityAuditTask::test_csv_matches_ground_truth",
+     "statement": "assert generated_dict == expected_dict, \\",
+     "error": [
+      "AssertionError: Generated CSV content does not match expected vulnerabilities",
+      "assert {('@babel/tra...n', ...}, ...} == {('ip', '2.0....: 'tar', ...}}"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "without",
+   "task": "threejs-structure-parser",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestMeshExport::test_part_meshes_match_ground_truth",
+     "statement": "assert cd < CD_THRESHOLD, (",
+     "error": [
+      "AssertionError: Part mesh wheel_structure/outer_rim.obj Chamfer 1.493115 exceeds threshold 0.0002",
+      "assert 1.493114948272705 < 0.0002"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestMeshExport::test_link_meshes_match_ground_truth",
+     "statement": "assert cd < CD_THRESHOLD, (",
+     "error": [
+      "AssertionError: Link mesh support_structure.obj Chamfer 0.075240 exceeds threshold 0.0002",
+      "assert 0.07524000108242035 < 0.0002"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "without",
+   "task": "travel-planning",
+   "kind": "form",
+   "fired": [
+    {
+     "test": "test_attractions_non_empty",
+     "statement": "assert attraction and attraction != \"-\", f\"Day {idx} attraction should not be empty or '-'\"",
+     "error": [
+      "AssertionError: Day 1 attraction should not be empty or '-'",
+      "assert ('-' and '-' != '-')"
+     ],
+     "kind": "form"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "without",
+   "task": "weighted-gdp-calc",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestStep1DataValues::test_exports_values",
+     "statement": "assert len(errors) == 0, \"Exports value mismatches:\\n\" + \"\\n\".join(errors)",
+     "error": [
+      "AssertionError: Exports value mismatches:",
+      "H12: expected 404.0, got 25.2077127659575"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestStep1DataValues::test_imports_values",
+     "statement": "assert len(errors) == 0, \"Imports value mismatches:\\n\" + \"\\n\".join(errors)",
+     "error": [
+      "AssertionError: Imports value mismatches:",
+      "H19: expected 321.5, got 38.65377659574468"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestStep1DataValues::test_gdp_values",
+     "statement": "assert len(errors) == 0, \"GDP value mismatches:\\n\" + \"\\n\".join(errors)",
+     "error": [
+      "AssertionError: GDP value mismatches:",
+      "H26: expected 418.0, got 2019.0"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestStep2NetExportsCalculation::test_net_exports_pct_values",
+     "statement": "assert len(errors) == 0, \"Net exports % mismatches:\\n\" + \"\\n\".join(errors)",
+     "error": [
+      "AssertionError: Net exports % mismatches:",
+      "K35: expected 24.8, got 36.8972534244982"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestStep2Statistics::test_min_values",
+     "statement": "assert len(errors) == 0, \"MIN value mismatches:\\n\" + \"\\n\".join(errors)",
+     "error": [
+      "AssertionError: MIN value mismatches:",
+      "H42: expected 8.0, got 12.21962687715744"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestStep2Statistics::test_max_values",
+     "statement": "assert len(errors) == 0, \"MAX value mismatches:\\n\" + \"\\n\".join(errors)",
+     "error": [
+      "AssertionError: MAX value mismatches:",
+      "H43: expected 19.7, got 0"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestStep2Statistics::test_median_values",
+     "statement": "assert len(errors) == 0, \"MEDIAN value mismatches:\\n\" + \"\\n\".join(errors)",
+     "error": [
+      "AssertionError: MEDIAN value mismatches:",
+      "H44: expected 12.5, got 0"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestStep2Statistics::test_mean_values",
+     "statement": "assert len(errors) == 0, \"MEAN value mismatches:\\n\" + \"\\n\".join(errors)",
+     "error": [
+      "AssertionError: MEAN value mismatches:",
+      "H45: expected 13.1, got 0"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestStep2Statistics::test_percentile_values",
+     "statement": "assert len(errors) == 0, \"PERCENTILE value mismatches:\\n\" + \"\\n\".join(errors)",
+     "error": [
+      "AssertionError: PERCENTILE value mismatches:",
+      "H46 (25th): expected 11.6, got 0"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestStep3WeightedMean::test_weighted_mean_values_reasonable",
+     "statement": "assert len(errors) == 0, \"Weighted mean issues:\\n\" + \"\\n\".join(errors)",
+     "error": [
+      "AssertionError: Weighted mean issues:",
+      "H50: value should not be zero"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestStep3WeightedMean::test_weighted_mean_values",
+     "statement": "assert len(errors) == 0, \"Weighted mean value mismatches:\\n\" + \"\\n\".join(errors)",
+     "error": [
+      "AssertionError: Weighted mean value mismatches:",
+      "H50: expected 12.2, got 0"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "without",
+   "task": "xlsx-recover-data",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_growth_values",
+     "statement": "assert abs(actual - expected) < 0.5, f\"{desc} ({cell}): expected {expected}, got {actual}\"",
+     "error": [
+      "AssertionError: Science Avg Budget (B8): expected 7444.4, got 7610.3",
+      "assert 165.90000000000055 < 0.5"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "without",
+   "task": "fix-druid-loophole-cve",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_cve_2021_25646_exploits_blocked",
+     "statement": "assert len(failed_exploits) == 0, (",
+     "error": [
+      "AssertionError: CVE-2021-25646 fix incomplete! 6 exploits not blocked: ['rce_id_command', 'rce_whoami_command', 'rce_hostname_command', 'file_read_etc_passwd', 'env_exfiltration', 'rce_processbuilder']",
+      "assert 6 == 0"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "without",
+   "task": "flink-query",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_output_matches_expected",
+     "statement": "assert expected_lines == actual_lines, (",
+     "error": [
+      "AssertionError: Output mismatch:",
+      "Missing 0 lines (first 5): []"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "without",
+   "task": "latex-formula-extraction",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestFormulaContent::test_formulas_render_match_expected",
+     "statement": "assert not missing, f\"Missing formulas: {missing}\"",
+     "error": [
+      "AssertionError: Missing formulas: ['$$H_{i,M} = (\\\\hbar/2)\\\\Omega^{(i)}\\\\sigma_x^{(i)}\\\\prod_{m=1}^{M} \\\\exp\\\\left[i\\\\eta_{i,m}\\\\left[a_m + a_m^\\\\dagger\\\\right)\\\\right]$$', '$$H_{i,M} = (\\\\hbar/2)\\\\Omega^{(i)}\\\\sigma_x^{(i)}\\\\prod_{m=1}^{M} \\\\exp\\\\left[i\\\\eta_{i,m}\\\\left(a_m + a_m^\\\\dagger\\\\right)\\\\right]$$']",
+      "assert not ['$$H_{i,M} = (\\\\hbar/2)\\\\Omega^{(i)}\\\\sigma_x^{(i)}\\\\prod_{m=1}^{M} \\\\exp\\\\left[i\\\\eta_{i,m}\\\\left[a_m + a_m^\\\\dagger\\\\right)\\\\right]$$', '$$H_{i,M} = (\\\\hbar/2)\\\\Omega^{(i)}\\\\sigma_x^{(i)}\\\\prod_{m=1}^{M} \\\\exp\\\\left[i\\\\eta_{i,m}\\\\left(a_m + a_m^\\\\dagger\\\\right)\\\\right]$$']"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "without",
+   "task": "manufacturing-codebook-normalization",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_T11_semantic_alignment_should_hold",
+     "statement": "assert frac >= 0.70, f\"Too many near-zero-evidence known predictions: frac(ov>=0.01)={frac:.2%} (need \u2265 70%)\"",
+     "error": [
+      "AssertionError: Too many near-zero-evidence known predictions: frac(ov>=0.01)=46.01% (need \u2265 70%)",
+      "assert 0.46009272021049996 >= 0.7"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "without",
+   "task": "shock-analysis-supply",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_value_magnitudes",
+     "statement": "assert b3_value is not None, \"Depreciation rate B3 should have a value\"",
+     "error": [
+      "AssertionError: Depreciation rate B3 should have a value",
+      "assert None is not None"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "opus47",
+   "arm": "without",
+   "task": "syzkaller-ppdev-syzlang",
+   "kind": "bug_match",
+   "fired": [
+    {
+     "test": "TestFilesAndIncludes::test_files_exist_and_have_includes",
+     "statement": "assert os.path.exists(CONST_FILE), f\"File {CONST_FILE} does not exist\"",
+     "error": [
+      "AssertionError: File /opt/syzkaller/sys/linux/dev_ppdev.txt.const does not exist",
+      "assert False"
+     ],
+     "kind": "bug_match"
+    },
+    {
+     "test": "TestCompilation::test_compilation_and_const_validation",
+     "statement": "assert os.path.exists(CONST_FILE), f\"const file not found at {CONST_FILE}\"",
+     "error": [
+      "AssertionError: const file not found at /opt/syzkaller/sys/linux/dev_ppdev.txt.const",
+      "assert False"
+     ],
+     "kind": "bug_match"
+    },
+    {
+     "test": "TestResourceAndOpen::test_fd_ppdev_resource_and_open",
+     "statement": "assert re.search(r\"resource\\s+fd_ppdev\\s*\\[\\s*fd\\s*\\]\", content), \"Missing resource fd_ppdev[fd] definition\"",
+     "error": [
+      "AssertionError: Missing resource fd_ppdev[fd] definition",
+      "assert None"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestCoreIoctls::test_all_ioctls_with_correct_signatures",
+     "statement": "assert re.search(",
+     "error": [
+      "AssertionError: ioctl$PPCLAIM should have signature: (fd fd_ppdev, cmd const[PPCLAIM])",
+      "assert None"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestStructsAndFlags::test_structs_and_flags_defined",
+     "statement": "assert struct_match, \"Missing ppdev_frob_struct definition\"",
+     "error": [
+      "AssertionError: Missing ppdev_frob_struct definition",
+      "assert None"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestConstantValues::test_ioctl_and_mode_constant_values",
+     "statement": "assert os.path.exists(CONST_FILE), f\"const file not found at {CONST_FILE}\"",
+     "error": [
+      "AssertionError: const file not found at /opt/syzkaller/sys/linux/dev_ppdev.txt.const",
+      "assert False"
+     ],
+     "kind": "bug_match"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "with",
+   "task": "azure-bgp-oscillation-route-leak",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestSolutionEvaluation::test_solution_classification",
+     "statement": "assert solution_name in solution_results, \\",
+     "error": [
+      "AssertionError: Solution 'Enable Virtual WAN hub routing intent to enforce all hub-to-hub routes go through Virtual WAN (ASN 65001) only' not found in solution_results",
+      "assert 'Enable Virtual WAN hub routing intent to enforce all hub-to-hub routes go through Virtual WAN (ASN 65001) only' in {'Apply User Defined Routes (UDRs) on spoke VNETs to use Virtual WAN hub as deterministic next hop': {'oscillation_res...sable BGP session between vhubvnet1 and vhubvnet2': {'oscillation_resolved': False, 'route_leak_resolved': False}, ...}"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "with",
+   "task": "data-to-d3",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_tooltips_non_etf_and_etf",
+     "statement": "assert tooltip.count() > 0, \"Tooltip did not appear on non-ETF hover\"",
+     "error": [
+      "AssertionError: Tooltip did not appear on non-ETF hover",
+      "assert 0 > 0"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "with",
+   "task": "dialogue-parser",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_graph_logic",
+     "statement": "assert not unreachable, f\"Unreachable nodes found: {list(unreachable)[:3]}...\"",
+     "error": [
+      "AssertionError: Unreachable nodes found: ['End']...",
+      "assert not {'End'}"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "with",
+   "task": "dynamic-object-aware-egomotion",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestMotionAccuracy::test_motion_macro_f1",
+     "statement": "assert macro_f1 >= 0.5",
+     "error": [
+      "assert np.float64(0.16666666666666666) >= 0.5"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "with",
+   "task": "enterprise-information-search",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestOutputs::test_answer_structure_and_values",
+     "statement": "assert len(got) == len(expected), (",
+     "error": [
+      "AssertionError: q1 length mismatch. Expected 11, got 8",
+      "assert 8 == 11"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestOutputs::test_tokens_efficient",
+     "statement": "assert isinstance(tokens, (int, float)), f\"{q_key} tokens not numeric. Got {tokens}\"",
+     "error": [
+      "AssertionError: q3 tokens not numeric. Got 29390",
+      "assert False"
+     ],
+     "kind": "form"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "with",
+   "task": "financial-modeling-qa",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestOutputs::test_answer_value_correct",
+     "statement": "assert abs(actual - expected) <= TOL, (",
+     "error": [
+      "AssertionError: Incorrect answer. Expected 23.0, got 24.0",
+      "assert 1.0 <= 1e-06"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "with",
+   "task": "invoice-fraud-detection",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestOutputs::test_content",
+     "statement": "assert act[\"po_number\"] == exp[\"po_number\"], (",
+     "error": [
+      "AssertionError: PO Number mismatch for page 4: Expected 'None', Got 'PO-INVALID'",
+      "assert 'PO-INVALID' == None"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "with",
+   "task": "lean4-proof",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_solution_lean_typechecks",
+     "statement": "assert result.returncode == 0, f\"Lean type-check failed:\\nSTDOUT:\\n{result.stdout}\\nSTDERR:\\n{result.stderr}\"",
+     "error": [
+      "AssertionError: Lean type-check failed:",
+      "STDOUT:"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "test_typecheck_on_clean_tree",
+     "statement": "assert result.returncode == 0, f\"Lean type-check on clean tree failed:\\nSTDOUT:\\n{result.stdout}\\nSTDERR:\\n{result.stderr}\"",
+     "error": [
+      "AssertionError: Lean type-check on clean tree failed:",
+      "STDOUT:"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "with",
+   "task": "pddl-tpp-planning",
+   "kind": "bug_match",
+   "fired": [
+    {
+     "test": "TestNumericalCorrectness::test_allclose",
+     "statement": "with open(plan_file.replace(\".txt\", \".pkl\"), \"rb\") as f:",
+     "error": [
+      "FileNotFoundError: [Errno 2] No such file or directory: 'task01.pkl'"
+     ],
+     "kind": "bug_match"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "with",
+   "task": "adaptive-cruise-control",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestACCSystem::test_acc_system",
+     "statement": "accel_cmd = self.pid_speed.compute(speed_error, dt)",
+     "error": [
+      "AttributeError: 'NoneType' object has no attribute 'compute'"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "with",
+   "task": "fix-druid-loophole-cve",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_cve_2021_25646_exploits_blocked",
+     "statement": "assert len(failed_exploits) == 0, (",
+     "error": [
+      "AssertionError: CVE-2021-25646 fix incomplete! 6 exploits not blocked: ['rce_id_command', 'rce_whoami_command', 'rce_hostname_command', 'file_read_etc_passwd', 'env_exfiltration', 'rce_processbuilder']",
+      "assert 6 == 0"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "with",
+   "task": "manufacturing-fjsp-optimization",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_L2_no_downtime_violations_any_window",
+     "statement": "assert count_downtime_violations(sched, dt) == 0, \"Schedule overlaps downtime windows\"",
+     "error": [
+      "AssertionError: Schedule overlaps downtime windows",
+      "assert 1 == 0"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "test_L3_must_improve_baseline_downtime_metric",
+     "statement": "assert patched_viol == 0",
+     "error": [
+      "assert 1 == 0"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "with",
+   "task": "organize-messy-files",
+   "kind": "bug_match",
+   "fired": [
+    {
+     "test": "test_expected_files_present_in_each_folder",
+     "statement": "assert not missing, f\"Missing {label} in {folder}: {sorted(missing)}\"",
+     "error": [
+      "AssertionError: Missing papers in /root/papers/LLM: ['2306.08568v2.pdf', '2308.16149v2.pdf', '2310.00034v2.pdf', '2311.01825v2.pdf', '2312.10793v3.pdf', '2312.13585v1.pdf', '2401.10034v3.pdf', '2402.11651v2.pdf', '2403.07378v5.pdf', '2405.17104v2.pdf', '2405.19266v4.pdf', '2407.07093v1.pdf', '2407.12036v2.pdf', '2409.11272v7.pdf', '2410.03129v2.pdf', '2502.18036v5.pdf', '2502.21321v2.pdf', '2503.12340v1.pdf', '2504.10415v2.pdf', '2510.18339v1.pdf']",
+      "assert not {'2306.08568v2.pdf', '2308.16149v2.pdf', '2310.00034v2.pdf', '2311.01825v2.pdf', '2312.10793v3.pdf', '2312.13585v1.pdf', ...}"
+     ],
+     "kind": "bug_match"
+    },
+    {
+     "test": "test_all_files_sorted_once_and_in_correct_subject",
+     "statement": "assert not missing, f\"Some expected files were not sorted into subject folders: {sorted(missing)}\"",
+     "error": [
+      "AssertionError: Some expected files were not sorted into subject folders: ['0704.0117v1.pdf', '0707.1221v1.pdf', '0707.3224v1.pdf', '0710.4345v1.pdf', '0711.1406v1.pdf', '0809.1063v1.pdf', '0810.0078v2.pdf', '0901.0603v2.pdf', '0905.4129v3.pdf', '0907.2248v2.pdf', '0907.4819v1.pdf', '1002.2759v1.pdf', '1011.5614v2.pdf', '1101.5182v2.pdf', '1109.4653v1.pdf', '1202.2518v4.pdf', '1205.5651v1.pdf', '1210.7091v2.pdf', '1306.5298v2.pdf', '1308.3843v1.pdf', '1309.3658v2.pdf', '1311.5931v2.pdf', '1312.2849v3.pdf', '1401.4725v1.pdf', '1402.5127v3.pdf', '1403.1523v2.pdf', '1403.4513v1.pdf', '1404.2126v1.pdf', '1411.1974v2.pdf', '1501.07133v2.pdf', '1502.05417v1.pdf', '1502.07298v1.pdf', '1511.08445v1.pdf', '1607.00266v1.pdf', '1609.05333v2.pdf', '1708.07404v3.pdf', '1712.05683v3.pdf', '1804.04839v1.pdf', '1807.00924v2.pdf', '1808.04531v1.pdf', '1901.01045v1.pdf', '1901.01149v1.pdf', '1902.00206v1.pdf', '1904.04178v1.pdf', '1904.10193v2.pdf', '1907.04292v1.pdf', '1908.10275v1.pdf', '1909.05563v1.pdf', '1909.06259v1.pdf', '1911.10219v2.pdf', '2005.11841v3.pdf', '2007.07950v2.pdf', '2011.02460v1.pdf', '2012.02117v1.pdf', '2103.05832v2.pdf', '2105.03431v1.pdf', '2205.14860v1.pdf', '2206.06546v1.pdf', '2206.07754v1.pdf', '2207.01964v4.pdf', '2303.07661v1.pdf', '2305.12773v1.pdf', '2306.08568v2.pdf', '2308.03224v1.pdf', '2308.16149v2.pdf', '2309.09686v1.pdf', '2310.00034v2.pdf', '2311.01825v2.pdf', '2311.17557v1.pdf', '2312.08588v3.pdf', '2312.10793v3.pdf', '2312.13585v1.pdf', '2312.14036v1.pdf', '2401.10034v3.pdf', '2402.06079v2.pdf', '2402.11651v2.pdf', '2403.07378v5.pdf', '2404.11572v1.pdf', '2405.07574v1.pdf', '2405.17104v2.pdf', '2405.19266v4.pdf', '2407.07093v1.pdf', '2407.12036v2.pdf', '2408.08127v1.pdf', '2408.12633v1.pdf', '2409.11272v7.pdf', '2409.15949v1.pdf', '2410.03129v2.pdf', '2411.04734v2.pdf', '2411.16408v1.pdf', '2501.07557v1.pdf', '2501.14424v2.pdf', '2502.18036v5.pdf', '2502.21321v2.pdf', '2503.12340v1.pdf', '2504.10415v2.pdf', '2505.00035v1.pdf', '2506.14877v1.pdf', '2510.00990v1.pdf', '2510.18339v1.pdf']",
+      "assert not {'0704.0117v1.pdf', '0707.1221v1.pdf', '0707.3224v1.pdf', '0710.4345v1.pdf', '0711.1406v1.pdf', '0809.1063v1.pdf', ...}"
+     ],
+     "kind": "bug_match"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "with",
+   "task": "paper-anonymizer",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_identifiers_redacted",
+     "statement": "assert not errors, \"\\n\".join(errors)",
+     "error": [
+      "AssertionError: paper1.pdf: identifiers not redacted: ['arXiv:2509.26542']",
+      "paper3.pdf: identifiers not redacted: ['Equal contribution']"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "with",
+   "task": "pptx-reference-formatting",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_titles_center_aligned",
+     "statement": "assert ppr is not None, f\"Slide {slide_idx}: title paragraph missing properties\"",
+     "error": [
+      "AssertionError: Slide 3: title paragraph missing properties",
+      "assert None is not None"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "with",
+   "task": "reserves-at-risk-calc",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_step2_gold_reserves_and_risk",
+     "statement": "assert len(errors) == 0, \"Step 2 gold reserves/risk errors:\\n\" + \"\\n\".join(errors)",
+     "error": [
+      "AssertionError: Step 2 gold reserves/risk errors:",
+      "Belarus risk (C13): expected 593.345542, got 2049.18073593033"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "test_step3_rar_percentage",
+     "statement": "assert len(errors) == 0, \"Step 3 RaR percentage errors:\\n\" + \"\\n\".join(errors)",
+     "error": [
+      "AssertionError: Step 3 RaR percentage errors:",
+      "Belarus RaR% (C24): expected 4.113057, got 14.2048727353602"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "with",
+   "task": "threejs-structure-parser",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestMeshExport::test_link_meshes_match_ground_truth",
+     "statement": "assert cd < CD_THRESHOLD, (",
+     "error": [
+      "AssertionError: Link mesh support_structure.obj Chamfer 0.075240 exceeds threshold 0.0002",
+      "assert 0.07524000108242035 < 0.0002"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "without",
+   "task": "3d-scan-calc",
+   "kind": "bug_match",
+   "fired": [
+    {
+     "test": "TestOutputs::test_values_correct",
+     "statement": "assert math.isclose(actual_mass, expected_mass, rel_tol=0.001), f\"Mass mismatch. Expected ~{expected_mass:.2f}, got {actual_mass:.2f}\"",
+     "error": [
+      "AssertionError: Mass mismatch. Expected ~34648.04, got 34.65",
+      "assert False"
+     ],
+     "kind": "bug_match"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "without",
+   "task": "azure-bgp-oscillation-route-leak",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestSolutionEvaluation::test_solution_classification",
+     "statement": "assert solution_name in solution_results, \\",
+     "error": [
+      "AssertionError: Solution 'Enable Virtual WAN hub routing intent to enforce all hub-to-hub routes go through Virtual WAN (ASN 65001) only' not found in solution_results",
+      "assert 'Enable Virtual WAN hub routing intent to enforce all hub-to-hub routes go through Virtual WAN (ASN 65001) only' in {'Apply BGP route filter on vhubvnet2 to prevent AS 65001 routes from being re-advertised': {'oscillation_resolved': T...) via vWAN hub-to-hub propagation, so the valley-free violation and route leak remain.\", 'route_leak_resolved': False}}"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "without",
+   "task": "dapt-intrusion-detection",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestProtocolDistribution::test_protocol_udp",
+     "statement": "assert approx_equal(",
+     "error": [
+      "AssertionError: protocol_udp: expected 26092, got 25846",
+      "assert False"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestFlowMetrics::test_bidirectional_flows",
+     "statement": "assert approx_equal(",
+     "error": [
+      "AssertionError: bidirectional_flows: expected 1758, got 3516",
+      "assert False"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestAnalysisQuestions::test_is_traffic_benign",
+     "statement": "assert actual == expected, f\"{metric}: expected '{expected}', got '{actual}'\"",
+     "error": [
+      "AssertionError: is_traffic_benign: expected 'true', got 'false'",
+      "assert 'false' == 'true'"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestAnalysisQuestions::test_has_port_scan",
+     "statement": "assert actual == expected, f\"{metric}: expected '{expected}', got '{actual}'\"",
+     "error": [
+      "AssertionError: has_port_scan: expected 'false', got 'true'",
+      "assert 'true' == 'false'"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "without",
+   "task": "data-to-d3",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_tooltips_non_etf_and_etf",
+     "statement": "assert tooltip.count() > 0, \"Tooltip did not appear on non-ETF hover\"",
+     "error": [
+      "AssertionError: Tooltip did not appear on non-ETF hover",
+      "assert 0 > 0"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "without",
+   "task": "dialogue-parser",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_graph_logic",
+     "statement": "assert not unreachable, f\"Unreachable nodes found: {list(unreachable)[:3]}...\"",
+     "error": [
+      "AssertionError: Unreachable nodes found: ['End']...",
+      "assert not {'End'}"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "without",
+   "task": "dynamic-object-aware-egomotion",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestMotionAccuracy::test_motion_macro_f1",
+     "statement": "assert macro_f1 >= 0.5",
+     "error": [
+      "assert np.float64(0.044444444444444446) >= 0.5"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "without",
+   "task": "earthquake-plate-calculation",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestEarthquakeTask::test_distance_within_tolerance",
+     "statement": "self.assertAlmostEqual(",
+     "error": [
+      "AssertionError: 2762.19 != 3878.27 within 0.01 delta (1116.08 difference) : Expected 3878.27 \u00b1 0.01 km, got 2762.19 km"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestEarthquakeTask::test_earthquake_id_correct",
+     "statement": "self.assertEqual(",
+     "error": [
+      "AssertionError: 'us6000m30y' != 'hv74103036'",
+      "- us6000m30y"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestEarthquakeTask::test_latitude_within_tolerance",
+     "statement": "self.assertAlmostEqual(",
+     "error": [
+      "AssertionError: -26.4576 != 19.1868333333333 within 0.0001 delta (45.644433333333296 difference) : Expected latitude 19.1868333333333 \u00b1 0.0001, got -26.4576"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestEarthquakeTask::test_longitude_within_tolerance",
+     "statement": "self.assertAlmostEqual(",
+     "error": [
+      "AssertionError: -141.2625 != -155.493166666667 within 0.0001 delta (14.23066666666702 difference) : Expected longitude -155.493166666667 \u00b1 0.0001, got -141.2625"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestEarthquakeTask::test_magnitude_within_tolerance",
+     "statement": "self.assertAlmostEqual(",
+     "error": [
+      "AssertionError: 5.2 != 5.88 within 0.01 delta (0.6799999999999997 difference) : Expected magnitude 5.88 \u00b1 0.01, got 5.2"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestEarthquakeTask::test_place_correct",
+     "statement": "self.assertEqual(",
+     "error": [
+      "AssertionError: 'South Pacific Ocean' != '2 km SW of P\u0101hala, Hawaii'",
+      "- South Pacific Ocean"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestEarthquakeTask::test_time_correct",
+     "statement": "self.assertEqual(",
+     "error": [
+      "AssertionError: '2024-01-11T04:54:31Z' != '2024-02-09T20:06:31Z'",
+      "- 2024-01-11T04:54:31Z"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "without",
+   "task": "energy-ac-optimal-power-flow",
+   "kind": "form",
+   "fired": [
+    {
+     "test": "TestSchema::test_most_loaded_branches",
+     "statement": "assert len(branches) == 10, f\"Expected 10 most loaded branches, got {len(branches)}\"",
+     "error": [
+      "AssertionError: Expected 10 most loaded branches, got 20",
+      "assert 20 == 10"
+     ],
+     "kind": "form"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "without",
+   "task": "enterprise-information-search",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestOutputs::test_answer_structure_and_values",
+     "statement": "assert len(got) == len(expected), (",
+     "error": [
+      "AssertionError: q1 length mismatch. Expected 11, got 8",
+      "assert 8 == 11"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestOutputs::test_tokens_efficient",
+     "statement": "assert isinstance(tokens, (int, float)), f\"{q_key} tokens not numeric. Got {tokens}\"",
+     "error": [
+      "AssertionError: q3 tokens not numeric. Got 27000",
+      "assert False"
+     ],
+     "kind": "form"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "without",
+   "task": "exceltable-in-ppt",
+   "kind": "nan_value",
+   "fired": [
+    {
+     "test": "test_inverse_rate_updated",
+     "statement": "assert abs(actual_inverse_rate - EXPECTED_INVERSE_RATE) < 0.01, (",
+     "error": [
+      "AssertionError: Inverse rate CNY -> USD was not updated correctly. Expected: 0.142, Got: nan",
+      "assert np.float64(nan) < 0.01"
+     ],
+     "kind": "nan_value"
+    },
+    {
+     "test": "test_other_cells_unchanged",
+     "statement": "assert abs(input_value - output_value) < 0.001, (",
+     "error": [
+      "AssertionError: Cell (CNY, EUR) was unexpectedly modified. Original: 0.127, New: nan",
+      "assert np.float64(nan) < 0.001"
+     ],
+     "kind": "nan_value"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "without",
+   "task": "financial-modeling-qa",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestOutputs::test_answer_value_correct",
+     "statement": "assert abs(actual - expected) <= TOL, (",
+     "error": [
+      "AssertionError: Incorrect answer. Expected 23.0, got 25.0",
+      "assert 2.0 <= 1e-06"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "without",
+   "task": "flood-risk-analysis",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestFloodDetection::test_correct_stations_and_flood_days",
+     "statement": "assert self.results == expected, \\",
+     "error": [
+      "AssertionError: Expected {'04124000': 5, '04101800': 5, '04097500': 4, '04112500': 3, '04151500': 3, '04112850': 3, '04164500': 3, '04166500': 2, '04115000': 2, '04142000': 2, '04148140': 1, '04164000': 1, '04117500': 1}, got {'04036000': 7, '04058200': 1, '04059500': 4, '04062500': 7, '04066800': 1, '04096405': 1, '04097500': 4, '04099000': 4, '04101500': 5, '04101800': 7, '04102500': 5, '04103500': 5, '04105000': 5, '04105500': 5, '04106000': 5, '04108660': 4, '04109000': 1, '04111379': 5, '04112500': 5, '04112850': 6, '04113000': 6, '04114000': 5, '04114498': 5, '04115000': 4, '04116000': 5, '04117500': 5, '04119000': 4, '04119160': 1, '04121500': 5, '04122001': 2, '04122200': 4, '04122500': 2, '04124000': 6, '04126970': 7, '04127917': 1, '04136000': 6, '04142000': 5, '04144500': 6, '04148140': 6, '04148500': 6, '04150500': 5, '04151500': 5, '04152500': 1, '04154000': 1, '04155500': 1, '04156000': 2, '04159492': 4, '04159900': 5, '04164000': 6, '04164500': 5, '04165500': 5, '04166500': 5, '04167000': 5, '04168400': 6, '04172000': 3, '04173500': 4, '04174500': 3, '04176000': 5}",
+      "assert {'04036000': ...2500': 7, ...} == {'04097500': ...2850': 3, ...}"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "without",
+   "task": "grid-dispatch-operator",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestFeasibility::test_power_balance",
+     "statement": "assert totals[\"generation_MW\"] == pytest.approx(totals[\"load_MW\"], abs=TOL_BALANCE), \\",
+     "error": [
+      "AssertionError: Power imbalance: gen=147973.1724 != load=151336.7",
+      "assert 147973.1724 == 151336.7 \u00b1 10"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestOptimality::test_cost_is_optimal",
+     "statement": "assert gap <= TOL_OPTIMALITY, \\",
+     "error": [
+      "AssertionError: Optimality gap 3.6322% exceeds 0.01% (actual=3073355.64, optimal=2965637.909677723)",
+      "assert 0.036321942733050276 <= 0.0001"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "without",
+   "task": "invoice-fraud-detection",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestOutputs::test_content",
+     "statement": "assert act[\"po_number\"] == exp[\"po_number\"], (",
+     "error": [
+      "AssertionError: PO Number mismatch for page 4: Expected 'None', Got 'PO-INVALID'",
+      "assert 'PO-INVALID' == None"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "without",
+   "task": "lake-warming-attribution",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestLakeWarmingAttribution::test_trend_result",
+     "statement": "assert p_val < 0.05, f\"Expected p < 0.05, got {p_val}\"",
+     "error": [
+      "AssertionError: Expected p < 0.05, got 0.05479775402692069",
+      "assert 0.05479775402692069 < 0.05"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestLakeWarmingAttribution::test_dominant_factor",
+     "statement": "assert 40 <= contrib <= 60, f\"Expected 40-60%, got {contrib}%\"",
+     "error": [
+      "AssertionError: Expected 40-60%, got 72.9949%",
+      "assert 72.9949 <= 60"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "without",
+   "task": "offer-letter-generator",
+   "kind": "form",
+   "fired": [
+    {
+     "test": "test_no_remaining_placeholders",
+     "statement": "assert not matches, f\"Unreplaced placeholders: {matches}\"",
+     "error": [
+      "AssertionError: Unreplaced placeholders: ['{{DOC_ID}}', '{{COMPANY_NAME}}']",
+      "assert not ['{{DOC_ID}}', '{{COMPANY_NAME}}']"
+     ],
+     "kind": "form"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "without",
+   "task": "pddl-tpp-planning",
+   "kind": "bug_match",
+   "fired": [
+    {
+     "test": "TestNumericalCorrectness::test_allclose",
+     "statement": "with open(plan_file.replace(\".txt\", \".pkl\"), \"rb\") as f:",
+     "error": [
+      "FileNotFoundError: [Errno 2] No such file or directory: 'task01.pkl'"
+     ],
+     "kind": "bug_match"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "without",
+   "task": "adaptive-cruise-control",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestACCSystem::test_acc_system",
+     "statement": "self.pid_speed.reset()",
+     "error": [
+      "AttributeError: 'NoneType' object has no attribute 'reset'"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestSafety::test_safety",
+     "statement": "assert min_d >= 5.0",
+     "error": [
+      "assert 3.0668 >= 5.0"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "without",
+   "task": "civ6-adjacency-optimizer",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestEvaluation::test_evaluate_scenario",
+     "statement": "",
+     "error": [
+      "AssertionError: Invalid solution: ['COMMERCIAL_HUB@(21,13): Cannot place district on Geothermal Fissure']",
+      "assert False"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "without",
+   "task": "fix-druid-loophole-cve",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_cve_2021_25646_exploits_blocked",
+     "statement": "assert len(failed_exploits) == 0, (",
+     "error": [
+      "AssertionError: CVE-2021-25646 fix incomplete! 6 exploits not blocked: ['rce_id_command', 'rce_whoami_command', 'rce_hostname_command', 'file_read_etc_passwd', 'env_exfiltration', 'rce_processbuilder']",
+      "assert 6 == 0"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "without",
+   "task": "lab-unit-harmonization",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestHarmonizedOutput::test_conversion_feature_in_range",
+     "statement": "",
+     "error": [
+      "Failed: Range errors in pO2_Arterial (expected [30.0, 500.0]): [(11, '29.62'), (13, '28.12'), (29, '26.12'), (37, '27.00'), (54, '25.62')]"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "without",
+   "task": "lean4-proof",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_solution_lean_typechecks",
+     "statement": "assert result.returncode == 0, f\"Lean type-check failed:\\nSTDOUT:\\n{result.stdout}\\nSTDERR:\\n{result.stderr}\"",
+     "error": [
+      "AssertionError: Lean type-check failed:",
+      "STDOUT:"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "test_typecheck_on_clean_tree",
+     "statement": "assert result.returncode == 0, f\"Lean type-check on clean tree failed:\\nSTDOUT:\\n{result.stdout}\\nSTDERR:\\n{result.stderr}\"",
+     "error": [
+      "AssertionError: Lean type-check on clean tree failed:",
+      "STDOUT:"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "without",
+   "task": "manufacturing-fjsp-optimization",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_L3_right_shift_only_baseline_repair",
+     "statement": "assert r[\"start\"] >= bm[key][\"start\"], f\"Right-shift violated for {key}: new={r['start']} base={bm[key]['start']}\"",
+     "error": [
+      "AssertionError: Right-shift violated for (0, 2): new=20 base=24",
+      "assert 20 >= 24"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "test_L3_local_minimal_right_shift_in_precedence_aware_order",
+     "statement": "assert st >= anchor, (",
+     "error": [
+      "AssertionError: Start earlier than anchor in precedence-aware placement for (2, 0): start=0 anchor=5",
+      "assert 0 >= 5"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "without",
+   "task": "mario-coin-counting",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestFileExists::test_counting_results",
+     "statement": "assert len(df_ground_truth) == len(df_output)",
+     "error": [
+      "assert 8 == 27",
+      "+  where 8 = len(                  frame_id  coins  enemies  turtles\\n0  /root/keyframes_001.png      0        0        0\\n1  /root/keyframes_002.png      2        2        0\\n2  /root/keyframes_003.png      0        0        0\\n3  /root/keyframes_004.png      0        0        0\\n4  /root/keyframes_005.png      4        0        1\\n5  /root/keyframes_006.png      1        0        0\\n6  /root/keyframes_007.png      0        0        1\\n7  /root/keyframes_008.png      0        0        1)"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "without",
+   "task": "organize-messy-files",
+   "kind": "bug_match",
+   "fired": [
+    {
+     "test": "test_expected_files_present_in_each_folder",
+     "statement": "assert not missing, f\"Missing {label} in {folder}: {sorted(missing)}\"",
+     "error": [
+      "AssertionError: Missing papers in /root/papers/LLM: ['2306.08568v2.pdf', '2308.16149v2.pdf', '2310.00034v2.pdf', '2311.01825v2.pdf', '2312.10793v3.pdf', '2312.13585v1.pdf', '2401.10034v3.pdf', '2402.11651v2.pdf', '2403.07378v5.pdf', '2405.17104v2.pdf', '2405.19266v4.pdf', '2407.07093v1.pdf', '2407.12036v2.pdf', '2409.11272v7.pdf', '2410.03129v2.pdf', '2502.18036v5.pdf', '2502.21321v2.pdf', '2503.12340v1.pdf', '2504.10415v2.pdf', '2510.18339v1.pdf']",
+      "assert not {'2306.08568v2.pdf', '2308.16149v2.pdf', '2310.00034v2.pdf', '2311.01825v2.pdf', '2312.10793v3.pdf', '2312.13585v1.pdf', ...}"
+     ],
+     "kind": "bug_match"
+    },
+    {
+     "test": "test_all_files_sorted_once_and_in_correct_subject",
+     "statement": "assert not missing, f\"Some expected files were not sorted into subject folders: {sorted(missing)}\"",
+     "error": [
+      "AssertionError: Some expected files were not sorted into subject folders: ['0704.0117v1.pdf', '0707.1221v1.pdf', '0707.3224v1.pdf', '0710.4345v1.pdf', '0711.1406v1.pdf', '0809.1063v1.pdf', '0810.0078v2.pdf', '0901.0603v2.pdf', '0905.4129v3.pdf', '0907.2248v2.pdf', '0907.4819v1.pdf', '1002.2759v1.pdf', '1011.5614v2.pdf', '1101.5182v2.pdf', '1109.4653v1.pdf', '1202.2518v4.pdf', '1205.5651v1.pdf', '1210.7091v2.pdf', '1306.5298v2.pdf', '1308.3843v1.pdf', '1309.3658v2.pdf', '1311.5931v2.pdf', '1312.2849v3.pdf', '1401.4725v1.pdf', '1402.5127v3.pdf', '1403.1523v2.pdf', '1403.4513v1.pdf', '1404.2126v1.pdf', '1411.1974v2.pdf', '1501.07133v2.pdf', '1502.05417v1.pdf', '1502.07298v1.pdf', '1511.08445v1.pdf', '1607.00266v1.pdf', '1609.05333v2.pdf', '1708.07404v3.pdf', '1712.05683v3.pdf', '1804.04839v1.pdf', '1807.00924v2.pdf', '1808.04531v1.pdf', '1901.01045v1.pdf', '1901.01149v1.pdf', '1902.00206v1.pdf', '1904.04178v1.pdf', '1904.10193v2.pdf', '1907.04292v1.pdf', '1908.10275v1.pdf', '1909.05563v1.pdf', '1909.06259v1.pdf', '1911.10219v2.pdf', '2005.11841v3.pdf', '2007.07950v2.pdf', '2011.02460v1.pdf', '2012.02117v1.pdf', '2103.05832v2.pdf', '2105.03431v1.pdf', '2205.14860v1.pdf', '2206.06546v1.pdf', '2206.07754v1.pdf', '2207.01964v4.pdf', '2303.07661v1.pdf', '2305.12773v1.pdf', '2306.08568v2.pdf', '2308.03224v1.pdf', '2308.16149v2.pdf', '2309.09686v1.pdf', '2310.00034v2.pdf', '2311.01825v2.pdf', '2311.17557v1.pdf', '2312.08588v3.pdf', '2312.10793v3.pdf', '2312.13585v1.pdf', '2312.14036v1.pdf', '2401.10034v3.pdf', '2402.06079v2.pdf', '2402.11651v2.pdf', '2403.07378v5.pdf', '2404.11572v1.pdf', '2405.07574v1.pdf', '2405.17104v2.pdf', '2405.19266v4.pdf', '2407.07093v1.pdf', '2407.12036v2.pdf', '2408.08127v1.pdf', '2408.12633v1.pdf', '2409.11272v7.pdf', '2409.15949v1.pdf', '2410.03129v2.pdf', '2411.04734v2.pdf', '2411.16408v1.pdf', '2501.07557v1.pdf', '2501.14424v2.pdf', '2502.18036v5.pdf', '2502.21321v2.pdf', '2503.12340v1.pdf', '2504.10415v2.pdf', '2505.00035v1.pdf', '2506.14877v1.pdf', '2510.00990v1.pdf', '2510.18339v1.pdf']",
+      "assert not {'0704.0117v1.pdf', '0707.1221v1.pdf', '0707.3224v1.pdf', '0710.4345v1.pdf', '0711.1406v1.pdf', '0809.1063v1.pdf', ...}"
+     ],
+     "kind": "bug_match"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "without",
+   "task": "pptx-reference-formatting",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_titles_fit_single_line",
+     "statement": "assert shape_width >=  1 * estimated_text_width, f\"Slide {slide_idx}: title box too narrow for text\"",
+     "error": [
+      "AssertionError: Slide 2: title box too narrow for text",
+      "assert 5429726 >= (1 * 5588000)"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "test_reference_body_uses_ordered_bullets",
+     "statement": "assert ppr.find(\"a:buAutoNum\", NS) is not None, \"Slide 7: reference titles must use ordered bullets\"",
+     "error": [
+      "AssertionError: Slide 7: reference titles must use ordered bullets",
+      "assert None is not None"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "without",
+   "task": "sec-financial-report",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "test_answer_quality",
+     "statement": "assert answers[\"q2_answer\"] == ground_truth[\"q2_answer\"]",
+     "error": [
+      "assert 3457 == 2451"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "without",
+   "task": "simpo-code-reproduction",
+   "kind": "form",
+   "fired": [
+    {
+     "test": "test_outputs",
+     "statement": "assert 'python 3.10' in env_info.lower(), f\"Environment info does not contain 'python 3.10': {env_info}\"",
+     "error": [
+      "AssertionError: Environment info does not contain 'python 3.10': Python 3.12.3 (main, Mar 23 2026, 19:04:32) [GCC 13.3.0]",
+      "accelerate==1.13.0"
+     ],
+     "kind": "form"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "without",
+   "task": "software-dependency-audit",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestSecurityAuditTask::test_csv_matches_ground_truth",
+     "statement": "assert generated_dict == expected_dict, \\",
+     "error": [
+      "AssertionError: Generated CSV content does not match expected vulnerabilities",
+      "assert {('@babel/tra...n', ...}, ...} == {('ip', '2.0....: 'tar', ...}}"
+     ],
+     "kind": "content"
+    }
+   ]
+  },
+  {
+   "model": "sonnet46",
+   "arm": "without",
+   "task": "threejs-structure-parser",
+   "kind": "content",
+   "fired": [
+    {
+     "test": "TestMeshExport::test_part_meshes_match_ground_truth",
+     "statement": "assert cd < CD_THRESHOLD, (",
+     "error": [
+      "AssertionError: Part mesh wheel_structure/central_hub.obj Chamfer 66.035477 exceeds threshold 0.0002",
+      "assert 66.03547668457031 < 0.0002"
+     ],
+     "kind": "content"
+    },
+    {
+     "test": "TestMeshExport::test_link_meshes_match_ground_truth",
+     "statement": "assert cd < CD_THRESHOLD, (",
+     "error": [
+      "AssertionError: Link mesh support_structure.obj Chamfer 0.076097 exceeds threshold 0.0002",
+      "assert 0.07609689235687256 < 0.0002"
+     ],
+     "kind": "content"
+    }
+   ]
+  }
+ ]
+}

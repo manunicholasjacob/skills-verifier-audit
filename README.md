@@ -25,7 +25,7 @@ verifiers are unchanged after v1.1, and v1.0 differs only in directory layout.
 | `scripts/recoverability.py` | whether the output paths a verifier asserts can be derived from `task.md` alone |
 | `scripts/mutation_study.py` | whether a contract derived from task text catches synthetic mechanical output mistakes |
 | `scripts/robustness.py` | Wilson and task-clustered bootstrap intervals, an independent reward classifier, leave-one-pattern-out, alternative matching rules, leave-one-mutation-type-out |
-| `scripts/assertion_classes_v2.py` | assertion classes on executable test code only (comments, docstrings, prints and assert messages removed), per test function, with a seeded hand-check sample |
+| `scripts/assertion_classes_v2.py` | assertion classes on executable test code only (comments, docstrings, prints and assert messages removed), per test function, with a seeded precision-check sample |
 | `scripts/recoverability_v2.py` | whether `task.md` names each file the verifier checks (verbatim path, file name, or in-sample deriver), with extraction fixes |
 | `scripts/verify_numbers.py` | a second computation of every manuscript number, sharing no classification code with the audit |
 | `scripts/verify_digests.py` | snapshot content identity against `registry.json` |
@@ -34,7 +34,29 @@ verifiers are unchanged after v1.1, and v1.0 differs only in directory layout.
 | `scripts/make_numbers.py` | writes `results/numbers.tex` for the manuscript |
 | `vendor/derive_contract.py`, `vendor/check_deliverable.py` | the contract deriver and checker under test (github.com/manunicholasjacob/skill-lift, MIT, commit 009f4ce; developed on these SkillsBench tasks, so in-sample) |
 
-`results/hand_audit_v1.1.md` holds the manual checks.
+`results/hand_audit_v1.1.md` (the file name is historical) and `results/test_tags_handcheck.md` hold the
+precision checks.
+
+## Provenance of judgments
+
+Every judgment in this repository that is not a fixed rule (the precision samples, the reading of
+single-hit verifiers, the per-test labels in `results/test_labels_hand.json`, and whether a task states a
+requirement in `results/exp_b_trace_stated.json`) was made by a large language model (Claude) reading the
+verifier source and task text. The file name `test_labels_hand.json` is historical. The trace-level
+analysis (`scripts/exp_b_trace.py`) uses fixed text rules and can be re-run on the trial records. A blind
+human labelling sheet for the 31 fail-to-pass pairs, with an agreement script, is kept outside this
+repository until it is filled in.
+
+## Experiment B (public trial records)
+
+    python3 -I scripts/exp_b_ctrf.py DATA_DIR results/test_labels_hand.json results/exp_b_hand.json
+    python3 -I scripts/exp_b_fired.py DATA_DIR results/exp_b_fired.json
+    python3 -I scripts/exp_b_trace.py DATA_DIR results/exp_b_fired.json results/test_labels_hand.json results/exp_b_trace.json
+    python3 -I scripts/exp_b_trace_verify.py DATA_DIR
+
+DATA_DIR holds `verifier/ctrf.json`, `verifier/reward.txt`, `result.json` and `config.json` for every trial in
+the Hugging Face dataset `benchflow/skillsbench-trajectories-apr2026`, revision 841dfc7 (18 MB). The trial
+data are untrusted: run with `-I` and keep scripts outside the data folder.
 
 ## Reproduce
 

@@ -51,3 +51,8 @@ with the trial's model, arm and outcome hidden from the labeller (the labelling 
 test name and source). Labels are saved to `results/test_labels_hand.json` and committed before
 `exp_b_ctrf.py` is run on them. The automatic tags are reported as a secondary analysis only. Outcomes,
 bootstrap and verdict rules are unchanged.
+
+## Correction (26 Dec 2026)
+The precision check of the frozen tags and the Amendment 1 labels were made by a large language model (Claude) reading the
+verifier source under the stated blinding, not by a person. A post hoc, rule-based classification of the fired assertions is in
+`scripts/exp_b_trace.py`; it is not part of this plan.

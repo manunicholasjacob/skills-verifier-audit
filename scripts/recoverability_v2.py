@@ -8,7 +8,7 @@ substring baseline that involves no deriver at all:
   - alternative locations of one deliverable (the same file name under
     /app and /root, as in dialogue-parser) count once;
   - files the verifier itself writes (scratch backups, the output of a job
-    the verifier runs) are not deliverables; they are listed by hand in
+    the verifier runs) are not deliverables; they are listed explicitly in
     VERIFIER_WRITTEN with the line that writes them. Template files copied
     in by the Dockerfile and filled in place by the agent (powerlifting,
     dapt-intrusion-detection) stay in: the agent must produce them.

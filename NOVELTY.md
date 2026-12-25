@@ -18,10 +18,11 @@ five queries and was not reachable; Google Scholar was not queried directly (no 
 
 ## What is genuinely new
 
-1. First measurement of the mechanical surface of the SkillsBench verifiers: 80 of 86 all-or-nothing, 84 of 86 with a
-   mechanical assertion, with Wilson intervals, an independent classifier and leave-one-out checks.
-2. First estimate of how much of the graded output contract is recoverable from task text alone (84% of tasks, 71% under
-   stricter rules), and where text-derived checking fails (fields not named: 65% vs 97%).
+1. First measurement of the mechanical surface of the SkillsBench verifiers: 79 of 86 all-or-nothing (corrected 25 Dec
+   from 80), and 75 of 86 whose test code checks an output path or key/column name (80 by pattern; 5 single-hit false
+   positives removed after reading), with Wilson intervals, an independent classifier and leave-one-out checks.
+2. For the 45 verifiers that write output paths as literal strings, the task text names every checked file in 44
+   (plain text search; the in-sample deriver finds 38).
 3. Version-pinned and digest-verified across v1.0, v1.1 and main, so results attach to the public release.
 4. Five verifier-design changes, including a contract-only control arm, which no prior SkillsBench analysis proposes.
 
@@ -48,3 +49,18 @@ and tag tests as contract or domain.
 - Priority claim narrowed: "first to quantify, across all SkillsBench verifiers, the mechanical requirements they
   enforce and how many of the files they check are named in the task instructions". The distinctive angle stated in
   the paper: stated-contract compliance lift (this paper) vs undeclared-contract disclosure lift (Zhang and Long).
+
+## Round 2 update (26 Dec 2026)
+
+- **Li et al. (NeurIPS 2026 workshop) corrected.** Per the full abstract on neurips.cc/virtual/2026/172973, their outcome
+  mutations and assertion mapping qualify verifiers for tasks they synthesize; SkillsBench v1.1 is used only to evaluate the
+  trained model (3/87 to 8/87 tasks solved). It is not prior work on auditing SkillsBench verifiers. Full text not read
+  (OpenReview needs a browser login); Manu should open openreview.net/forum?id=ZuS4dBtlGa before submission.
+- **Added after checking authors on arXiv or neurips.cc:** Jiang, Li, Jiang, Sui, Cheng (2612.01715); Dong, Gao, Li, Xu, Hua,
+  Yang (2608.11888, SkillsBench and SWE-Skills-Bench, 125 functional failures); Qin, Yin, Wang, "Passers, Partial Solvers, and
+  Early Quitters" (NeurIPS 2026 EvoRobust workshop); Xu and Wu (2605.31408); Yang and Ding (2608.23067); Li et al.
+  (2609.29921, 509 task directions). Figures the review attributed to 2612.01715 (18 of 75, 24.0%) and 2608.11888 (24 of
+  125, 19.2%) are not in their abstracts and are not cited.
+- **New, mechanically re-derivable result:** the trace-level classification of the 31 fail-to-pass pairs (6 form or NaN, 4
+  of them on unstated requirements) and the 15 of 104 failed trials matching faults documented in benchflow issue #192 and
+  SkillsBench PRs #808 and #846. No prior SkillsBench analysis found reports these.

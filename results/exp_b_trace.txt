@@ -1,0 +1,210 @@
+{
+ "failed_trials": 104,
+ "failed_by_kind": {
+  "bug_match": 15,
+  "content": 82,
+  "nan_value": 2,
+  "form": 5
+ },
+ "bug_match_by_arm": {
+  "without": 8,
+  "with": 7
+ },
+ "flips": 31,
+ "flips_by_kind": {
+  "bug_match": 1,
+  "content": 24,
+  "nan_value": 2,
+  "form": 4
+ },
+ "flips_form_or_nan": {
+  "k": 6,
+  "n": 31,
+  "wilson95": [
+   0.0919,
+   0.3628
+  ],
+  "cluster_boot95": [
+   0.0571,
+   0.3871
+  ],
+  "n_tasks": 22
+ },
+ "flips_excl_bug": {
+  "k": 6,
+  "n": 30,
+  "wilson95": [
+   0.0951,
+   0.3731
+  ],
+  "cluster_boot95": [
+   0.0606,
+   0.3871
+  ],
+  "n_tasks": 21
+ },
+ "reverse_pairs": 6,
+ "reverse_by_kind": {
+  "bug_match": 0,
+  "content": 6,
+  "nan_value": 0,
+  "form": 0
+ },
+ "flip_rows": [
+  {
+   "model": "opus47",
+   "task": "court-form-filling",
+   "kind": "content"
+  },
+  {
+   "model": "opus47",
+   "task": "dapt-intrusion-detection",
+   "kind": "content"
+  },
+  {
+   "model": "opus47",
+   "task": "earthquake-plate-calculation",
+   "kind": "content"
+  },
+  {
+   "model": "opus47",
+   "task": "exceltable-in-ppt",
+   "kind": "nan_value"
+  },
+  {
+   "model": "opus47",
+   "task": "flood-risk-analysis",
+   "kind": "content"
+  },
+  {
+   "model": "opus47",
+   "task": "lake-warming-attribution",
+   "kind": "content"
+  },
+  {
+   "model": "opus47",
+   "task": "manufacturing-equipment-maintenance",
+   "kind": "content"
+  },
+  {
+   "model": "opus47",
+   "task": "lab-unit-harmonization",
+   "kind": "content"
+  },
+  {
+   "model": "opus47",
+   "task": "mario-coin-counting",
+   "kind": "content"
+  },
+  {
+   "model": "opus47",
+   "task": "sec-financial-report",
+   "kind": "content"
+  },
+  {
+   "model": "opus47",
+   "task": "software-dependency-audit",
+   "kind": "content"
+  },
+  {
+   "model": "opus47",
+   "task": "threejs-structure-parser",
+   "kind": "content"
+  },
+  {
+   "model": "opus47",
+   "task": "travel-planning",
+   "kind": "form"
+  },
+  {
+   "model": "opus47",
+   "task": "fix-druid-loophole-cve",
+   "kind": "content"
+  },
+  {
+   "model": "opus47",
+   "task": "flink-query",
+   "kind": "content"
+  },
+  {
+   "model": "opus47",
+   "task": "latex-formula-extraction",
+   "kind": "content"
+  },
+  {
+   "model": "opus47",
+   "task": "manufacturing-codebook-normalization",
+   "kind": "content"
+  },
+  {
+   "model": "sonnet46",
+   "task": "3d-scan-calc",
+   "kind": "bug_match"
+  },
+  {
+   "model": "sonnet46",
+   "task": "dapt-intrusion-detection",
+   "kind": "content"
+  },
+  {
+   "model": "sonnet46",
+   "task": "earthquake-plate-calculation",
+   "kind": "content"
+  },
+  {
+   "model": "sonnet46",
+   "task": "energy-ac-optimal-power-flow",
+   "kind": "form"
+  },
+  {
+   "model": "sonnet46",
+   "task": "exceltable-in-ppt",
+   "kind": "nan_value"
+  },
+  {
+   "model": "sonnet46",
+   "task": "flood-risk-analysis",
+   "kind": "content"
+  },
+  {
+   "model": "sonnet46",
+   "task": "grid-dispatch-operator",
+   "kind": "content"
+  },
+  {
+   "model": "sonnet46",
+   "task": "lake-warming-attribution",
+   "kind": "content"
+  },
+  {
+   "model": "sonnet46",
+   "task": "offer-letter-generator",
+   "kind": "form"
+  },
+  {
+   "model": "sonnet46",
+   "task": "lab-unit-harmonization",
+   "kind": "content"
+  },
+  {
+   "model": "sonnet46",
+   "task": "mario-coin-counting",
+   "kind": "content"
+  },
+  {
+   "model": "sonnet46",
+   "task": "sec-financial-report",
+   "kind": "content"
+  },
+  {
+   "model": "sonnet46",
+   "task": "simpo-code-reproduction",
+   "kind": "form"
+  },
+  {
+   "model": "sonnet46",
+   "task": "software-dependency-audit",
+   "kind": "content"
+  }
+ ]
+}

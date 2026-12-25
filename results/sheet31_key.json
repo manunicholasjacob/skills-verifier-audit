@@ -1,0 +1,126 @@
+{
+ "103": {
+  "rule_kind": "content",
+  "task": "fix-druid-loophole-cve"
+ },
+ "111": {
+  "rule_kind": "content",
+  "task": "manufacturing-codebook-normalization"
+ },
+ "112": {
+  "rule_kind": "content",
+  "task": "sec-financial-report"
+ },
+ "176": {
+  "rule_kind": "content",
+  "task": "lab-unit-harmonization"
+ },
+ "188": {
+  "rule_kind": "content",
+  "task": "dapt-intrusion-detection"
+ },
+ "217": {
+  "rule_kind": "content",
+  "task": "grid-dispatch-operator"
+ },
+ "236": {
+  "rule_kind": "content",
+  "task": "court-form-filling"
+ },
+ "247": {
+  "rule_kind": "form",
+  "task": "energy-ac-optimal-power-flow"
+ },
+ "256": {
+  "rule_kind": "content",
+  "task": "earthquake-plate-calculation"
+ },
+ "285": {
+  "rule_kind": "content",
+  "task": "flood-risk-analysis"
+ },
+ "325": {
+  "rule_kind": "form",
+  "task": "simpo-code-reproduction"
+ },
+ "327": {
+  "rule_kind": "content",
+  "task": "flink-query"
+ },
+ "330": {
+  "rule_kind": "content",
+  "task": "flood-risk-analysis"
+ },
+ "367": {
+  "rule_kind": "content",
+  "task": "lake-warming-attribution"
+ },
+ "390": {
+  "rule_kind": "form",
+  "task": "travel-planning"
+ },
+ "598": {
+  "rule_kind": "content",
+  "task": "software-dependency-audit"
+ },
+ "638": {
+  "rule_kind": "bug_match",
+  "task": "3d-scan-calc"
+ },
+ "640": {
+  "rule_kind": "content",
+  "task": "threejs-structure-parser"
+ },
+ "645": {
+  "rule_kind": "nan_value",
+  "task": "exceltable-in-ppt"
+ },
+ "646": {
+  "rule_kind": "content",
+  "task": "software-dependency-audit"
+ },
+ "651": {
+  "rule_kind": "form",
+  "task": "offer-letter-generator"
+ },
+ "661": {
+  "rule_kind": "content",
+  "task": "mario-coin-counting"
+ },
+ "704": {
+  "rule_kind": "content",
+  "task": "sec-financial-report"
+ },
+ "795": {
+  "rule_kind": "content",
+  "task": "earthquake-plate-calculation"
+ },
+ "838": {
+  "rule_kind": "content",
+  "task": "mario-coin-counting"
+ },
+ "874": {
+  "rule_kind": "content",
+  "task": "lake-warming-attribution"
+ },
+ "908": {
+  "rule_kind": "content",
+  "task": "lab-unit-harmonization"
+ },
+ "918": {
+  "rule_kind": "content",
+  "task": "manufacturing-equipment-maintenance"
+ },
+ "942": {
+  "rule_kind": "content",
+  "task": "latex-formula-extraction"
+ },
+ "969": {
+  "rule_kind": "content",
+  "task": "dapt-intrusion-detection"
+ },
+ "980": {
+  "rule_kind": "nan_value",
+  "task": "exceltable-in-ppt"
+ }
+}

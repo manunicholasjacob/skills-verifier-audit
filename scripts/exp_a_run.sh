@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Experiment A runner (PREREG_A.md). NOT YET RUN: needs Manu's approval of the
+# Experiment A runner (PREREG_A.md, Amendment 1). NOT YET RUN: needs Manu's approval of the
 # image pulls and package installs listed in YOUR_CLICKS_R4.md (item "Experiment A").
 #
 # Run inside WSL from the repository root:
@@ -38,15 +38,16 @@ for t in $TASKS; do
   docker run -d --name "$c" -w /root "$img" sleep infinity >/dev/null
   docker cp "$SNAP/$t/oracle" "$c:/oracle"
   docker cp "$SNAP/$t/verifier" "$c:/verifier"
-  docker exec "$c" bash /oracle/solve.sh >/dev/null 2>&1 || true
-  base=$(reward "$c")
+  set +e; docker exec "$c" bash /oracle/solve.sh >/dev/null 2>&1; oracle_rc=$?; set -e
+  base=$(reward "$c"); base2=$(reward "$c")   # verifier run twice on the unmodified oracle output
+  [ "$base" = "$base2" ] || base="UNSTABLE($base,$base2)"
   out=$("$PY" -I -c "
 import sys; sys.path.insert(0,'vendor'); from derive_contract import derive
 a=[x for x in derive(open('$SNAP/$t/task.md',encoding='utf-8').read())['artifacts'] if not x['path'].startswith('<') and x.get('format') in ('json','csv','tsv')]
 print(a[0]['path'] if a else '')")
   tmp=$(mktemp -d)
   printf "task\tmutation\tresult_file\treward\n" > "$tmp/res.tsv"
-  printf "%s\tORACLE\t%s\t%s\n" "$t" "$out" "$base" >> "$tmp/res.tsv"
+  printf "%s\tORACLE(rc=%s)\t%s\t%s\n" "$t" "$oracle_rc" "$out" "$base" >> "$tmp/res.tsv"
   if [ "$base" = "1" ] && [ -n "$out" ] && docker cp "$c:$out" "$tmp/orig" 2>/dev/null; then
     d=$(dirname "$out")
     for m in $MUTS; do

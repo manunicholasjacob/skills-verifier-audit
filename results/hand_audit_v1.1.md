@@ -1,9 +1,9 @@
-# Hand audit of the path assertion class (SkillsBench v1.1)
+# Precision check of the path assertion class (SkillsBench v1.1)
 
 Sample: 10 of the 71 verifiers the regex classifier puts in the `path` class,
 drawn with `random.seed(7); random.sample(flagged, 10)` over the task names in
 `coverage_analysis_v1.1.json`. For each, the matching lines of
-`verifier/test_outputs.py` were read by hand.
+`verifier/test_outputs.py` were read by a large language model (Claude).
 
 | task | asserts that a deliverable exists at a fixed path? |
 |---|---|
@@ -51,7 +51,7 @@ already classified as a continuous score.
 
 ## Class precision on executable test code (classes_v2_v1.1.json, seed 20261225)
 
-Single rater (the author). For each class, 8 verifiers drawn at random; the first matching line
+Judged by a large language model (Claude). For each class, 8 verifiers drawn at random; the first matching line
 of the cleaned code and its test function were read, and each hit judged a check of an
 output's form (yes) or not (no).
 
@@ -66,7 +66,7 @@ Numeric format is excluded from all aggregates.
 
 ## File names in task text (recoverability_v2_v1.1.json)
 
-Every file-name-only match (12 files in 7 tasks) was read in context in task.md; all 12 name
+Every file-name-only match (12 files in 7 tasks) was read in context in task.md by the same model; all 12 name
 the deliverable, with the directory given separately or by the default working directory.
 Excluded as verifier-written: adaptive-cruise-control /root/tuning_backup.yaml and
 /root/results_backup.csv (test_outputs.py l.329 to 330), flink-query /app/workspace/out.txt
