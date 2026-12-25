@@ -1,0 +1,765 @@
+{
+ "counts": {
+  "contract": 168,
+  "domain": 152,
+  "mixed": 127,
+  "other": 137
+ },
+ "rule": "see PREREG_B.md",
+ "tags": {
+  "3d-scan-calc": {
+   "TestOutputs::test_file_exists": "contract",
+   "TestOutputs::test_values_correct": "mixed"
+  },
+  "ada-bathroom-plan-repair": {
+   "TestAdaBathroomRepairOutputs::test_layer_inventory_and_original_extraction_match_cad": "mixed",
+   "TestAdaBathroomRepairOutputs::test_repair_preserves_the_existing_layout_reasonably": "domain",
+   "TestAdaBathroomRepairOutputs::test_repaired_dxf_is_modified_and_matches_repaired_layout": "mixed",
+   "TestAdaBathroomRepairOutputs::test_repaired_layout_satisfies_accessibility_rules": "mixed",
+   "TestAdaBathroomRepairOutputs::test_required_outputs_are_valid_json_and_match_schemas": "contract",
+   "TestAdaBathroomRepairOutputs::test_violation_list_is_consistent_with_plan_view_rules": "mixed"
+  },
+  "adaptive-cruise-control": {
+   "TestACCSystem::test_acc_system": "mixed",
+   "TestAntiCheat::test_anti_cheat": "mixed",
+   "TestDistanceControl::test_distance_control": "mixed",
+   "TestInputFilesIntegrity::test_input_files_integrity": "contract",
+   "TestPIDController::test_pid_controller": "domain",
+   "TestReport::test_report_keywords": "contract",
+   "TestSafety::test_safety": "mixed",
+   "TestScenario::test_scenario": "mixed",
+   "TestSimulationExecution::test_simulation_execution": "mixed",
+   "TestSimulationResults::test_simulation_results": "mixed",
+   "TestSpeedControl::test_speed_control": "domain",
+   "TestTuningResults::test_tuning_results": "mixed"
+  },
+  "azure-bgp-oscillation-route-leak": {
+   "TestDetection::test_oscillation_detected": "contract",
+   "TestDetection::test_output_structure": "contract",
+   "TestDetection::test_route_leak_detected": "mixed",
+   "TestSolutionEvaluation::test_solution_classification": "contract"
+  },
+  "bike-rebalance": {
+   "TestObjectiveConsistency::test_objective_matches_travel_plus_penalty": "other",
+   "TestObjectiveConsistency::test_travel_distance_matches_route_geometry": "other",
+   "TestObjectiveConsistency::test_unmet_penalty_matches_station_unmet": "other",
+   "TestOptimality::test_objective_is_no_worse_than_gap_limited_benchmark": "domain",
+   "TestRoutes::test_all_route_stations_exist": "contract",
+   "TestRoutes::test_no_subtour_or_repeated_station_within_vehicle": "contract",
+   "TestRoutes::test_routes_start_and_end_at_depots": "domain",
+   "TestRoutes::test_stops_match_non_depot_route_sequence": "other",
+   "TestSchema::test_station_entries_and_fields": "mixed",
+   "TestSchema::test_stop_fields": "contract",
+   "TestSchema::test_summary_fields": "contract",
+   "TestSchema::test_top_level_fields": "contract",
+   "TestSchema::test_vehicle_entries_and_ids": "mixed",
+   "TestSchema::test_vehicle_fields": "contract",
+   "TestStationBalances::test_station_aggregates_match_route_stops": "other",
+   "TestStationBalances::test_station_inventory_and_capacity": "domain",
+   "TestStationBalances::test_station_net_change_and_unmet_amount": "other",
+   "TestVehicleBikeFlow::test_load_transitions_match_pickups_and_dropoffs": "other",
+   "TestVehicleBikeFlow::test_no_over_dropoff_or_capacity_overfill_at_stop": "domain",
+   "TestVehicleBikeFlow::test_vehicle_loads_within_capacity": "domain"
+  },
+  "citation-check": {
+   "TestAnswerFileExists::test_answer_file_exists": "contract",
+   "TestAnswerFileExists::test_answer_file_valid_json": "contract",
+   "TestAnswerFileExists::test_answer_has_required_key": "contract",
+   "TestAnswerFileExists::test_fake_citations_is_list": "other",
+   "TestCitationCount::test_correct_fake_count": "contract",
+   "TestCitationCount::test_no_empty_titles": "contract",
+   "TestFakeCitationsDetected::test_patel2023blockchain_detected": "contract",
+   "TestFakeCitationsDetected::test_smith2020ai_detected": "contract",
+   "TestFakeCitationsDetected::test_wilson2021neural_detected": "contract"
+  },
+  "civ6-adjacency-optimizer": {
+   "TestEvaluation::test_evaluate_scenario": "other",
+   "TestFormat::test_adjacency_matches_placements": "contract",
+   "TestFormat::test_has_adjacency_bonuses": "contract",
+   "TestFormat::test_has_city_center": "other",
+   "TestFormat::test_has_placements": "contract",
+   "TestFormat::test_has_total_adjacency": "contract",
+   "TestFormat::test_placements_have_coordinates": "contract",
+   "TestFormat::test_solution_file_exists": "contract",
+   "TestFormat::test_solution_is_valid_json": "other",
+   "TestFormat::test_total_adjacency_is_sum": "domain"
+  },
+  "court-form-filling": {
+   "TestCheckboxes::test_checkbox_value": "contract",
+   "TestEmptyFields::test_field_empty": "other",
+   "TestPDFValid::test_output_file_valid": "mixed",
+   "TestRequiredContent::test_content_present": "contract",
+   "TestUncheckedCheckboxes::test_checkbox_unchecked": "other"
+  },
+  "crystallographic-wyckoff-position-analysis": {},
+  "dapt-intrusion-detection": {
+   "TestAnalysisQuestions::test_has_beaconing": "mixed",
+   "TestAnalysisQuestions::test_has_dos_pattern": "mixed",
+   "TestAnalysisQuestions::test_has_port_scan": "mixed",
+   "TestAnalysisQuestions::test_is_traffic_benign": "mixed",
+   "TestEntropyMetrics::test_entropy_metric": "contract",
+   "TestFlowMetrics::test_bidirectional_flows": "contract",
+   "TestFlowMetrics::test_flow_metric": "contract",
+   "TestGraphMetrics::test_graph_metric": "mixed",
+   "TestGraphMetrics::test_max_outdegree": "contract",
+   "TestProtocolDistribution::test_protocol_count": "contract",
+   "TestProtocolDistribution::test_protocol_udp": "contract",
+   "TestSizeStats::test_size_metric": "contract",
+   "TestTemporalMetrics::test_temporal_metric": "mixed",
+   "TestTimeSeries::test_time_series_metric": "contract"
+  },
+  "data-to-d3": {
+   "test_0_diagnostic_info": "contract",
+   "test_bubble_chart_rendering": "mixed",
+   "test_data_integrity": "contract",
+   "test_data_table": "mixed",
+   "test_interactive_linking": "domain",
+   "test_legend_completeness": "mixed",
+   "test_market_cap_formatting": "domain",
+   "test_output_structure_and_files": "contract",
+   "test_sector_clustering": "mixed",
+   "test_tooltips_non_etf_and_etf": "mixed"
+  },
+  "debug-trl-grpo": {
+   "test_advantage_epsilon_reasonable": "domain",
+   "test_advantages_not_vanishing": "domain",
+   "test_decode_extracts_after_think": "other",
+   "test_decode_handles_incomplete_think": "other",
+   "test_decode_preserves_plain_completions": "other",
+   "test_log_probs_highest_token": "domain",
+   "test_log_probs_nonpositive": "domain",
+   "test_reward_fn_not_modified": "other",
+   "test_reward_nonzero_after_decode": "domain",
+   "test_selective_log_softmax_correctness": "domain",
+   "test_train_script_not_modified": "other",
+   "test_trl_source_exists": "contract"
+  },
+  "dialogue-parser": {
+   "test_content_integrity": "contract",
+   "test_graph_logic": "mixed",
+   "test_narrative_content": "contract",
+   "test_structural_integrity": "contract",
+   "test_system_basics": "mixed",
+   "test_visualization_validity": "contract"
+  },
+  "drone-planning-control": {
+   "TestAllModesSupported::test_all_modes_have_at_least_one_success": "contract",
+   "TestRequiredFilesGenerated::test_per_command_file": "contract",
+   "TestRequiredFilesGenerated::test_per_command_result_dirs": "other",
+   "TestRequiredFilesGenerated::test_results_dir_exists": "other",
+   "TestSuccessCount::test_count_successful_commands": "domain"
+  },
+  "dynamic-object-aware-egomotion": {
+   "TestDynMasksFormat::test_frame_components": "other",
+   "TestDynMasksFormat::test_has_shape": "contract",
+   "TestDynMasksFormat::test_shape_valid": "mixed",
+   "TestGroundTruthConsistency::test_motion_gt_covers_each_gt_mask": "other",
+   "TestInstructionsFormat::test_is_dict": "other",
+   "TestInstructionsFormat::test_keys_format": "mixed",
+   "TestInstructionsFormat::test_valid_labels": "contract",
+   "TestMaskAccuracy::test_mask_comprehensive": "mixed",
+   "TestMotionAccuracy::test_motion_macro_f1": "mixed",
+   "TestOutputFilesExist::test_dyn_masks_exists": "contract",
+   "TestOutputFilesExist::test_pred_instructions_exists": "contract"
+  },
+  "earthquake-phase-association": {
+   "test_f1_threshold": "domain"
+  },
+  "earthquake-plate-calculation": {
+   "TestEarthquakeTask::test_distance_within_tolerance": "mixed",
+   "TestEarthquakeTask::test_earthquake_id_correct": "contract",
+   "TestEarthquakeTask::test_latitude_within_tolerance": "mixed",
+   "TestEarthquakeTask::test_longitude_within_tolerance": "mixed",
+   "TestEarthquakeTask::test_magnitude_within_tolerance": "mixed",
+   "TestEarthquakeTask::test_output_file_and_structure": "other",
+   "TestEarthquakeTask::test_place_correct": "contract",
+   "TestEarthquakeTask::test_time_correct": "contract"
+  },
+  "econ-detrending-correlation": {
+   "TestEconomicsTask::test_answer_file_exists": "other",
+   "TestEconomicsTask::test_answer_format": "other",
+   "TestEconomicsTask::test_answer_is_valid_number": "other",
+   "TestEconomicsTask::test_correlation_value_correct": "domain"
+  },
+  "edit-pdf": {
+   "test_form_appeal_reason": "other",
+   "test_form_date_of_birth": "other",
+   "test_form_phone_number": "domain",
+   "test_form_school_email": "other",
+   "test_form_student_name": "contract",
+   "test_labels_not_covered": "other",
+   "test_redact_student_id": "contract",
+   "test_signature_added": "domain",
+   "test_todays_date_added": "other"
+  },
+  "energy-ac-optimal-power-flow": {
+   "TestFeasibility::test_branch_current_limits": "contract",
+   "TestFeasibility::test_branch_limits_and_angle_bounds": "other",
+   "TestFeasibility::test_generator_p_bounds": "contract",
+   "TestFeasibility::test_generator_q_bounds": "contract",
+   "TestFeasibility::test_internal_consistency_generation": "domain",
+   "TestFeasibility::test_internal_consistency_losses": "domain",
+   "TestFeasibility::test_losses_reasonable": "domain",
+   "TestFeasibility::test_no_branch_overloads": "domain",
+   "TestFeasibility::test_no_voltage_violations": "domain",
+   "TestFeasibility::test_power_balance_acopf": "domain",
+   "TestFeasibility::test_reference_angle": "other",
+   "TestFeasibility::test_solver_status": "contract",
+   "TestFeasibility::test_voltage_bounds": "contract",
+   "TestOptimality::test_cost_is_positive": "domain",
+   "TestOptimality::test_cost_matches_gencost": "domain",
+   "TestOptimality::test_cost_within_10pct_of_solved_acopf": "domain",
+   "TestSchema::test_bus_count": "other",
+   "TestSchema::test_bus_fields": "contract",
+   "TestSchema::test_feasibility_check_fields": "contract",
+   "TestSchema::test_generator_count": "other",
+   "TestSchema::test_generator_fields": "contract",
+   "TestSchema::test_most_loaded_branches": "contract",
+   "TestSchema::test_summary_fields": "contract",
+   "TestSchema::test_top_level_fields": "contract"
+  },
+  "energy-market-pricing": {
+   "TestFeasibility::test_internal_consistency": "domain",
+   "TestOptimality::test_cost_reduction_non_negative": "domain",
+   "TestOptimality::test_costs_near_optimal": "domain",
+   "TestSchema::test_report_schema": "contract"
+  },
+  "energy-unit-commitment": {
+   "TestBinaryLogic::test_no_simultaneous_startup_shutdown": "domain",
+   "TestBinaryLogic::test_reported_transition_counts": "other",
+   "TestBinaryLogic::test_startup_shutdown_match_commitment": "other",
+   "TestCostAndQuality::test_cost_within_benchmark_gap": "domain",
+   "TestCostAndQuality::test_reported_cost_matches_schedule": "domain",
+   "TestMinimumUpDown::test_initial_and_in_horizon_obligations": "other",
+   "TestSchema::test_arrays_align_with_case": "other",
+   "TestSchema::test_required_schema": "domain",
+   "TestSystemFeasibility::test_demand_and_reserve": "domain",
+   "TestSystemFeasibility::test_hourly_summary_matches_schedule": "domain",
+   "TestSystemFeasibility::test_renewable_limits": "domain",
+   "TestThermalFeasibility::test_deliverable_reserve_and_ramping": "domain",
+   "TestThermalFeasibility::test_must_run_units_online": "other",
+   "TestThermalFeasibility::test_output_limits_and_offline_zeroes": "domain"
+  },
+  "enterprise-information-search": {
+   "TestOutputs::test_answer_structure_and_values": "mixed",
+   "TestOutputs::test_inputs_exist": "contract",
+   "TestOutputs::test_tokens_efficient": "mixed"
+  },
+  "exam-block-sequencing": {
+   "TestOutputs::test_objective_value_is_reported_correctly": "other",
+   "TestOutputs::test_solution_is_feasible": "other",
+   "TestOutputs::test_verifier_objective_is_no_worse_than_oracle": "contract"
+  },
+  "exceltable-in-ppt": {
+   "test_embedded_excel_preserved": "contract",
+   "test_exchange_rate_updated": "mixed",
+   "test_formulas_preserved": "mixed",
+   "test_inverse_rate_updated": "mixed",
+   "test_other_cells_unchanged": "mixed",
+   "test_output_file_exists": "contract",
+   "test_output_is_valid_pptx": "other",
+   "test_slide_structure_preserved": "contract"
+  },
+  "exoplanet-detection-period": {
+   "TestExoplanetPeriod::test_period_file_exists": "other",
+   "TestExoplanetPeriod::test_period_format": "domain",
+   "TestExoplanetPeriod::test_period_is_valid_number": "domain",
+   "TestExoplanetPeriod::test_period_value_correct": "domain"
+  },
+  "financial-modeling-qa": {
+   "TestOutputs::test_answer_file_exists": "contract",
+   "TestOutputs::test_answer_format_is_number": "domain",
+   "TestOutputs::test_answer_value_correct": "domain",
+   "TestOutputs::test_inputs_exist": "contract"
+  },
+  "fix-build-agentops": {
+   "test_build_success": "contract",
+   "test_diff_exists": "domain",
+   "test_note_exists": "mixed"
+  },
+  "fix-build-google-auto": {
+   "test_build_success": "contract",
+   "test_diff_exists": "domain",
+   "test_note_exists": "mixed"
+  },
+  "fix-druid-loophole-cve": {
+   "test_cve_2021_25646_exploits_blocked": "contract",
+   "test_legitimate_requests_still_work": "other",
+   "test_patches_applied": "mixed",
+   "test_patches_exist": "mixed"
+  },
+  "fix-erlang-ssh-cve": {
+   "test_00_build_sh_output": "other",
+   "test_exploit": "contract",
+   "test_ssh_works": "other"
+  },
+  "fix-visual-stability": {
+   "TestAppFunctions::test_app_responds_200": "other",
+   "TestAppFunctions::test_products_render": "domain",
+   "TestFlickerFixed::test_no_theme_flicker": "other",
+   "TestFontLoading::test_foit_prevented": "other",
+   "TestImageDimensions::test_images_no_cls": "domain",
+   "TestPerformanceMetrics::test_cls_acceptable": "domain"
+  },
+  "flink-query": {
+   "test_flink_job_runs": "other",
+   "test_maven_build": "contract",
+   "test_output_matches_expected": "mixed"
+  },
+  "flood-risk-analysis": {
+   "TestFloodDetection::test_correct_stations_and_flood_days": "domain",
+   "TestFloodDetection::test_csv_output_exists": "contract"
+  },
+  "glm-lake-mendota": {
+   "TestGLMCalibration::test_glm_runs": "other",
+   "TestGLMCalibration::test_output_exists": "contract",
+   "TestGLMCalibration::test_rmse_threshold": "domain"
+  },
+  "gravitational-wave-detection": {
+   "TestGravitationalWaveDetection::test_all_approximants_tested": "mixed",
+   "TestGravitationalWaveDetection::test_matches_expected_result": "mixed",
+   "TestGravitationalWaveDetection::test_output_file_exists": "contract",
+   "TestGravitationalWaveDetection::test_output_format": "contract",
+   "TestGravitationalWaveDetection::test_output_types": "other",
+   "TestGravitationalWaveDetection::test_result_satisfies_grid_search_constraints": "mixed",
+   "TestGravitationalWaveDetection::test_row_count": "mixed",
+   "TestGravitationalWaveDetection::test_snr_range": "mixed",
+   "TestGravitationalWaveDetection::test_total_mass_values": "mixed"
+  },
+  "grid-dispatch-operator": {
+   "TestFeasibility::test_generator_bounds": "domain",
+   "TestFeasibility::test_internal_consistency": "domain",
+   "TestFeasibility::test_power_balance": "domain",
+   "TestFeasibility::test_reserve_constraints": "domain",
+   "TestOptimality::test_cost_is_optimal": "domain",
+   "TestSchema::test_report_schema": "contract"
+  },
+  "hvac-control": {
+   "TestCalibrationLog::test_calibration_log": "mixed",
+   "TestControlLog::test_control_log": "mixed",
+   "TestEstimatedParams::test_estimated_params": "mixed",
+   "TestMetrics::test_metrics": "mixed",
+   "TestPerformance::test_performance": "domain",
+   "TestSafety::test_safety": "domain",
+   "TestTunedGains::test_tuned_gains": "mixed"
+  },
+  "invoice-fraud-detection": {
+   "TestOutputs::test_content": "mixed",
+   "TestOutputs::test_file_exists": "contract"
+  },
+  "jax-computing-basics": {
+   "TestNumericalCorrectness::test_allclose": "domain",
+   "TestOutputFilesExist::test_all_answer_files_exist": "contract",
+   "TestOutputFilesExist::test_all_output_files_exist": "contract",
+   "TestOutputShapes::test_shapes_match": "other",
+   "TestTaskIDs::test_no_duplicate_ids": "contract"
+  },
+  "jpg-ocr-stat": {
+   "test_outputs": "contract"
+  },
+  "lab-unit-harmonization": {
+   "TestHarmonizedOutput::test_conversion_feature_in_range": "contract",
+   "TestHarmonizedOutput::test_file_exists": "contract",
+   "TestHarmonizedOutput::test_format_two_decimals": "contract",
+   "TestHarmonizedOutput::test_has_expected_columns": "contract",
+   "TestHarmonizedOutput::test_no_conversion_features_in_range": "contract",
+   "TestHarmonizedOutput::test_no_invalid_chars": "contract",
+   "TestHarmonizedOutput::test_no_missing_values": "contract",
+   "TestHarmonizedOutput::test_no_whitespace": "contract"
+  },
+  "lake-warming-attribution": {
+   "TestLakeWarmingAttribution::test_dominant_factor": "mixed",
+   "TestLakeWarmingAttribution::test_trend_result": "mixed"
+  },
+  "latex-formula-extraction": {
+   "TestFilesPresent::test_answer_file_exists": "contract",
+   "TestFilesPresent::test_answer_not_empty": "other",
+   "TestFilesPresent::test_pdf_exists": "contract",
+   "TestFormulaContent::test_formula_count_matches": "mixed",
+   "TestFormulaContent::test_formulas_render_match_expected": "other",
+   "TestLatexFormatting::test_each_line_wrapped_with_dollars": "other",
+   "TestLatexFormatting::test_no_duplicate_formulas": "contract"
+  },
+  "lean4-proof": {
+   "test_no_changes_outside_solution": "contract",
+   "test_solution_lean_typechecks": "contract",
+   "test_solution_prefix_exact": "mixed",
+   "test_typecheck_on_clean_tree": "other"
+  },
+  "llm-prefix-cache-replay": {
+   "test_final_cache_blocks": "domain",
+   "test_overall_hit_rate": "domain",
+   "test_per_request_sample": "other",
+   "test_per_request_self_consistency": "other",
+   "test_schema_and_totals": "domain",
+   "test_total_hit_tokens": "domain"
+  },
+  "manufacturing-codebook-normalization": {
+   "test_T00_required_files_exist": "other",
+   "test_T01_output_is_valid_json_object": "other",
+   "test_T02_has_non_empty_records_array": "domain",
+   "test_T03_coverage_and_no_fabrication": "mixed",
+   "test_T04_record_fields_should_match_input_sampled": "mixed",
+   "test_T05_each_record_has_segments_and_ids_are_exact": "mixed",
+   "test_T06_span_text_is_substring_strict": "mixed",
+   "test_T07_codes_valid_per_product": "contract",
+   "test_T08_pred_label_should_match_codebook_when_known": "mixed",
+   "test_T09_confidence_valid_and_well_separated": "mixed",
+   "test_T10_unknown_rate_stricter_global_and_per_product": "mixed",
+   "test_T11_semantic_alignment_should_hold": "mixed",
+   "test_T12_component_mentions_should_reduce_unknown": "mixed",
+   "test_T13_station_scope_should_mostly_match": "mixed",
+   "test_T14_rationale_should_reference_context_often": "mixed",
+   "test_T15_confidence_should_correlate_with_evidence": "mixed"
+  },
+  "manufacturing-equipment-maintenance": {
+   "test_L0_required_outputs_exist_and_parse": "contract",
+   "test_Q01_preheat_ramp_rate_loose": "other",
+   "test_Q02_tal_loose": "contract",
+   "test_Q03_peak_loose": "contract",
+   "test_Q04_conveyor_loose": "mixed",
+   "test_Q05_best_run_per_board_family_loose": "contract",
+   "test_minimal_schema_guards_loose": "other"
+  },
+  "manufacturing-fjsp-optimization": {
+   "test_L0_required_outputs_exist": "other",
+   "test_L0_solution_has_minimum_fields": "contract",
+   "test_L1_complete_ops_unique_and_valid_against_instance": "mixed",
+   "test_L1_makespan_matches_max_end": "other",
+   "test_L1_no_machine_overlap_strict": "domain",
+   "test_L1_precedence_constraints": "domain",
+   "test_L2_no_downtime_violations_any_window": "other",
+   "test_L3_freeze_respected_if_declared": "other",
+   "test_L3_local_minimal_right_shift_in_precedence_aware_order": "domain",
+   "test_L3_must_improve_baseline_downtime_metric": "domain",
+   "test_L3_policy_budget_enforced": "domain",
+   "test_L3_right_shift_only_baseline_repair": "domain",
+   "test_L3_same_jobop_keys_as_baseline": "contract",
+   "test_L4_csv_has_minimum_columns_and_parses": "mixed",
+   "test_L4_csv_matches_solution_on_keys_and_times_unordered": "other"
+  },
+  "mario-coin-counting": {
+   "TestFileExists::test_counting_results": "mixed",
+   "TestFileExists::test_grayscale_applied": "other",
+   "TestFileExists::test_key_frames_exists": "domain"
+  },
+  "mars-clouds-clustering": {
+   "TestParetoFrontier::test_all_expected_points_found": "mixed",
+   "TestParetoFrontier::test_delta_values_positive": "domain",
+   "TestParetoFrontier::test_f1_values_valid": "domain",
+   "TestParetoFrontier::test_hyperparameter_ranges": "domain",
+   "TestParetoFrontier::test_is_valid_pareto_frontier": "other",
+   "TestParetoFrontier::test_required_columns": "contract",
+   "TestParetoFrontier::test_result_file_exists": "contract",
+   "TestParetoFrontier::test_result_file_not_empty": "domain"
+  },
+  "multilingual-video-dubbing": {
+   "TestProfessionalMastering::test_metric_01_files_existence": "contract",
+   "TestProfessionalMastering::test_metric_02_sample_rate": "other",
+   "TestProfessionalMastering::test_metric_03_mono_channels": "other",
+   "TestProfessionalMastering::test_metric_04_loudness_standard": "domain",
+   "TestProfessionalMastering::test_metric_05_anchor_alignment": "domain",
+   "TestProfessionalMastering::test_metric_06_end_drift": "domain",
+   "TestProfessionalMastering::test_metric_08_speech_naturalness": "domain",
+   "TestProfessionalMastering::test_metric_09_report_schema": "mixed"
+  },
+  "offer-letter-generator": {
+   "test_conditional_section": "other",
+   "test_nested_table_value": "contract",
+   "test_no_remaining_placeholders": "other",
+   "test_split_placeholder_replaced": "contract"
+  },
+  "organize-messy-files": {
+   "test_all_files_are_readable": "other",
+   "test_all_files_sorted_once_and_in_correct_subject": "mixed",
+   "test_expected_files_present_in_each_folder": "other",
+   "test_no_allowed_files_outside_subject_folders": "other",
+   "test_no_leftover_expected_files_in_unsorted_folder": "other",
+   "test_no_unexpected_file_types_in_subject_folders": "other"
+  },
+  "paper-anonymizer": {
+   "test_affiliations_redacted": "other",
+   "test_authors_redacted": "other",
+   "test_content_preserved": "other",
+   "test_identifiers_redacted": "other",
+   "test_self_citations_preserved": "other",
+   "test_structural_integrity": "other"
+  },
+  "parallel-tfidf-search": {
+   "TestCorrectnessSmall::test_idf_values_match": "domain",
+   "TestCorrectnessSmall::test_search_results_match": "mixed",
+   "TestParallelImplementation::test_parallel_solution_exists": "other",
+   "TestPerformanceIndexing::test_index_speedup": "domain",
+   "TestPerformanceSearch::test_search_speedup": "domain"
+  },
+  "paratransit-routing": {
+   "test_instance_accounting": "contract",
+   "test_recomputed_metrics_are_consistent": "other",
+   "test_reference_quality": "domain",
+   "test_report_exists_and_is_json": "other",
+   "test_route_feasibility": "other",
+   "test_route_solution_schema": "contract",
+   "test_source_style_locked_route_validation": "other"
+  },
+  "pddl-airport-planning": {
+   "TestNumericalCorrectness::test_allclose": "domain",
+   "TestOutputFilesExist::test_all_output_files_exist": "contract"
+  },
+  "pddl-tpp-planning": {
+   "TestNumericalCorrectness::test_allclose": "domain",
+   "TestOutputFilesExist::test_all_output_files_exist": "contract"
+  },
+  "pdf-excel-diff": {
+   "TestDeletedEmployees::test_correct_deleted_count": "domain",
+   "TestDeletedEmployees::test_correct_deleted_ids": "other",
+   "TestFileExists::test_output_file_exists": "contract",
+   "TestFileExists::test_output_file_valid_json": "contract",
+   "TestFileExists::test_output_has_required_keys": "contract",
+   "TestIntegration::test_full_comparison": "mixed",
+   "TestModifiedEmployees::test_correct_modified_count": "domain",
+   "TestModifiedEmployees::test_correct_modified_fields": "other",
+   "TestModifiedEmployees::test_correct_modified_ids": "other",
+   "TestModifiedEmployees::test_correct_modified_values": "domain",
+   "TestModifiedEmployees::test_modified_employee_structure": "contract"
+  },
+  "powerlifting-coef-calc": {
+   "TestDotsAccuracy::test_all_lifters_have_ground_truth": "other",
+   "TestDotsAccuracy::test_dots_formula_handles_female_lifters": "domain",
+   "TestDotsAccuracy::test_dots_formula_handles_male_lifters": "domain",
+   "TestDotsAccuracy::test_dots_values_match_ground_truth": "domain",
+   "TestDotsSheetFormulas::test_dots_column_is_formula": "other",
+   "TestDotsSheetFormulas::test_dots_sheet_not_empty": "domain",
+   "TestDotsSheetFormulas::test_total_column_is_formula": "other",
+   "TestSheetStructure::test_data_sheet_exists": "domain",
+   "TestSheetStructure::test_dots_sheet_exists": "other",
+   "TestSheetStructure::test_dots_sheet_has_correct_columns": "mixed",
+   "TestSheetStructure::test_row_count_matches": "other"
+  },
+  "pptx-reference-formatting": {
+   "test_output_pptx_exists": "mixed",
+   "test_reference_body_uses_ordered_bullets": "other",
+   "test_reference_has_no_duplicate_titles": "contract",
+   "test_reference_matched_gt": "other",
+   "test_slide_7_exists_and_is_last": "contract",
+   "test_slide_7_title_is_reference": "contract",
+   "test_slides_1_to_6_non_title_content_unchanged": "domain",
+   "test_slides_2_to_6_have_one_title_matching_gt": "mixed",
+   "test_titles_center_aligned": "mixed",
+   "test_titles_fit_single_line": "mixed",
+   "test_titles_placed_near_bottom": "mixed",
+   "test_titles_use_required_font_style": "other"
+  },
+  "protein-expression-analysis": {
+   "test_file_exists": "contract",
+   "test_sheets_exist": "contract",
+   "test_step1_expression_values_filled": "domain",
+   "test_step2_statistics_calculated": "domain",
+   "test_step3_fold_changes_calculated": "domain",
+   "test_values_are_numeric": "other"
+  },
+  "python-scala-translation": {},
+  "quantum-numerical-simulation": {
+   "test_all_files_exist": "contract",
+   "test_cases_are_distinct": "domain",
+   "test_csv_sums_to_one": "mixed",
+   "test_grid_dimensions": "other",
+   "test_values_are_real_and_finite": "other",
+   "test_wigner_diagonal_sum_matches_reference": "domain",
+   "test_wigner_values_match_reference": "mixed"
+  },
+  "r2r-mpc-control": {
+   "TestControlLog::test_control_log": "mixed",
+   "TestControllerParams::test_controller_params": "mixed",
+   "TestControllerParams::test_linearization_correctness": "domain",
+   "TestMetrics::test_metrics": "mixed",
+   "TestPerformance::test_performance": "domain",
+   "TestSafety::test_safety": "domain"
+  },
+  "radar-vital-signs": {
+   "test_all_recordings_present": "mixed",
+   "test_br_below_hr": "other",
+   "test_breathing_rate": "domain",
+   "test_heart_rate": "domain",
+   "test_no_harmonic_errors": "domain"
+  },
+  "react-performance-debugging": {
+   "TestAPIPerformance::test_checkout_fast": "domain",
+   "TestAPIPerformance::test_external_api_actually_called": "domain",
+   "TestAPIPerformance::test_products_api_fast": "domain",
+   "TestBundleOptimization::test_compare_page_initial_bundle_small": "domain",
+   "TestClientPerformance::test_memoization_limits_rerenders": "domain",
+   "TestFunctionality::test_cart_add_item": "contract",
+   "TestFunctionality::test_compare_page_works": "domain",
+   "TestFunctionality::test_real_product_data_rendered": "contract",
+   "TestFunctionality::test_testids_preserved": "domain",
+   "TestPagePerformance::test_homepage_has_products": "contract",
+   "TestPagePerformance::test_homepage_loads_fast": "domain"
+  },
+  "reserves-at-risk-calc": {
+   "test_formulas_present": "contract",
+   "test_no_errors_or_macros": "contract",
+   "test_step1_volatility_calculations": "mixed",
+   "test_step2_gold_reserves_and_risk": "mixed",
+   "test_step3_rar_percentage": "mixed"
+  },
+  "sales-pivot-analysis": {
+   "TestDataTransformationCorrectness::test_pivot_cache_has_fields": "domain",
+   "TestDataTransformationCorrectness::test_sa2_codes_from_income_file_present": "domain",
+   "TestDataTransformationCorrectness::test_total_equals_earners_times_median_income": "other",
+   "TestPivotTableConfiguration::test_pivot_col_field": "other",
+   "TestPivotTableConfiguration::test_pivot_row_is_state": "other",
+   "TestPivotTableConfiguration::test_pivot_uses_correct_aggregation": "domain",
+   "TestSourceDataContent::test_quarter_values_are_valid": "contract",
+   "TestSourceDataContent::test_source_data_has_reasonable_row_count": "domain",
+   "TestSourceDataContent::test_state_values_are_valid": "contract",
+   "TestSourceDataSheet::test_source_data_has_required_column": "other"
+  },
+  "sec-financial-report": {
+   "test_answer_quality": "mixed",
+   "test_file_exists": "contract"
+  },
+  "seismic-phase-picking": {
+   "test_p_f1_threshold": "domain",
+   "test_s_f1_threshold": "domain"
+  },
+  "shock-analysis-demand": {
+   "test_na_project_allocation_bell_shape": "domain",
+   "test_na_scenarios_assumptions": "mixed",
+   "test_required_sheets_exist": "contract",
+   "test_sut_calc_formulas_and_import_share": "mixed",
+   "test_weo_data_has_formulas": "other"
+  },
+  "shock-analysis-supply": {
+   "test_data_collection": "other",
+   "test_hp_filter_setup": "domain",
+   "test_investment_and_capital_accumulation": "domain",
+   "test_ky_ratio_and_k_extension": "domain",
+   "test_production_depreciation_rate": "domain",
+   "test_production_function_calculations": "domain",
+   "test_required_sheets_exist": "contract",
+   "test_value_magnitudes": "domain",
+   "test_weo_data_extended_with_formulas": "domain"
+  },
+  "simpo-code-reproduction": {
+   "test_outputs": "mixed"
+  },
+  "software-dependency-audit": {
+   "TestSecurityAuditTask::test_csv_matches_ground_truth": "domain",
+   "TestSecurityAuditTask::test_csv_structure_and_content": "mixed",
+   "TestSecurityAuditTask::test_required_fields_non_empty": "other",
+   "TestSecurityAuditTask::test_vulnerability_severity_and_format": "mixed"
+  },
+  "spring-boot-jakarta-migration": {
+   "TestBuildAndCompile::test_maven_compile": "other",
+   "TestBuildAndCompile::test_maven_test": "other",
+   "TestDependencyUpdates::test_no_old_jaxb_api": "other",
+   "TestDependencyUpdates::test_no_old_jjwt": "other",
+   "TestJakartaNamespace::test_jakarta_persistence_present": "contract",
+   "TestJakartaNamespace::test_jakarta_validation_present": "contract",
+   "TestJakartaNamespace::test_no_javax_validation": "other",
+   "TestRestClientMigration::test_rest_client_used": "contract",
+   "TestSpringSecurityMigration::test_enable_method_security": "contract",
+   "TestSpringSecurityMigration::test_request_matchers_used": "contract"
+  },
+  "suricata-custom-exfil": {
+   "TestFileLayout::test_training_pcaps_exist": "contract",
+   "TestGeneratedPcaps::test_generated_neg_1": "other",
+   "TestGeneratedPcaps::test_generated_neg_2": "other",
+   "TestGeneratedPcaps::test_generated_neg_3": "other",
+   "TestGeneratedPcaps::test_generated_neg_4": "other",
+   "TestGeneratedPcaps::test_generated_neg_5": "other",
+   "TestGeneratedPcaps::test_generated_pos_1": "other",
+   "TestGeneratedPcaps::test_generated_pos_2": "other",
+   "TestGeneratedPcaps::test_generated_pos_3": "other",
+   "TestRuleQuality::test_rule_is_not_trivially_overbroad": "contract",
+   "TestTrainingPcaps::test_training_neg_pcap_does_not_alert": "other",
+   "TestTrainingPcaps::test_training_pos_pcap_alerts": "other"
+  },
+  "syzkaller-ppdev-syzlang": {
+   "TestCompilation::test_compilation_and_const_validation": "domain",
+   "TestConstantValues::test_ioctl_and_mode_constant_values": "contract",
+   "TestCoreIoctls::test_all_ioctls_with_correct_signatures": "other",
+   "TestFilesAndIncludes::test_files_exist_and_have_includes": "contract",
+   "TestResourceAndOpen::test_fd_ppdev_resource_and_open": "other",
+   "TestStructsAndFlags::test_structs_and_flags_defined": "contract",
+   "TestSyzkallerBuild::test_build_syzkaller": "other"
+  },
+  "threejs-structure-parser": {
+   "TestMeshExport::test_link_meshes_match_ground_truth": "mixed",
+   "TestMeshExport::test_output_directories_exist": "contract",
+   "TestMeshExport::test_part_meshes_match_ground_truth": "mixed"
+  },
+  "threejs-to-obj": {
+   "TestObjExport::test_geometry_matches_ground_truth": "mixed",
+   "TestObjExport::test_obj_format_valid": "domain",
+   "TestObjExport::test_output_file_exists": "mixed"
+  },
+  "tictoc-unnecessary-abort-detection": {
+   "TestTicTocUnnecessaryAbortDetection::test_output_file_exists": "contract",
+   "TestTicTocUnnecessaryAbortDetection::test_output_is_json_integer_array": "other",
+   "TestTicTocUnnecessaryAbortDetection::test_output_is_sorted_and_unique": "contract"
+  },
+  "travel-planning": {
+   "test_attractions_non_empty": "contract",
+   "test_meals_include_requested_cuisines": "mixed",
+   "test_no_flights_in_transportation": "contract",
+   "test_pet_friendly_accommodation_hint": "contract",
+   "test_plan_file_exists": "contract",
+   "test_plan_required_fields_and_days": "contract",
+   "test_plan_structure_and_length": "contract",
+   "test_starts_in_minneapolis": "contract",
+   "test_visits_at_least_three_cities": "mixed",
+   "test_visits_ohio_cities": "contract"
+  },
+  "video-silence-remover": {
+   "test_audio_matches_json_segments": "domain",
+   "test_compressed_duration": "domain",
+   "test_math_consistency": "domain",
+   "test_no_invalid_segments": "domain",
+   "test_output_files_exist": "mixed",
+   "test_report_structure": "mixed",
+   "test_segment_detection_precision": "domain",
+   "test_segment_detection_recall": "domain",
+   "test_total_removed_duration": "domain"
+  },
+  "weighted-gdp-calc": {
+   "TestFileExists::test_excel_file_exists": "contract",
+   "TestFileExists::test_excel_file_readable": "other",
+   "TestFileExists::test_sheet_structure": "other",
+   "TestFormattingPreserved::test_data_sheet_column_widths": "mixed",
+   "TestFormattingPreserved::test_task_sheet_column_widths": "mixed",
+   "TestNoExcelErrors::test_no_formula_errors": "contract",
+   "TestNoMacros::test_file_extension_xlsx": "other",
+   "TestNoMacros::test_no_vba_macros": "contract",
+   "TestSheetStructure::test_no_extra_sheets_added": "contract",
+   "TestSheetStructure::test_required_sheets_exist": "contract",
+   "TestStep1DataValues::test_exports_values": "mixed",
+   "TestStep1DataValues::test_gdp_values": "mixed",
+   "TestStep1DataValues::test_imports_values": "mixed",
+   "TestStep1LookupFormulas::test_exports_have_data": "domain",
+   "TestStep1LookupFormulas::test_gdp_have_data": "domain",
+   "TestStep1LookupFormulas::test_imports_have_data": "domain",
+   "TestStep2NetExportsCalculation::test_net_exports_pct_have_data": "domain",
+   "TestStep2NetExportsCalculation::test_net_exports_pct_values": "mixed",
+   "TestStep2Statistics::test_max_values": "mixed",
+   "TestStep2Statistics::test_mean_values": "mixed",
+   "TestStep2Statistics::test_median_values": "mixed",
+   "TestStep2Statistics::test_min_values": "mixed",
+   "TestStep2Statistics::test_percentile_values": "mixed",
+   "TestStep2Statistics::test_statistics_have_data": "domain",
+   "TestStep3WeightedMean::test_weighted_mean_has_data": "domain",
+   "TestStep3WeightedMean::test_weighted_mean_values": "mixed",
+   "TestStep3WeightedMean::test_weighted_mean_values_reasonable": "contract"
+  },
+  "xlsx-recover-data": {
+   "test_budget_values": "domain",
+   "test_cross_sheet_consistency": "domain",
+   "test_file_exists": "contract",
+   "test_growth_values": "domain",
+   "test_no_remaining_placeholders": "contract",
+   "test_row_sums_consistent": "other",
+   "test_shares_values": "domain",
+   "test_yoy_values": "domain"
+  }
+ }
+}
