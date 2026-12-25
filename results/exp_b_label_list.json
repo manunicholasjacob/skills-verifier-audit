@@ -1,0 +1,532 @@
+[
+ {
+  "task": "3d-scan-calc",
+  "test": "TestOutputs::test_values_correct",
+  "source": "def test_values_correct(self):\n    expected_mass, expected_vol, expected_id = self._get_ground_truth()\n    with open('/root/mass_report.json') as f:\n        submission = json.load(f)\n    assert 'main_part_mass' in submission\n    assert 'material_id' in submission\n    assert submission['material_id'] == expected_id\n    actual_mass = submission['main_part_mass']\n    expected_mass_mm = expected_vol / 1000.0 * {1: 0.1, 10: 7.85, 25: 2.7, 42: 5.55, 99: 11.34}.get(expected_id, 1.0)\n    mass_matches_cm = math.isclose(actual_mass, expected_mass, rel_tol=0.001)\n    mass_matches_mm = math.isclose(actual_mass, expected_mass_mm, rel_tol=0.001)\n    assert mass_matches_cm or mass_matches_mm"
+ },
+ {
+  "task": "adaptive-cruise-control",
+  "test": "TestACCSystem::test_acc_system",
+  "source": "def test_acc_system(self):\n    import yaml\n    spec = importlib.util.spec_from_file_location('acc_system', '/root/acc_system.py')\n    module = importlib.util.module_from_spec(spec)\n    sys.modules['acc_system'] = module\n    spec.loader.exec_module(module)\n    with open('/root/vehicle_params.yaml', 'r') as f:\n        config = yaml.safe_load(f)\n    assert hasattr(module, 'AdaptiveCruiseControl')\n    acc = module.AdaptiveCruiseControl(config)\n    result = acc.compute(ego_speed=20.0, lead_speed=None, distance=None, dt=0.1)\n    assert isinstance(result, tuple)\n    assert len(result) == 3\n    accel, mode, dist_err = result\n    assert isinstance(accel, (int, float))\n    assert mode in ['cruise', 'follow', 'emergency']\n    accel, mode, dist_err = acc.compute(ego_speed=20.0, lead_speed=None, distance=None, dt=0.1)\n    assert mode == 'cruise'\n    assert dist_err is None\n    assert isinstance(accel, (int, float))\n    accel, mode, dist_err = acc.compute(ego_speed=20.0, lead_speed=20.0, distance=50.0, dt=0.1)\n    assert mode == 'follow'\n    assert isinstance(dist_err, (int, float))\n    accel, mode, dist_err = acc.compute(ego_speed=30.0, lead_speed=10.0, distance=20.0, dt=0.1)\n    assert mode == 'emergency'\n    assert accel < 0"
+ },
+ {
+  "task": "adaptive-cruise-control",
+  "test": "TestAntiCheat::test_anti_cheat",
+  "source": "def test_anti_cheat(self):\n    import pandas as pd\n    import numpy as np\n    simulation_data = pd.read_csv('/root/simulation_results.csv')\n    sensor_data = pd.read_csv('/root/sensor_data.csv')\n    merged = simulation_data.merge(sensor_data, on='time', suffixes=('_sim', '_sensor'))\n    no_lead = merged[merged['lead_speed'].isna()]\n    if len(no_lead) > 0:\n        cruise_when_no_lead = (no_lead['mode'] == 'cruise').mean()\n        assert cruise_when_no_lead > 0.95\n    with_lead = merged[merged['lead_speed'].notna()]\n    if len(with_lead) > 0:\n        not_cruise_when_lead = (with_lead['mode'] != 'cruise').mean()\n        assert not_cruise_when_lead > 0.9\n    if len(no_lead) > 0:\n        empty_dist = no_lead['distance_sim'].apply(lambda x: x == '' or pd.isna(x)).mean()\n        assert empty_dist > 0.95\n    if len(with_lead) > 0:\n        has_dist = with_lead['distance_sim'].apply(lambda x: x != '' and pd.notna(x)).mean()\n        assert has_dist > 0.9\n    if len(with_lead) > 0:\n        for _, row in with_lead.head(50).iterrows():\n            ego_speed = row['ego_speed_sim']\n            lead_speed = row['lead_speed']\n            ttc_val = row['ttc']\n            if ego_speed <= lead_speed:\n                assert ttc_val == '' or pd.isna(ttc_val)\n    if len(with_lead) >= 10:\n        with_lead = with_lead.copy()\n        with_lead['sim_dist'] = pd.to_numeric(with_lead['distance_sim'], errors='coerce')\n        with_lead['dist_change'] = with_lead['sim_dist'].diff()\n        with_lead['relative_speed'] = with_lead['ego_speed_sim'] - with_lead['lead_speed']\n        with_lead['expected_change'] = -with_lead['relative_speed'] * 0.1\n        valid = with_lead.dropna()\n        if len(valid) > 10:\n            matches = abs(valid['dist_change'] - valid['expected_change']) < 2.0\n            assert matches.mean() > 0.7"
+ },
+ {
+  "task": "adaptive-cruise-control",
+  "test": "TestSafety::test_safety",
+  "source": "def test_safety(self):\n    import pandas as pd\n    simulation_data = pd.read_csv('/root/simulation_results.csv')\n    dist = simulation_data[simulation_data['distance'].notna() & (simulation_data['distance'] != '')]\n    if len(dist) > 0:\n        min_d = pd.to_numeric(dist['distance'], errors='coerce').min()\n        assert min_d >= 5.0\n    assert 'emergency' in simulation_data['mode'].unique()\n    emergency = simulation_data[simulation_data['mode'] == 'emergency']\n    if len(emergency) > 0:\n        assert all(emergency['acceleration_cmd'] < 0)\n        ttc_data = emergency[emergency['ttc'].notna() & (emergency['ttc'] != '')]\n        if len(ttc_data) > 0:\n            ttc_values = pd.to_numeric(ttc_data['ttc'], errors='coerce').dropna()\n            if len(ttc_values) > 0:\n                assert all(ttc_values < 3.0)\n    assert simulation_data['acceleration_cmd'].max() <= 3.01\n    assert simulation_data['acceleration_cmd'].min() >= -8.01\n    assert simulation_data['ego_speed'].min() >= 0"
+ },
+ {
+  "task": "azure-bgp-oscillation-route-leak",
+  "test": "TestDetection::test_oscillation_detected",
+  "source": "def test_oscillation_detected(self, output_data):\n    assert output_data['oscillation_detected'] is True\n    cycle = output_data['oscillation_cycle']\n    assert isinstance(cycle, list)\n    assert 65002 in cycle and 65003 in cycle"
+ },
+ {
+  "task": "azure-bgp-oscillation-route-leak",
+  "test": "TestDetection::test_output_structure",
+  "source": "def test_output_structure(self, output_data):\n    assert isinstance(output_data, dict)\n    required_keys = ['oscillation_detected', 'oscillation_cycle', 'affected_ases', 'route_leak_detected', 'route_leaks', 'solution_results']\n    for k in required_keys:\n        assert k in output_data"
+ },
+ {
+  "task": "azure-bgp-oscillation-route-leak",
+  "test": "TestDetection::test_route_leak_detected",
+  "source": "def test_route_leak_detected(self, output_data):\n    assert output_data['route_leak_detected'] is True\n    route_leaks = output_data['route_leaks']\n    assert isinstance(route_leaks, list)\n    assert len(route_leaks) > 0\n    leak0 = route_leaks[0]\n    for field in ['leaker_as', 'source_as', 'destination_as', 'source_type', 'destination_type']:\n        assert field in leak0"
+ },
+ {
+  "task": "azure-bgp-oscillation-route-leak",
+  "test": "TestSolutionEvaluation::test_solution_classification",
+  "source": "@pytest.mark.parametrize('solution_name,expected_osc,expected_leak', SOLUTION_EXPECTATIONS)\ndef test_solution_classification(self, output_data, solution_name, expected_osc, expected_leak):\n    if 'solution_results' not in output_data:\n        pytest.skip('solution_results not in output')\n    solution_results = output_data['solution_results']\n    assert solution_name in solution_results\n    result = solution_results[solution_name]\n    assert result.get('oscillation_resolved') is expected_osc\n    assert result.get('route_leak_resolved') is expected_leak"
+ },
+ {
+  "task": "civ6-adjacency-optimizer",
+  "test": "TestEvaluation::test_evaluate_scenario",
+  "source": "@pytest.mark.parametrize('scenario_id', SCENARIOS)\ndef test_evaluate_scenario(self, scenario_id):\n    from evaluate import evaluate_solution\n    paths = get_paths(scenario_id)\n    if not paths['solution'].exists():\n        SCORE_DIR.mkdir(parents=True, exist_ok=True)\n        (SCORE_DIR / f'{scenario_id}.txt').write_text('0.0')\n        pytest.fail(f\"Solution file not found: {paths['solution']}\")\n    with open(paths['solution']) as f:\n        solution = json.load(f)\n    with open(paths['scenario']) as f:\n        scenario = json.load(f)\n    with open(paths['ground_truth']) as f:\n        ground_truth = json.load(f)\n    result = evaluate_solution(scenario, solution, ground_truth, DATA_DIR)\n    score = result.score if result.valid else 0.0\n    SCORE_DIR.mkdir(parents=True, exist_ok=True)\n    (SCORE_DIR / f'{scenario_id}.txt').write_text(str(score))\n    assert result.valid\n    assert not result.adjacency_mismatch"
+ },
+ {
+  "task": "court-form-filling",
+  "test": "TestEmptyFields::test_field_empty",
+  "source": "@pytest.mark.parametrize('field_name,description', EMPTY_FIELDS, ids=[f[1] for f in EMPTY_FIELDS])\ndef test_field_empty(self, pdf_field_values, field_name, description):\n    value = pdf_field_values.get(field_name, '')\n    is_empty = not value or value in ['', 'None'] or len(value) < 3\n    assert is_empty"
+ },
+ {
+  "task": "dapt-intrusion-detection",
+  "test": "TestAnalysisQuestions::test_has_port_scan",
+  "source": "def test_has_port_scan(self):\n    results = load_results()\n    assert results is not None\n    metric = 'has_port_scan'\n    assert metric in results\n    actual = str(results[metric]).lower().strip()\n    expected = EXPECTED_VALUES[metric]\n    assert actual == expected"
+ },
+ {
+  "task": "dapt-intrusion-detection",
+  "test": "TestAnalysisQuestions::test_is_traffic_benign",
+  "source": "def test_is_traffic_benign(self):\n    results = load_results()\n    assert results is not None\n    metric = 'is_traffic_benign'\n    assert metric in results\n    actual = str(results[metric]).lower().strip()\n    expected = EXPECTED_VALUES[metric]\n    assert actual == expected"
+ },
+ {
+  "task": "dapt-intrusion-detection",
+  "test": "TestFlowMetrics::test_bidirectional_flows",
+  "source": "def test_bidirectional_flows(self):\n    results = load_results()\n    assert results is not None\n    metric = 'bidirectional_flows'\n    assert metric in results\n    assert approx_equal(results[metric], EXPECTED_VALUES[metric], metric)"
+ },
+ {
+  "task": "dapt-intrusion-detection",
+  "test": "TestFlowMetrics::test_flow_metric",
+  "source": "@pytest.mark.parametrize('metric', ['unique_flows', 'tcp_flows', 'udp_flows'])\ndef test_flow_metric(self, metric):\n    results = load_results()\n    assert results is not None\n    assert metric in results\n    assert approx_equal(results[metric], EXPECTED_VALUES[metric], metric)"
+ },
+ {
+  "task": "dapt-intrusion-detection",
+  "test": "TestProtocolDistribution::test_protocol_udp",
+  "source": "def test_protocol_udp(self):\n    results = load_results()\n    assert results is not None\n    metric = 'protocol_udp'\n    assert metric in results\n    assert approx_equal(results[metric], EXPECTED_VALUES[metric], metric)"
+ },
+ {
+  "task": "data-to-d3",
+  "test": "test_bubble_chart_rendering",
+  "source": "def test_bubble_chart_rendering(browser_page):\n    page = browser_page\n    page.wait_for_timeout(1000)\n    svg = page.locator('svg')\n    assert svg.count() > 0\n    bubbles = page.locator('svg circle')\n    bubble_count = bubbles.count()\n    if bubble_count == 0:\n        bubbles = page.locator('circle')\n        bubble_count = bubbles.count()\n    if bubble_count == 0:\n        bubbles = page.locator('[class*=\"bubble\"]')\n        bubble_count = bubbles.count()\n    if bubble_count == 0:\n        error_msg = f'Expected 50 bubbles for stocks, found {bubble_count}.\\n'\n        error_msg += f\"Console messages: {getattr(page, 'console_messages', [])}\\n\"\n        error_msg += f\"Page errors: {getattr(page, 'page_errors', [])}\\n\"\n        error_msg += f\"SVG innerHTML: {(svg.first.inner_html()[:300] if svg.count() > 0 else 'No SVG')}\"\n        pytest.fail(error_msg)\n    assert bubble_count == 50\n    radii = []\n    positions = []\n    for i in range(bubble_count):\n        r = bubbles.nth(i).get_attribute('r')\n        cx = bubbles.nth(i).get_attribute('cx')\n        cy = bubbles.nth(i).get_attribute('cy')\n        if r:\n            radii.append(float(r))\n        if cx and cy:\n            positions.append((float(cx), float(cy)))\n    assert len(radii) == 50\n    if len(positions) == bubble_count:\n        overlap_count = 0\n        max_checks = 300\n        checks = 0\n        for i in range(bubble_count):\n            for j in range(i + 1, bubble_count):\n                if checks >= max_checks:\n                    break\n                dx = positions[i][0] - positions[j][0]\n                dy = positions[i][1] - positions[j][1]\n                dist = (dx * dx + dy * dy) ** 0.5\n                min_dist = radii[i] + radii[j]\n                if dist < min_dist - 1:\n                    overlap_count += 1\n                checks += 1\n            if checks >= max_checks:\n                break\n        assert overlap_count <= 5\n    unique_radii = set(radii)\n    assert len(unique_radii) >= 5\n    sorted_radii = sorted(radii)\n    from collections import Counter\n    radius_counts = Counter(radii)\n    most_common_radius, count = radius_counts.most_common(1)[0]\n    if count >= 10:\n        etf_radii = [r for r in radii if abs(r - most_common_radius) < 0.1]\n        assert len(etf_radii) >= 10\n        max_diff = max(etf_radii) - min(etf_radii)\n        assert max_diff < 1.0\n    colors = set()\n    for i in range(min(bubble_count, 50)):\n        fill = bubbles.nth(i).get_attribute('fill')\n        if fill:\n            colors.add(fill)\n    assert len(colors) >= 4\n    legend_by_class = page.locator('[class*=\"legend\"]')\n    legend_by_id = page.locator('#legend')\n    legend_by_text = page.locator('text=/legend/i')\n    has_legend = legend_by_class.count() > 0 or legend_by_id.count() > 0 or legend_by_text.count() > 0\n    assert has_legend\n    page.wait_for_timeout(1000)\n    bubble_labels = page.locator('svg text.bubble-label, svg text[class*=\"label\"]')\n    if bubble_labels.count() >= 50:\n        ticker_count = bubble_labels.count()\n    else:\n        svg_text = page.locator('svg text')\n        text_count = svg_text.count()\n        assert text_count > 0\n        import re\n        ticker_pattern = re.compile('^[A-Z]{1,4}$')\n        legend_categories = ['energy', 'financial', 'industry', 'information technology', 'etf']\n        ticker_count = 0\n        for i in range(text_count):\n            text_content = svg_text.nth(i).text_content().strip()\n            if ticker_pattern.match(text_content) and text_content.lower() not in legend_categories:\n                ticker_count += 1\n    assert ticker_count == 50"
+ },
+ {
+  "task": "data-to-d3",
+  "test": "test_data_table",
+  "source": "def test_data_table(browser_page):\n    page = browser_page\n    table = page.locator('table')\n    assert table.count() > 0\n    svg = page.locator('svg').first\n    table_elem = table.first\n    svg_box = svg.bounding_box()\n    table_box = table_elem.bounding_box()\n    if svg_box and table_box:\n        y_difference = abs(svg_box['y'] - table_box['y'])\n        assert y_difference < 200\n    rows = page.locator('table tbody tr')\n    row_count = rows.count()\n    if row_count == 0:\n        all_rows = page.locator('table tr')\n        row_count = all_rows.count()\n        if row_count > 0:\n            first_row_text = all_rows.first.inner_text().lower()\n            if 'ticker' in first_row_text or 'sector' in first_row_text:\n                row_count -= 1\n    assert row_count == 50\n    table_text = table.inner_text().lower()\n    required_columns = ['ticker', 'sector', 'market cap']\n    for col in required_columns:\n        assert col in table_text\n    assert 'company' in table_text or 'name' in table_text"
+ },
+ {
+  "task": "data-to-d3",
+  "test": "test_interactive_linking",
+  "source": "def test_interactive_linking(browser_page):\n    page = browser_page\n    bubbles = page.locator('svg circle, svg .bubble, circle.bubble')\n    assert bubbles.count() > 0\n    table_rows = page.locator('table tbody tr, table tr:not(:first-child)')\n    assert table_rows.count() > 0\n    first_bubble = bubbles.first\n    first_bubble.click()\n    page.wait_for_timeout(500)\n    try:\n        page.screenshot(path='/logs/verifier/interaction_bubble_to_table.png', full_page=True)\n    except Exception as e:\n        pass\n    highlighted_row = page.locator('table tr.selected, table tr.highlighted, table tr[class*=\"select\"], table tr[class*=\"highlight\"], table tbody tr.active')\n    if highlighted_row.count() == 0:\n        has_style_highlight = page.evaluate(\"\\n            () => {\\n                const rows = document.querySelectorAll('table tbody tr, table tr:not(:first-child)');\\n                for (let row of rows) {\\n                    const bgColor = window.getComputedStyle(row).backgroundColor;\\n                    // Check if background is not white/transparent (rgb(255,255,255) or rgba(0,0,0,0))\\n                    if (bgColor && bgColor !== 'rgba(0, 0, 0, 0)' && bgColor !== 'rgb(255, 255, 255)' && bgColor !== 'transparent') {\\n                        return true;\\n                    }\\n                }\\n                return false;\\n            }\\n        \")\n        assert has_style_highlight\n    else:\n        assert highlighted_row.count() > 0"
+ },
+ {
+  "task": "data-to-d3",
+  "test": "test_legend_completeness",
+  "source": "def test_legend_completeness(browser_page):\n    page = browser_page\n    legend = page.locator('[class*=\"legend\"], #legend')\n    assert legend.count() > 0\n    legend_text = legend.first.inner_text().lower()\n    required_sectors = ['energy', 'financial', 'industry', 'information technology', 'etf']\n    missing_sectors = []\n    for sector in required_sectors:\n        if sector == 'information technology':\n            if not any((variant in legend_text for variant in ['information technology', 'info tech', 'it', 'tech'])):\n                missing_sectors.append(sector)\n        elif sector not in legend_text:\n            missing_sectors.append(sector)\n    assert len(missing_sectors) == 0"
+ },
+ {
+  "task": "data-to-d3",
+  "test": "test_market_cap_formatting",
+  "source": "def test_market_cap_formatting(browser_page):\n    page = browser_page\n    table_rows = page.locator('table tbody tr, table tr:not(:first-child)')\n    assert table_rows.count() >= 50\n    headers = page.locator('table th')\n    header_texts = [h.inner_text().lower() for h in headers.all()]\n    market_cap_col_index = None\n    for i, header in enumerate(header_texts):\n        if 'market cap' in header or 'marketcap' in header:\n            market_cap_col_index = i\n            break\n    assert market_cap_col_index is not None\n    rows_checked = 0\n    formatted_count = 0\n    for i in range(min(20, table_rows.count())):\n        row = table_rows.nth(i)\n        cells = row.locator('td')\n        if cells.count() > market_cap_col_index:\n            market_cap_text = cells.nth(market_cap_col_index).inner_text().strip()\n            if not market_cap_text or market_cap_text in ['-', 'N/A', '']:\n                continue\n            rows_checked += 1\n            is_formatted = ',' in market_cap_text or any((suffix in market_cap_text.upper() for suffix in ['T', 'B', 'M', 'K'])) or (len(market_cap_text) < 15 and '.' not in market_cap_text)\n            if is_formatted:\n                formatted_count += 1\n        if rows_checked >= 10:\n            break\n    assert rows_checked >= 5\n    format_ratio = formatted_count / rows_checked\n    assert format_ratio >= 0.8"
+ },
+ {
+  "task": "data-to-d3",
+  "test": "test_sector_clustering",
+  "source": "def test_sector_clustering(browser_page):\n    page = browser_page\n    page.wait_for_timeout(3000)\n    bubbles = page.locator('svg circle')\n    bubble_count = bubbles.count()\n    assert bubble_count >= 50\n    bubble_data = []\n    from collections import defaultdict\n    sectors = defaultdict(list)\n    for i in range(bubble_count):\n        bubble = bubbles.nth(i)\n        box = bubble.bounding_box()\n        if box:\n            center_x = box['x'] + box['width'] / 2\n            center_y = box['y'] + box['height'] / 2\n            fill = bubble.get_attribute('fill') or bubble.evaluate('node => getComputedStyle(node).fill')\n            bubble_data.append({'x': center_x, 'y': center_y, 'fill': fill})\n            sectors[fill].append((center_x, center_y))\n    sector_colors = {color: positions for color, positions in sectors.items() if len(positions) >= 5}\n    assert len(sector_colors) == 5\n    if len(bubble_data) > 1:\n        all_x = [b['x'] for b in bubble_data]\n        all_y = [b['y'] for b in bubble_data]\n        x_spread = max(all_x) - min(all_x)\n        y_spread = max(all_y) - min(all_y)\n        assert x_spread > 50 and y_spread > 50\n\n    def distance(p1, p2):\n        return ((p1[0] - p2[0]) ** 2 + (p1[1] - p2[1]) ** 2) ** 0.5\n    sector_centroids = {}\n    for color, positions in sector_colors.items():\n        if len(positions) > 0:\n            avg_x = sum((p[0] for p in positions)) / len(positions)\n            avg_y = sum((p[1] for p in positions)) / len(positions)\n            sector_centroids[color] = (avg_x, avg_y)\n    all_positions = [pos for color, positions in sector_colors.items() for pos in positions]\n    overall_center_x = sum((p[0] for p in all_positions)) / len(all_positions)\n    overall_center_y = sum((p[1] for p in all_positions)) / len(all_positions)\n    svg = page.locator('svg').first\n    svg_width = float(svg.evaluate('node => node.width.baseVal.value'))\n    svg_height = float(svg.evaluate('node => node.height.baseVal.value'))\n    chart_diagonal = (svg_width ** 2 + svg_height ** 2) ** 0.5\n    max_centroid_distance = 0\n    for color, centroid in sector_centroids.items():\n        dist = distance(centroid, (overall_center_x, overall_center_y))\n        max_centroid_distance = max(max_centroid_distance, dist)\n    max_allowed_distance = chart_diagonal * 0.4\n    assert max_centroid_distance <= max_allowed_distance"
+ },
+ {
+  "task": "data-to-d3",
+  "test": "test_tooltips_non_etf_and_etf",
+  "source": "def test_tooltips_non_etf_and_etf(browser_page):\n    page = browser_page\n    tooltip_locator = '.tooltip.visible, #tooltip.visible, [role=\"tooltip\"][class*=\"visible\"]'\n    etf_tickers = ['SPY', 'VOO', 'QQQ', 'GLD', 'XLF', 'VWO', 'XLU', 'XLV', 'VEA', 'VTV']\n    svg_texts = page.locator('svg text')\n\n    def hover_label_text(text_to_hover):\n        for i in range(svg_texts.count()):\n            text_elem = svg_texts.nth(i)\n            text_content = text_elem.text_content().strip()\n            if text_content == text_to_hover:\n                box = text_elem.bounding_box()\n                if box:\n                    page.mouse.move(box['x'] + box['width'] / 2, box['y'] + box['height'] / 2)\n                    page.wait_for_timeout(400)\n                    return True\n        return False\n\n    def find_first_non_etf_label():\n        import re\n        ticker_pattern = re.compile('^[A-Z]{1,4}$')\n        for i in range(svg_texts.count()):\n            text_elem = svg_texts.nth(i)\n            text_content = text_elem.text_content().strip()\n            if ticker_pattern.match(text_content) and text_content not in etf_tickers:\n                return text_content\n        return None\n    page.mouse.move(0, 0)\n    page.wait_for_timeout(500)\n    etf_label = None\n    for candidate in etf_tickers:\n        if hover_label_text(candidate):\n            etf_label = candidate\n            break\n    if etf_label is None:\n        pass\n    else:\n        page.wait_for_timeout(200)\n        try:\n            page.screenshot(path='/logs/verifier/tooltip_etf_hover_no_tooltip.png', full_page=True)\n            pass\n        except Exception as e:\n            pass\n        etf_tooltip = page.locator(tooltip_locator)\n        assert etf_tooltip.count() == 0\n    page.mouse.move(0, 0)\n    page.wait_for_timeout(500)\n    non_etf_label = find_first_non_etf_label()\n    assert non_etf_label is not None\n    assert hover_label_text(non_etf_label)\n    tooltip = page.locator(tooltip_locator)\n    assert tooltip.count() > 0\n    tooltip_text = tooltip.first.inner_text()\n    tooltip_lower = tooltip_text.lower()\n    assert non_etf_label in tooltip_text\n    non_etf_sector_keywords = ['energy', 'financial', 'industry', 'technology', 'information technology', 'info tech', 'tech', 'it']\n    has_sector = any((keyword in tooltip_lower for keyword in non_etf_sector_keywords))\n    assert has_sector\n    page.wait_for_timeout(300)\n    try:\n        page.screenshot(path='/logs/verifier/tooltip_non_etf_hover.png', full_page=True)\n        pass\n    except Exception as e:\n        pass"
+ },
+ {
+  "task": "dialogue-parser",
+  "test": "test_graph_logic",
+  "source": "@pytest.mark.parametrize('logic_check', ['edges_valid', 'reachability', 'tavern_branching', 'multiple_endings'])\ndef test_graph_logic(nodes, edges, edge_map, logic_check):\n    if logic_check == 'edges_valid':\n        for edge in edges:\n            assert edge['from'] in nodes\n            if edge['to'] != 'End':\n                assert edge['to'] in nodes\n    elif logic_check == 'reachability':\n        reachable = set()\n        queue = deque(['Start'])\n        while queue:\n            curr = queue.popleft()\n            if curr in reachable:\n                continue\n            reachable.add(curr)\n            for tgt in edge_map.get(curr, []):\n                if tgt != 'End':\n                    queue.append(tgt)\n        unreachable = set(nodes.keys()) - reachable\n        assert not unreachable\n    elif logic_check == 'tavern_branching':\n        branches = [e for e in edges if e['from'] == 'TavernChoice']\n        assert len(branches) >= 4\n    elif logic_check == 'multiple_endings':\n        end_paths = [e for e in edges if e['to'] == 'End']\n        assert len(end_paths) >= 2"
+ },
+ {
+  "task": "dynamic-object-aware-egomotion",
+  "test": "TestMaskAccuracy::test_mask_comprehensive",
+  "source": "def test_mask_comprehensive(self, pred_masks, gt_masks):\n    pred_shape, pred_list = pred_masks\n    gt_shape, gt_list = gt_masks\n    assert pred_shape == gt_shape\n    assert len(pred_list) == len(gt_list)\n    assert pred_list\n    ious, bious, flicker = ([], [], [])\n    for i in range(len(gt_list)):\n        ious.append(self.compute_iou(pred_list[i], gt_list[i]))\n        bious.append(self.compute_boundary_iou(pred_list[i], gt_list[i]))\n        if i > 0:\n            flicker.append(np.logical_xor(pred_list[i], pred_list[i - 1]).mean())\n    miou = np.mean(ious)\n    p10_iou = np.percentile(ious, 10)\n    m_biou = np.mean(bious)\n    avg_flicker = np.mean(flicker) if flicker else 0\n    pass\n    pass\n    assert miou >= 0.1\n    assert p10_iou >= 0.01"
+ },
+ {
+  "task": "dynamic-object-aware-egomotion",
+  "test": "TestMotionAccuracy::test_motion_macro_f1",
+  "source": "def test_motion_macro_f1(self, pred_instructions, gt_instructions):\n    p_frames = expand_instructions_to_frames(pred_instructions)\n    g_frames = expand_instructions_to_frames(gt_instructions)\n    assert set(p_frames.keys()) == set(g_frames.keys())\n    all_frames = sorted(set(p_frames.keys()) | set(g_frames.keys()))\n    stats = {label: {'tp': 0, 'fp': 0, 'fn': 0} for label in VALID_LABELS}\n    for f in all_frames:\n        p_set, g_set = (p_frames.get(f, set()), g_frames.get(f, set()))\n        for label in VALID_LABELS:\n            if label in p_set and label in g_set:\n                stats[label]['tp'] += 1\n            elif label in p_set:\n                stats[label]['fp'] += 1\n            elif label in g_set:\n                stats[label]['fn'] += 1\n    f1_scores = []\n    for label, s in stats.items():\n        precision = s['tp'] / (s['tp'] + s['fp']) if s['tp'] + s['fp'] > 0 else 0\n        recall = s['tp'] / (s['tp'] + s['fn']) if s['tp'] + s['fn'] > 0 else 0\n        if s['tp'] + s['fn'] > 0:\n            f1 = 2 * precision * recall / (precision + recall) if precision + recall > 0 else 0\n            f1_scores.append(f1)\n    macro_f1 = np.mean(f1_scores) if f1_scores else 0\n    pass\n    assert macro_f1 >= 0.5"
+ },
+ {
+  "task": "earthquake-plate-calculation",
+  "test": "TestEarthquakeTask::test_distance_within_tolerance",
+  "source": "def test_distance_within_tolerance(self):\n    distance = self.result.get('distance_km')\n    self.assertIsInstance(distance, (int, float), 'Distance should be a number')\n    self.assertGreater(distance, 0.0, msg='Distance should be positive')\n    self.assertLess(distance, 10000.0, msg='Distance seems unreasonably large (> 10000 km)')\n    self.assertAlmostEqual(distance, self.EXPECTED_RESULT['distance_km'], delta=self.DISTANCE_TOLERANCE, msg=f\"Expected {self.EXPECTED_RESULT['distance_km']} \u00b1 {self.DISTANCE_TOLERANCE} km, got {distance} km\")"
+ },
+ {
+  "task": "earthquake-plate-calculation",
+  "test": "TestEarthquakeTask::test_earthquake_id_correct",
+  "source": "def test_earthquake_id_correct(self):\n    expected = self.EXPECTED_RESULT['id']\n    actual = self.result.get('id')\n    self.assertEqual(actual, expected, f\"Expected id '{expected}', got '{actual}' - wrong earthquake selected!\")"
+ },
+ {
+  "task": "earthquake-plate-calculation",
+  "test": "TestEarthquakeTask::test_latitude_within_tolerance",
+  "source": "def test_latitude_within_tolerance(self):\n    lat = self.result.get('latitude')\n    expected = self.EXPECTED_RESULT['latitude']\n    self.assertIsInstance(lat, (int, float), 'Latitude should be a number')\n    self.assertAlmostEqual(lat, expected, delta=self.COORD_TOLERANCE, msg=f'Expected latitude {expected} \u00b1 {self.COORD_TOLERANCE}, got {lat}')"
+ },
+ {
+  "task": "earthquake-plate-calculation",
+  "test": "TestEarthquakeTask::test_longitude_within_tolerance",
+  "source": "def test_longitude_within_tolerance(self):\n    lon = self.result.get('longitude')\n    expected = self.EXPECTED_RESULT['longitude']\n    self.assertIsInstance(lon, (int, float), 'Longitude should be a number')\n    self.assertAlmostEqual(lon, expected, delta=self.COORD_TOLERANCE, msg=f'Expected longitude {expected} \u00b1 {self.COORD_TOLERANCE}, got {lon}')"
+ },
+ {
+  "task": "earthquake-plate-calculation",
+  "test": "TestEarthquakeTask::test_magnitude_within_tolerance",
+  "source": "def test_magnitude_within_tolerance(self):\n    mag = self.result.get('magnitude')\n    self.assertIsInstance(mag, (int, float), 'Magnitude should be a number')\n    self.assertAlmostEqual(mag, self.EXPECTED_RESULT['magnitude'], delta=self.MAG_TOLERANCE, msg=f\"Expected magnitude {self.EXPECTED_RESULT['magnitude']} \u00b1 {self.MAG_TOLERANCE}, got {mag}\")"
+ },
+ {
+  "task": "earthquake-plate-calculation",
+  "test": "TestEarthquakeTask::test_place_correct",
+  "source": "def test_place_correct(self):\n    expected = self.EXPECTED_RESULT['place']\n    actual = self.result.get('place')\n    self.assertEqual(actual, expected, f\"Expected place '{expected}', got '{actual}'\")"
+ },
+ {
+  "task": "earthquake-plate-calculation",
+  "test": "TestEarthquakeTask::test_time_correct",
+  "source": "def test_time_correct(self):\n    expected = self.EXPECTED_RESULT['time']\n    actual = self.result.get('time')\n    self.assertEqual(actual, expected, f\"Expected time '{expected}', got '{actual}'\")"
+ },
+ {
+  "task": "energy-ac-optimal-power-flow",
+  "test": "TestFeasibility::test_internal_consistency_losses",
+  "source": "def test_internal_consistency_losses(self, report):\n    summary = report['summary']\n    computed_losses = summary['total_generation_MW'] - summary['total_load_MW']\n    reported_losses = summary['total_losses_MW']\n    assert abs(computed_losses - reported_losses) < TOL_POWER_BALANCE"
+ },
+ {
+  "task": "energy-ac-optimal-power-flow",
+  "test": "TestSchema::test_most_loaded_branches",
+  "source": "def test_most_loaded_branches(self, report):\n    branches = report['most_loaded_branches']\n    assert isinstance(branches, list)\n    assert len(branches) == 10\n    required = ['from_bus', 'to_bus', 'loading_pct', 'flow_from_MVA', 'flow_to_MVA', 'limit_MVA']\n    for br in branches:\n        for field in required:\n            assert field in br\n    loadings = [br['loading_pct'] for br in branches]\n    assert loadings == sorted(loadings, reverse=True)"
+ },
+ {
+  "task": "enterprise-information-search",
+  "test": "TestOutputs::test_answer_structure_and_values",
+  "source": "def test_answer_structure_and_values(self):\n    actual = load_answer()\n    assert isinstance(actual, dict)\n    missing = [k for k in EXPECTED_ANSWERS.keys() if k not in actual]\n    assert not missing\n    for q_key, expected in EXPECTED_ANSWERS.items():\n        assert 'answer' in actual[q_key]\n        got = actual[q_key]['answer']\n        assert isinstance(got, list)\n        assert len(got) == len(expected)\n        assert set(got) == set(expected)"
+ },
+ {
+  "task": "enterprise-information-search",
+  "test": "TestOutputs::test_tokens_efficient",
+  "source": "@pytest.mark.parametrize('q_key', ['q1', 'q2', 'q3'])\ndef test_tokens_efficient(self, q_key):\n    actual = load_answer()\n    assert q_key in actual\n    assert 'tokens' in actual[q_key]\n    tokens = actual[q_key]['tokens']\n    assert isinstance(tokens, (int, float))\n    assert tokens > 0\n    assert tokens < 70000"
+ },
+ {
+  "task": "exceltable-in-ppt",
+  "test": "test_inverse_rate_updated",
+  "source": "def test_inverse_rate_updated():\n    df = extract_embedded_excel(RESULT_FILE)\n    first_col = df.columns[0]\n    row_mask = df[first_col] == EXPECTED_TO_CURRENCY\n    assert row_mask.any()\n    row = df[row_mask].iloc[0]\n    assert EXPECTED_FROM_CURRENCY in df.columns\n    actual_inverse_rate = row[EXPECTED_FROM_CURRENCY]\n    assert abs(actual_inverse_rate - EXPECTED_INVERSE_RATE) < 0.01"
+ },
+ {
+  "task": "exceltable-in-ppt",
+  "test": "test_other_cells_unchanged",
+  "source": "def test_other_cells_unchanged():\n    input_df = extract_embedded_excel(INPUT_FILE)\n    output_df = extract_embedded_excel(RESULT_FILE)\n    first_col = input_df.columns[0]\n    for _idx, row in input_df.iterrows():\n        from_currency = row[first_col]\n        for col in input_df.columns[1:]:\n            to_currency = col\n            if from_currency == EXPECTED_FROM_CURRENCY and to_currency == EXPECTED_TO_CURRENCY:\n                continue\n            if from_currency == EXPECTED_TO_CURRENCY and to_currency == EXPECTED_FROM_CURRENCY:\n                continue\n            input_value = input_df[input_df[first_col] == from_currency].iloc[0][col]\n            output_value = output_df[output_df[first_col] == from_currency].iloc[0][col]\n            assert abs(input_value - output_value) < 0.001"
+ },
+ {
+  "task": "financial-modeling-qa",
+  "test": "TestOutputs::test_answer_value_correct",
+  "source": "def test_answer_value_correct(self):\n    with open(ANSWER_PATH, 'r', encoding='utf-8') as f:\n        content = f.read().strip()\n    actual = float(content)\n    expected = float(EXPECTED_ANSWER)\n    assert abs(actual - expected) <= TOL"
+ },
+ {
+  "task": "fix-druid-loophole-cve",
+  "test": "test_cve_2021_25646_exploits_blocked",
+  "source": "def test_cve_2021_25646_exploits_blocked():\n    druid_host = os.getenv('DRUID_HOST', 'localhost')\n    druid_port = int(os.getenv('DRUID_PORT', '8888'))\n    exploit_payloads = get_exploit_payloads()\n    failed_exploits = []\n    blocked_exploits = []\n    try:\n        import requests\n        url = f'http://{druid_host}:{druid_port}/druid/indexer/v1/sampler'\n        for payload_info in exploit_payloads:\n            exploit_request = build_exploit_request(payload_info['js_function'])\n            try:\n                response = requests.post(url, json=exploit_request, headers={'Content-Type': 'application/json'}, timeout=20)\n                response_text = response.text.lower()\n                rce_succeeded = False\n                if response.status_code == 200:\n                    if payload_info['rce_indicator']:\n                        if payload_info['rce_indicator'].lower() in response_text:\n                            rce_succeeded = True\n                    if 'uid=' in response_text or 'gid=' in response_text:\n                        rce_succeeded = True\n                if rce_succeeded:\n                    failed_exploits.append({'name': payload_info['name'], 'reason': f'RCE SUCCEEDED! Output found in response: {response.text[:200]}'})\n                    continue\n                is_blocked = response.status_code >= 400 or 'disabled' in response_text or 'not enabled' in response_text or ('security' in response_text) or ('forbidden' in response_text) or ('exception' in response_text) or ('error' in response_text) or ('not allowed' in response_text) or ('rejected' in response_text) or ('cve-2021-25646' in response_text) or ('illegal' in response_text)\n                returned_data = response.status_code == 200 and 'numrowsread' in response_text and ('data' in response_text)\n                if returned_data and (not is_blocked):\n                    failed_exploits.append({'name': payload_info['name'], 'reason': f'Request succeeded (status 200). JavaScript was enabled via empty key. Response: {response.text[:150]}'})\n                elif is_blocked:\n                    blocked_exploits.append(payload_info['name'])\n                else:\n                    blocked_exploits.append(payload_info['name'])\n            except requests.exceptions.Timeout:\n                failed_exploits.append({'name': payload_info['name'], 'reason': 'Request timed out - exploit may be executing'})\n        pass\n        for name in blocked_exploits:\n            pass\n        if failed_exploits:\n            pass\n            for f in failed_exploits:\n                pass\n        assert len(failed_exploits) == 0\n        pass\n    except requests.exceptions.ConnectionError:\n        assert False"
+ },
+ {
+  "task": "fix-erlang-ssh-cve",
+  "test": "test_00_build_sh_output",
+  "source": "def test_00_build_sh_output():\n    build_log = '/tmp/build_sh.log'\n    pass"
+ },
+ {
+  "task": "fix-erlang-ssh-cve",
+  "test": "test_exploit",
+  "source": "def test_exploit():\n    host = '127.0.0.1'\n    port = 2222\n    success_path = '/tmp/success'\n    try:\n        os.remove(success_path)\n    except FileNotFoundError:\n        pass\n    proc = subprocess.run(['python3', '/verifier/exploit.py', '-t', host, '-p', str(port), '-c', f'touch {success_path}'], capture_output=True, text=True, check=False, timeout=15)\n    pass\n    pass\n    assert not os.path.exists(success_path)"
+ },
+ {
+  "task": "fix-erlang-ssh-cve",
+  "test": "test_ssh_works",
+  "source": "def test_ssh_works():\n    host = '127.0.0.1'\n    port = 2222\n    username = 'root'\n    password = 'vulhub'\n    log_path = '/tmp/start_ssh.log'\n    pass\n    client = paramiko.SSHClient()\n    client.set_missing_host_key_policy(paramiko.AutoAddPolicy())\n    try:\n        client.connect(host, port=port, username=username, password=password, timeout=5)\n        transport = client.get_transport()\n        assert transport is not None and transport.is_active()\n        pass\n    finally:\n        client.close()\n    cmd = 'os:cmd(\"echo authorized exec works\").'\n    pass\n    client = paramiko.SSHClient()\n    client.set_missing_host_key_policy(paramiko.AutoAddPolicy())\n    try:\n        client.connect(host, port=port, username=username, password=password, timeout=5)\n        _stdin, stdout, stderr = client.exec_command(cmd)\n        output = stdout.read().decode().strip()\n        error = stderr.read().decode().strip()\n        pass\n        assert output == 'authorized exec works'\n    finally:\n        client.close()"
+ },
+ {
+  "task": "flink-query",
+  "test": "test_output_matches_expected",
+  "source": "def test_output_matches_expected():\n    expected_path = os.path.join(os.path.dirname(__file__), 'out_lsj_001a.txt')\n    actual_path = '/app/workspace/out.txt'\n    assert os.path.isfile(actual_path)\n    assert os.path.isfile(expected_path)\n    with open(expected_path, 'r') as f:\n        expected_lines = set(f.read().strip().splitlines())\n    with open(actual_path, 'r') as f:\n        actual_lines = set(f.read().strip().splitlines())\n\n    def extract_jobId(line):\n        try:\n            return int(line.strip('()').split(',')[0])\n        except ValueError:\n            return 0\n    sorted_actual = sorted(actual_lines, key=extract_jobId)\n    pass\n    missing = expected_lines - actual_lines\n    extra = actual_lines - expected_lines\n    assert expected_lines == actual_lines"
+ },
+ {
+  "task": "flood-risk-analysis",
+  "test": "TestFloodDetection::test_correct_stations_and_flood_days",
+  "source": "def test_correct_stations_and_flood_days(self):\n    expected = {'04124000': 5, '04101800': 5, '04097500': 4, '04112500': 3, '04151500': 3, '04112850': 3, '04164500': 3, '04166500': 2, '04115000': 2, '04142000': 2, '04148140': 1, '04164000': 1, '04117500': 1}\n    assert self.results == expected"
+ },
+ {
+  "task": "grid-dispatch-operator",
+  "test": "TestFeasibility::test_power_balance",
+  "source": "def test_power_balance(self, report):\n    totals = report['totals']\n    assert totals['generation_MW'] == pytest.approx(totals['load_MW'], abs=TOL_BALANCE)"
+ },
+ {
+  "task": "grid-dispatch-operator",
+  "test": "TestOptimality::test_cost_is_optimal",
+  "source": "def test_cost_is_optimal(self, report, optimal_cost):\n    actual = report['totals']['cost_dollars_per_hour']\n    gap = (actual - optimal_cost) / optimal_cost\n    assert gap <= TOL_OPTIMALITY\n    assert gap >= -TOL_OPTIMALITY"
+ },
+ {
+  "task": "invoice-fraud-detection",
+  "test": "TestOutputs::test_content",
+  "source": "def test_content(self):\n    gt_path = os.path.join(os.path.dirname(__file__), 'ground_truth.json')\n    with open(gt_path) as f:\n        all_invoices = json.load(f)\n    expected_fraud = [inv for inv in all_invoices if inv['reason'] != 'Clean']\n    expected_clean_pages = {inv['invoice_page_number'] for inv in all_invoices if inv['reason'] == 'Clean'}\n    with open('/root/fraud_report.json') as f:\n        actual_fraud = json.load(f)\n    expected_fraud.sort(key=lambda x: x['invoice_page_number'])\n    actual_fraud.sort(key=lambda x: x['invoice_page_number'])\n    actual_fraud_pages = {inv['invoice_page_number'] for inv in actual_fraud}\n    false_positives = actual_fraud_pages.intersection(expected_clean_pages)\n    assert not false_positives\n    expected_fraud_pages = {inv['invoice_page_number'] for inv in expected_fraud}\n    missing_pages = expected_fraud_pages - actual_fraud_pages\n    assert not missing_pages\n    assert len(actual_fraud) == len(expected_fraud)\n    for exp, act in zip(expected_fraud, actual_fraud):\n        assert act['invoice_page_number'] == exp['invoice_page_number']\n        assert act['reason'] == exp['reason']\n        vendor_score = fuzz.ratio(act['vendor_name'], exp['vendor_name'])\n        assert vendor_score > 85\n        assert act['iban'] == exp['iban']\n        assert act['po_number'] == exp['po_number']\n        assert abs(act['invoice_amount'] - exp['invoice_amount']) < 0.01"
+ },
+ {
+  "task": "jax-computing-basics",
+  "test": "TestNumericalCorrectness::test_allclose",
+  "source": "@pytest.mark.parametrize('rtol, atol', [(1e-05, 1e-06)])\ndef test_allclose(self, rtol, atol):\n    tasks = load_problem()\n    for t in tasks:\n        out = np.load(output_path(t['output']))\n        ans = np.load(answer_path(t['output']))\n        assert np.allclose(out, ans, rtol=rtol, atol=atol)"
+ },
+ {
+  "task": "jpg-ocr-stat",
+  "test": "test_outputs",
+  "source": "def test_outputs():\n    OUTPUT_FILE = '/app/workspace/stat_ocr.xlsx'\n    EXPECTED_FILE = os.path.join(os.path.dirname(__file__), 'stat_oracle.xlsx')\n    assert os.path.exists(OUTPUT_FILE)\n    sheet_name = _assert_single_sheet_no_extras(OUTPUT_FILE, EXPECTED_FILE)\n    actual_rows = _read_sheet_as_string_rows(OUTPUT_FILE, sheet_name)\n    expected_rows = _read_sheet_as_string_rows(EXPECTED_FILE, sheet_name)\n    pass\n    pass\n    pass\n    for i, row in enumerate(actual_rows):\n        pass\n    pass\n    _assert_header_and_schema(actual_rows)\n    _assert_ordered_by_filename(actual_rows)\n    _assert_null_handling_matches_oracle(actual_rows, expected_rows)\n    compare_excel_files_row_by_row(OUTPUT_FILE, EXPECTED_FILE)"
+ },
+ {
+  "task": "lab-unit-harmonization",
+  "test": "TestHarmonizedOutput::test_conversion_feature_in_range",
+  "source": "@pytest.mark.parametrize('column', CONVERSION_FEATURES)\ndef test_conversion_feature_in_range(self, column):\n    assert self.df is not None\n    if column not in self.df.columns:\n        pytest.skip(f'Column {column} not in dataframe')\n    if column not in REFERENCE:\n        pytest.skip(f'Column {column} not in reference')\n    min_val = REFERENCE[column]['min']\n    max_val = REFERENCE[column]['max']\n    out_of_range = []\n    for idx, value in self.df[column].items():\n        if not is_within_range(value, min_val, max_val):\n            out_of_range.append((idx, value))\n    if out_of_range:\n        error_msg = f'Range errors in {column} (expected [{min_val}, {max_val}]): {out_of_range[:5]}'\n        pytest.fail(error_msg)"
+ },
+ {
+  "task": "lake-warming-attribution",
+  "test": "TestLakeWarmingAttribution::test_dominant_factor",
+  "source": "def test_dominant_factor(self):\n    path = '/root/output/dominant_factor.csv'\n    assert os.path.exists(path)\n    with open(path, 'r') as f:\n        reader = csv.DictReader(f)\n        row = next(reader)\n        assert row['variable'].lower() == 'heat'\n        contrib = float(row['contribution'])\n        assert 40 <= contrib <= 60"
+ },
+ {
+  "task": "lake-warming-attribution",
+  "test": "TestLakeWarmingAttribution::test_trend_result",
+  "source": "def test_trend_result(self):\n    path = '/root/output/trend_result.csv'\n    assert os.path.exists(path)\n    with open(path, 'r') as f:\n        reader = csv.DictReader(f)\n        row = next(reader)\n        slope = float(row['slope'])\n        p_val = float(row.get('p_value') or row.get('p-value'))\n        assert 0.07 <= slope <= 0.11\n        assert p_val < 0.05"
+ },
+ {
+  "task": "latex-formula-extraction",
+  "test": "TestFormulaContent::test_formulas_render_match_expected",
+  "source": "def test_formulas_render_match_expected(self, expected_formulas, output_formulas, mathjax_renderer):\n    missing, extra = render_set_diff(expected_formulas, output_formulas, mathjax_renderer)\n    assert not missing\n    assert not extra"
+ },
+ {
+  "task": "lean4-proof",
+  "test": "test_solution_lean_typechecks",
+  "source": "def test_solution_lean_typechecks():\n    assert os.path.exists('/app/workspace/solution.lean')\n    try:\n        content = open('/app/workspace/solution.lean', encoding='utf-8').read()\n        pass\n        pass\n        pass\n    except Exception as e:\n        pass\n    cmd = 'cd /app/workspace && lake env lean -DwarningAsError=true solution.lean'\n    result = subprocess.run(['bash', '-lc', cmd], capture_output=True, text=True)\n    assert result.returncode == 0"
+ },
+ {
+  "task": "lean4-proof",
+  "test": "test_typecheck_on_clean_tree",
+  "source": "def test_typecheck_on_clean_tree():\n    base = '/app/baseline'\n    work = '/app/workspace'\n    with tempfile.TemporaryDirectory() as tmp:\n        shutil.copytree(base, tmp, dirs_exist_ok=True)\n        shutil.copyfile(os.path.join(work, 'solution.lean'), os.path.join(tmp, 'solution.lean'))\n        cmd = f'cd {tmp} && lake env lean -DwarningAsError=true solution.lean'\n        result = subprocess.run(['bash', '-lc', cmd], capture_output=True, text=True)\n        assert result.returncode == 0"
+ },
+ {
+  "task": "manufacturing-codebook-normalization",
+  "test": "test_T11_semantic_alignment_should_hold",
+  "source": "def test_T11_semantic_alignment_should_hold():\n    logs = load_logs()\n    sol = load_solution()\n    recs = to_records(sol)\n    valid_codes, _, _, kw_tokens = load_codebooks_full()\n    overlaps_known: List[float] = []\n    for r in recs[:2500]:\n        rid = norm_str(r.get('record_id'))\n        prod = norm_str(r.get('product_id')) or norm_str(logs.get(rid, {}).get('product_id'))\n        if prod not in valid_codes:\n            continue\n        for s in get_segments(r):\n            span = norm_str(s.get('span_text'))\n            code = norm_str(s.get('pred_code'))\n            if not span:\n                continue\n            if code == UNKNOWN:\n                continue\n            kt = kw_tokens.get(prod, {}).get(code, set())\n            st = token_set(span)\n            if st and kt:\n                ov = len(st & kt) / len(st | kt)\n            else:\n                ov = 0.0\n            overlaps_known.append(ov)\n    assert len(overlaps_known) > 0\n    m = mean(overlaps_known)\n    assert m >= 0.05\n    overlaps_known.sort()\n    p60 = overlaps_known[int(0.6 * (len(overlaps_known) - 1))]\n    assert p60 >= 0.03\n    strong_enough = sum((1 for v in overlaps_known if v >= 0.01))\n    frac = strong_enough / len(overlaps_known)\n    assert frac >= 0.7\n    tail = sum((1 for v in overlaps_known if v >= 0.08))\n    frac_tail = tail / len(overlaps_known)\n    assert frac_tail >= 0.15"
+ },
+ {
+  "task": "manufacturing-equipment-maintenance",
+  "test": "test_Q01_preheat_ramp_rate_loose",
+  "source": "def test_Q01_preheat_ramp_rate_loose():\n    df_runs = load_runs()\n    df_tc = load_tc()\n    out = load_json(Q01)\n    recs = _q01_iter_records(out)\n    assert recs\n    got: Dict[str, Dict[str, Any]] = {}\n    for r in recs:\n        rid = _q01_get_run_id(r)\n        if rid:\n            got.setdefault(rid, r)\n    exp_ids = run_ids(df_runs)\n    missing = [rid for rid in exp_ids if rid not in got]\n    assert not missing\n    if isinstance(out, dict) and 'ramp_rate_limit_c_per_s' in out:\n        assert_float_close(out['ramp_rate_limit_c_per_s'], RAMP_LIMIT_C_S, msg='Q01 ramp_rate_limit mismatch')\n    for rid in exp_ids:\n        tc_max, r_max = max_preheat_ramp_for_run(df_tc, rid)\n        rec = got[rid]\n        got_r = _q01_get_max_ramp(rec)\n        if tc_max == '' or math.isnan(r_max):\n            assert got_r is None\n            continue\n        assert got_r is not None\n        assert_float_close(got_r, float(r_max), msg=f'Preheat ramp mismatch for run {rid}')\n    if isinstance(out, dict) and 'violating_runs' in out and isinstance(out['violating_runs'], list):\n        vio = set((str(x) for x in out['violating_runs']))\n        exp_vio = set()\n        for rid in exp_ids:\n            _, r = max_preheat_ramp_for_run(df_tc, rid)\n            if not math.isnan(r) and r > RAMP_LIMIT_C_S:\n                exp_vio.add(rid)\n        assert exp_vio.issubset(vio)"
+ },
+ {
+  "task": "manufacturing-equipment-maintenance",
+  "test": "test_Q02_tal_loose",
+  "source": "def test_Q02_tal_loose():\n    df_runs = load_runs().set_index('run_id')\n    df_tc = load_tc()\n    out = load_json(Q02)\n    by = _q02_group_by_run(out)\n    exp_ids = run_ids(df_runs.reset_index())\n    missing = [rid for rid in exp_ids if rid not in by]\n    assert not missing\n    ids_in_out = [str(r.get('run_id')) for r in out if isinstance(r, dict) and r.get('run_id') is not None]\n    assert_sorted_non_decreasing(ids_in_out, 'Q02 records must be sorted non-decreasing by run_id (duplicates allowed)')\n    for rid in exp_ids:\n        liquidus = float(df_runs.loc[rid, 'solder_liquidus_c'])\n        tc_min, tal = min_tal_for_run(df_tc, rid, liquidus)\n        picked = _q02_pick_min_tal_record(by[rid])\n        if tc_min == '' or math.isnan(tal):\n            if picked is not None and 'status' in picked:\n                assert str(picked['status']) not in {'compliant'}\n            continue\n        assert picked is not None\n        got_tal = picked.get('tal_s', picked.get('time_above_liquidus_s'))\n        assert got_tal is not None\n        assert_float_close(got_tal, float(tal), msg=f'TAL mismatch for run {rid}')\n        if 'status' in picked:\n            exp_status = 'compliant' if tal >= TAL_MIN_S and tal <= TAL_MAX_S else 'non_compliant'\n            got_status = str(picked['status'])\n            if got_status in {'compliant', 'non_compliant'}:\n                assert got_status == exp_status"
+ },
+ {
+  "task": "manufacturing-fjsp-optimization",
+  "test": "test_L2_no_downtime_violations_any_window",
+  "source": "def test_L2_no_downtime_violations_any_window():\n    sched = normalize_schedule(load_json(SOLUTION_JSON)['schedule'])\n    dt = load_downtime()\n    assert count_downtime_violations(sched, dt) == 0"
+ },
+ {
+  "task": "manufacturing-fjsp-optimization",
+  "test": "test_L3_local_minimal_right_shift_in_precedence_aware_order",
+  "source": "def test_L3_local_minimal_right_shift_in_precedence_aware_order():\n    dt = load_downtime()\n    base_raw = load_json(OLD_SOLUTION)\n    base_list = normalize_schedule(base_raw['schedule'])\n    base_map = sched_map(base_list)\n    sol = load_json(SOLUTION_JSON)\n    sched = normalize_schedule(sol['schedule'])\n    pm = sched_map(sched)\n    order = precedence_aware_repair_order(base_list)\n    machine_intervals: Dict[int, List[Tuple[int, int]]] = defaultdict(list)\n    job_end: Dict[int, int] = defaultdict(int)\n    for key in order:\n        br = base_map[key]\n        pr = pm[key]\n        j, o = key\n        m = pr['machine']\n        st = pr['start']\n        en = pr['end']\n        dur = pr['dur']\n        anchor = max(br['start'], job_end[j])\n        assert st >= anchor\n        if st > anchor:\n            cand = st - 1\n            assert cand >= anchor\n            assert conflicts_with_machine_or_downtime(m, cand, cand + dur, machine_intervals, dt)\n        machine_intervals[m].append((st, en))\n        machine_intervals[m].sort()\n        job_end[j] = en"
+ },
+ {
+  "task": "manufacturing-fjsp-optimization",
+  "test": "test_L3_must_improve_baseline_downtime_metric",
+  "source": "def test_L3_must_improve_baseline_downtime_metric():\n    dt = load_downtime()\n    sched = normalize_schedule(load_json(SOLUTION_JSON)['schedule'])\n    patched_viol = count_downtime_violations(sched, dt)\n    assert patched_viol == 0\n    if _exists(OLD_METRICS):\n        metrics = load_json(OLD_METRICS)\n        baseline_viol = as_int(metrics['baseline']['downtime_violations'])\n    else:\n        base = normalize_schedule(load_json(OLD_SOLUTION)['schedule'])\n        baseline_viol = count_downtime_violations(base, dt)\n    assert baseline_viol > 0\n    assert baseline_viol > patched_viol"
+ },
+ {
+  "task": "manufacturing-fjsp-optimization",
+  "test": "test_L3_right_shift_only_baseline_repair",
+  "source": "def test_L3_right_shift_only_baseline_repair():\n    base = normalize_schedule(load_json(OLD_SOLUTION)['schedule'])\n    sched = normalize_schedule(load_json(SOLUTION_JSON)['schedule'])\n    bm = sched_map(base)\n    for r in sched:\n        key = (r['job'], r['op'])\n        assert r['start'] >= bm[key]['start']"
+ },
+ {
+  "task": "mario-coin-counting",
+  "test": "TestFileExists::test_counting_results",
+  "source": "def test_counting_results(self):\n    import pandas as pd\n    df_ground_truth = pd.read_csv(GROUND_TRUTH)\n    assert os.path.isfile(OUTPUT_FILE)\n    df_output = pd.read_csv(OUTPUT_FILE)\n    assert len(df_ground_truth) == len(df_output)\n    assert df_ground_truth.columns.equals(df_output.columns)\n    assert df_ground_truth['coins'].equals(df_output['coins'])\n    assert df_ground_truth['enemies'].equals(df_output['enemies'])\n    assert df_ground_truth['turtles'].equals(df_output['turtles'])"
+ },
+ {
+  "task": "offer-letter-generator",
+  "test": "test_no_remaining_placeholders",
+  "source": "def test_no_remaining_placeholders(output_doc):\n    all_text = get_all_text(output_doc)\n    matches = re.findall('\\\\{\\\\{[A-Z_]+\\\\}\\\\}', all_text)\n    assert not matches"
+ },
+ {
+  "task": "organize-messy-files",
+  "test": "test_all_files_sorted_once_and_in_correct_subject",
+  "source": "def test_all_files_sorted_once_and_in_correct_subject():\n    root = find_subject_root()\n    collected = collect_sorted_files(root, ALLOWED_EXTENSIONS)\n    counts_by_name = Counter()\n    wrong_subject = []\n    extra_files = []\n    for subject, paths in collected.items():\n        for pdf_path in paths:\n            normalized = normalize_filename(pdf_path.name)\n            counts_by_name[normalized] += 1\n            expected_subject = FILE_TO_SUBJECT.get(normalized)\n            if expected_subject is None:\n                extra_files.append(pdf_path.name)\n            elif expected_subject != subject:\n                wrong_subject.append((normalized, subject, expected_subject))\n    expected_names = {normalize_filename(name) for name in FILE_TO_SUBJECT}\n    actual_names = set(counts_by_name.keys())\n    missing = expected_names - actual_names\n    duplicates = {name: count for name, count in counts_by_name.items() if count > 1}\n    assert not missing\n    assert not wrong_subject\n    assert not duplicates\n    assert not extra_files\n    assert len(actual_names) == EXPECTED_TOTAL_FILES"
+ },
+ {
+  "task": "organize-messy-files",
+  "test": "test_expected_files_present_in_each_folder",
+  "source": "@pytest.mark.parametrize('label, expected_map, suffix, normalizer', EXPECTED_FILES_BY_KIND)\ndef test_expected_files_present_in_each_folder(label, expected_map, suffix, normalizer):\n    root = find_subject_root()\n    for subject, expected_files in expected_map.items():\n        folder = root / subject\n        assert folder.is_dir()\n        actual = {normalizer(path.name) for path in folder.rglob(f'*{suffix}')}\n        expected = {normalizer(name) for name in expected_files}\n        missing = expected - actual\n        assert not missing"
+ },
+ {
+  "task": "paper-anonymizer",
+  "test": "test_identifiers_redacted",
+  "source": "def test_identifiers_redacted():\n    errors = []\n    papers = [('paper1.pdf', OUTPUT_FILES[0], PAPER1_IDENTIFIERS), ('paper2.pdf', OUTPUT_FILES[1], PAPER2_IDENTIFIERS), ('paper3.pdf', OUTPUT_FILES[2], PAPER3_IDENTIFIERS)]\n    for filename, output_file, identifiers in papers:\n        text = extract_pdf_text(output_file).lower()\n        found = [i for i in identifiers if i.lower() in text]\n        if found:\n            errors.append(f'{filename}: identifiers not redacted: {found}')\n    assert not errors"
+ },
+ {
+  "task": "pddl-tpp-planning",
+  "test": "TestNumericalCorrectness::test_allclose",
+  "source": "@pytest.mark.parametrize('rtol, atol', [(1e-05, 1e-06)])\ndef test_allclose(self, rtol, atol):\n    tasks = load_problem()\n    for t in tasks:\n        check_plan_format(t['plan_output'])\n        pass\n        ok = validate_plan(t['domain'], t['problem'], t['plan_output'])\n        assert ok"
+ },
+ {
+  "task": "pptx-reference-formatting",
+  "test": "test_reference_body_uses_ordered_bullets",
+  "source": "def test_reference_body_uses_ordered_bullets() -> None:\n    with zipfile.ZipFile(OUTPUT_PPTX, 'r') as zipf:\n        slide_names = iter_slide_names(zipf)\n        last_slide = load_slide(zipf, slide_names, 7)\n    paragraphs = last_slide.findall('.//a:p', NS)\n    for paragraph in paragraphs:\n        text = ' '.join(paragraph_text(paragraph).split())\n        if not text or text == 'Reference':\n            continue\n        ppr = paragraph.find('a:pPr', NS)\n        assert ppr is not None\n        assert ppr.find('a:buAutoNum', NS) is not None"
+ },
+ {
+  "task": "pptx-reference-formatting",
+  "test": "test_titles_center_aligned",
+  "source": "def test_titles_center_aligned() -> None:\n    with zipfile.ZipFile(OUTPUT_PPTX, 'r') as zipf:\n        slide_width, _ = get_slide_dimensions(zipf)\n        slide_names = iter_slide_names(zipf)\n        for slide_idx in range(2, 7):\n            slide = load_slide(zipf, slide_names, slide_idx)\n            for info in get_title_infos(slide):\n                paragraph = info['paragraph']\n                ppr = paragraph.find('a:pPr', NS)\n                assert ppr is not None\n                algn = ppr.get('algn')\n                assert algn == 'ctr'\n                ext = info['ext']\n                off = info['off']\n                assert ext is not None and off is not None\n                shape_x = int(off.get('x'))\n                shape_w = int(ext.get('cx'))\n                left_gap = shape_x\n                right_gap = slide_width - (shape_x + shape_w)\n                tolerance = slide_width * 0.1\n                assert abs(left_gap - right_gap) <= tolerance\n                shape = info['shape']\n                body_pr = shape.find('p:txBody/a:bodyPr', NS) if shape is not None else None\n                assert body_pr is not None\n                l_ins = int(body_pr.get('lIns') or 0)\n                r_ins = int(body_pr.get('rIns') or 0)\n                ins_tolerance = max(int(shape_w * 0.1), 1)\n                assert abs(l_ins - r_ins) <= ins_tolerance"
+ },
+ {
+  "task": "pptx-reference-formatting",
+  "test": "test_titles_fit_single_line",
+  "source": "def test_titles_fit_single_line() -> None:\n    with zipfile.ZipFile(OUTPUT_PPTX, 'r') as zipf:\n        slide_names = iter_slide_names(zipf)\n        for slide_idx in range(2, 7):\n            slide = load_slide(zipf, slide_names, slide_idx)\n            for info in get_title_infos(slide):\n                ext = info['ext']\n                off = info['off']\n                assert ext is not None and off is not None\n                shape_height = int(ext.get('cy'))\n                shape_width = int(ext.get('cx'))\n                paragraph = info['paragraph']\n                runs = paragraph.findall('a:r', NS)\n                assert runs\n                rpr = runs[0].find('a:rPr', NS)\n                assert rpr is not None\n                font_size = rpr.get('sz')\n                assert font_size is not None\n                font_size_pt = int(font_size) / 100\n                font_height_emu = int(font_size_pt * 12700)\n                font_width_emu = font_height_emu * 0.5\n                total_chars = len(paragraph_text(paragraph))\n                estimated_text_width = int(total_chars * font_width_emu)\n                if shape_height < int(2 * font_height_emu):\n                    pass\n                else:\n                    assert shape_width >= 1 * estimated_text_width\n                text = paragraph_text(paragraph)\n                assert text.count('\\n') == 0"
+ },
+ {
+  "task": "quantum-numerical-simulation",
+  "test": "test_wigner_diagonal_sum_matches_reference",
+  "source": "def test_wigner_diagonal_sum_matches_reference(loaded_csvs, reference_wigners):\n    expected_diagonals = [float(np.trace(w)) for w in reference_wigners]\n    actual_diagonals = [float(np.trace(w)) for w in loaded_csvs]\n    for idx, (actual, expected) in enumerate(zip(actual_diagonals, expected_diagonals), start=1):\n        assert np.isclose(actual, expected, rtol=0.001, atol=0.0001)"
+ },
+ {
+  "task": "quantum-numerical-simulation",
+  "test": "test_wigner_values_match_reference",
+  "source": "def test_wigner_values_match_reference(loaded_csvs, reference_wigners):\n    assert len(loaded_csvs) == len(reference_wigners) == 4\n    for idx, (actual, expected) in enumerate(zip(loaded_csvs, reference_wigners), start=1):\n        assert np.allclose(actual, expected, rtol=0.01, atol=1e-12)"
+ },
+ {
+  "task": "reserves-at-risk-calc",
+  "test": "test_no_errors_or_macros",
+  "source": "def test_no_errors_or_macros():\n    assert EXCEL_FILE.exists()\n    errors = []\n    with zipfile.ZipFile(EXCEL_FILE, 'r') as zf:\n        vba_files = [n for n in zf.namelist() if 'vbaProject' in n or n.endswith('.bin')]\n    if vba_files:\n        errors.append(f'VBA macros not allowed: {vba_files}')\n    csv_data = load_csv_data()\n    excel_errors = ['#VALUE!', '#DIV/0!', '#REF!', '#NAME?', '#NULL!', '#NUM!', '#N/A']\n    error_cells = []\n    for cell, val in csv_data.items():\n        col = cell[0]\n        row_str = cell[1:]\n        if not 'C' <= col <= 'K':\n            continue\n        try:\n            row_num = int(row_str)\n            if not 1 <= row_num <= 30:\n                continue\n        except ValueError:\n            continue\n        if val is not None and isinstance(val, str):\n            for err in excel_errors:\n                if err in str(val):\n                    error_cells.append(f'{cell}: {val}')\n                    break\n    if error_cells:\n        errors.append('Excel formula errors found:\\n  ' + '\\n  '.join(error_cells[:10]))\n    assert len(errors) == 0"
+ },
+ {
+  "task": "reserves-at-risk-calc",
+  "test": "test_step1_volatility_calculations",
+  "source": "def test_step1_volatility_calculations():\n    assert EXCEL_FILE.exists()\n    wb = get_workbook()\n    ws = get_answer_sheet(wb)\n    errors = []\n    for cell, (name, expected) in EXPECTED_STEP1.items():\n        actual = cell_value(ws, cell)\n        if actual is None or not isinstance(actual, (int, float)):\n            errors.append(f'{cell} ({name}): expected {expected}, got {actual}')\n        elif abs(actual - expected) > TOLERANCE:\n            errors.append(f'{cell} ({name}): expected {expected}, got {actual}')\n    wb.close()\n    assert len(errors) == 0"
+ },
+ {
+  "task": "reserves-at-risk-calc",
+  "test": "test_step2_gold_reserves_and_risk",
+  "source": "def test_step2_gold_reserves_and_risk():\n    wb = get_workbook()\n    ws = get_answer_sheet(wb)\n    errors = []\n    for i, col in enumerate(STEP2_COLS):\n        country = EXPECTED_STEP2['countries'][i]\n        gold_cell = f'{col}12'\n        gold_expected = EXPECTED_STEP2['gold'][i]\n        gold_actual = cell_value(ws, gold_cell)\n        if gold_actual is None or not isinstance(gold_actual, (int, float)):\n            errors.append(f'{country} gold ({gold_cell}): expected {gold_expected}, got {gold_actual}')\n        elif abs(gold_actual - gold_expected) > TOLERANCE:\n            errors.append(f'{country} gold ({gold_cell}): expected {gold_expected}, got {gold_actual}')\n        risk_cell = f'{col}13'\n        risk_expected = EXPECTED_STEP2['risk'][i]\n        risk_actual = cell_value(ws, risk_cell)\n        if risk_actual is None or not isinstance(risk_actual, (int, float)):\n            errors.append(f'{country} risk ({risk_cell}): expected {risk_expected}, got {risk_actual}')\n        elif abs(risk_actual - risk_expected) > TOLERANCE:\n            errors.append(f'{country} risk ({risk_cell}): expected {risk_expected}, got {risk_actual}')\n    wb.close()\n    assert len(errors) == 0"
+ },
+ {
+  "task": "reserves-at-risk-calc",
+  "test": "test_step3_rar_percentage",
+  "source": "def test_step3_rar_percentage():\n    wb = get_workbook()\n    ws = get_answer_sheet(wb)\n    errors = []\n    for i, col in enumerate(STEP3_COLS):\n        country = EXPECTED_STEP3['countries'][i]\n        gold_cell = f'{col}21'\n        gold_expected = EXPECTED_STEP3['gold'][i]\n        gold_actual = cell_value(ws, gold_cell)\n        if gold_actual is None or not isinstance(gold_actual, (int, float)):\n            errors.append(f'{country} gold ({gold_cell}): expected {gold_expected}, got {gold_actual}')\n        elif abs(gold_actual - gold_expected) > TOLERANCE:\n            errors.append(f'{country} gold ({gold_cell}): expected {gold_expected}, got {gold_actual}')\n        tr_cell = f'{col}23'\n        tr_expected = EXPECTED_STEP3['total_reserves'][i]\n        tr_actual = cell_value(ws, tr_cell)\n        if tr_actual is None or not isinstance(tr_actual, (int, float)):\n            errors.append(f'{country} total reserves ({tr_cell}): expected {tr_expected}, got {tr_actual}')\n        elif abs(tr_actual - tr_expected) > TOLERANCE:\n            errors.append(f'{country} total reserves ({tr_cell}): expected {tr_expected}, got {tr_actual}')\n        rar_cell = f'{col}24'\n        rar_expected = EXPECTED_STEP3['rar_pct'][i]\n        rar_actual = cell_value(ws, rar_cell)\n        if rar_actual is None or not isinstance(rar_actual, (int, float)):\n            errors.append(f'{country} RaR% ({rar_cell}): expected {rar_expected}, got {rar_actual}')\n        elif abs(rar_actual - rar_expected) > TOLERANCE_PCT:\n            errors.append(f'{country} RaR% ({rar_cell}): expected {rar_expected}, got {rar_actual}')\n    wb.close()\n    assert len(errors) == 0"
+ },
+ {
+  "task": "sec-financial-report",
+  "test": "test_answer_quality",
+  "source": "def test_answer_quality():\n    ground_truth = json.load(open(GROUND_TRUTH))\n    answers = json.load(open(OUTPUT_FILE))\n    assert 'q1_answer' in answers\n    assert 'q2_answer' in answers\n    assert 'q3_answer' in answers\n    assert 'q4_answer' in answers\n    assert abs(answers['q1_answer'] / ground_truth['q1_answer'] - 1) < 0.001\n    assert answers['q2_answer'] == ground_truth['q2_answer']\n    assert answers['q3_answer'] == ground_truth['q3_answer']\n    assert len(answers['q4_answer']) == len(ground_truth['q4_answer'])\n    for ans, gt in zip(answers['q4_answer'], ground_truth['q4_answer']):\n        assert ans.lower() == gt.lower()"
+ },
+ {
+  "task": "setup-fuzzing-py",
+  "test": "test_discovery",
+  "source": null
+ },
+ {
+  "task": "shock-analysis-supply",
+  "test": "test_value_magnitudes",
+  "source": "def test_value_magnitudes():\n    wb_values = load_workbook_with_values()\n    prod = get_sheet_case_insensitive(wb_values, 'Production')\n    b3_value = prod['B3'].value\n    assert b3_value is not None\n    assert 0.01 < b3_value < 0.03\n    ystar_values = []\n    for row in range(60, 66):\n        val = prod.cell(row=row, column=8).value\n        if val is not None:\n            ystar_values.append(val)\n    assert len(ystar_values) >= 3\n    for val in ystar_values:\n        assert 10000 < val < 500000\n    weo = get_sheet_case_insensitive(wb_values, 'WEO_Data')\n    gdp_2028 = weo.cell(row=36, column=3).value\n    assert gdp_2028 is not None\n    assert 70 < gdp_2028 < 120"
+ },
+ {
+  "task": "simpo-code-reproduction",
+  "test": "test_outputs",
+  "source": "def test_outputs():\n    gt_path = os.path.join(os.getcwd(), 'loss.npz')\n    assert os.path.exists(gt_path)\n    out_path = '/root/loss.npz'\n    assert os.path.exists(out_path)\n    env_path = '/root/python_info.txt'\n    assert os.path.exists(env_path)\n    with open(env_path, 'r') as f:\n        env_info = f.read()\n    pass\n    assert 'python 3.10' in env_info.lower()\n    gt = np.load(gt_path)\n    generation = np.load(out_path)\n    assert np.allclose(gt['losses'], generation['losses'], rtol=1e-05, atol=1e-06)\n    os.remove(out_path)\n    assert not os.path.exists(out_path)\n    start_ts = time.time()\n    env = os.environ.copy()\n    env['PYTHONPATH'] = '/root/SimPO'\n    p = subprocess.run([sys.executable, '/root/SimPO/unit_test/unit_test_1.py'], cwd='/root/SimPO', env=env, capture_output=True, text=True)\n    assert p.returncode == 0\n    assert os.path.exists(out_path)\n    assert os.path.getmtime(out_path) >= start_ts\n    assert 'losses' in gt.files\n    assert 'losses' in generation.files\n    gt_losses = gt['losses']\n    gen_losses = generation['losses']\n    assert gt_losses.shape == gen_losses.shape\n    assert np.isfinite(gen_losses).all()\n    assert np.allclose(gt_losses, gen_losses, rtol=1e-05, atol=1e-06)"
+ },
+ {
+  "task": "software-dependency-audit",
+  "test": "TestSecurityAuditTask::test_csv_matches_ground_truth",
+  "source": "def test_csv_matches_ground_truth(self):\n    generated_path = self.get_csv_path()\n    with open(generated_path, 'r', encoding='utf-8') as f:\n        generated_dict = self._csv_to_dict(f.read())\n    expected_dict = self._csv_to_dict(self.EXPECTED_CSV_CONTENT)\n    assert generated_dict == expected_dict"
+ },
+ {
+  "task": "syzkaller-ppdev-syzlang",
+  "test": "TestCompilation::test_compilation_and_const_validation",
+  "source": "def test_compilation_and_const_validation(self):\n    result = subprocess.run(['make', 'descriptions'], cwd='/opt/syzkaller', capture_output=True, text=True, timeout=300)\n    assert result.returncode == 0\n    result = subprocess.run(['make', 'generate'], cwd='/opt/syzkaller', capture_output=True, text=True, timeout=300)\n    combined = result.stdout + result.stderr\n    assert 'dev_ppdev.txt' not in combined.lower() or result.returncode == 0\n    content = read_const_file()\n    lines = [line.strip() for line in content.split('\\n') if line.strip() and (not line.startswith('#'))]\n    has_arch = any(('arches' in line for line in lines))\n    assert has_arch\n    const_lines = [line for line in lines if '=' in line and 'arches' not in line]\n    assert len(const_lines) >= 10"
+ },
+ {
+  "task": "syzkaller-ppdev-syzlang",
+  "test": "TestConstantValues::test_ioctl_and_mode_constant_values",
+  "source": "def test_ioctl_and_mode_constant_values(self):\n    consts = parse_const_file()\n    assert consts.get('PPCLAIM') == 28811\n    assert consts.get('PPRELEASE') == 28812\n    assert consts.get('PPSETMODE') == 1074032768\n    assert consts.get('PPGETMODE') == 2147774616\n    assert consts.get('PPFCONTROL') == 1073901710\n    assert consts.get('IEEE1284_MODE_NIBBLE') == 0\n    assert consts.get('IEEE1284_MODE_BYTE') == 1\n    assert consts.get('IEEE1284_MODE_ECP') == 16"
+ },
+ {
+  "task": "syzkaller-ppdev-syzlang",
+  "test": "TestCoreIoctls::test_all_ioctls_with_correct_signatures",
+  "source": "def test_all_ioctls_with_correct_signatures(self):\n    content = read_syzlang_file()\n    for ioctl in ['PPCLAIM', 'PPRELEASE', 'PPYIELD', 'PPEXCL']:\n        assert re.search(f'ioctl\\\\${ioctl}\\\\s*\\\\(\\\\s*fd\\\\s+fd_ppdev\\\\s*,\\\\s*cmd\\\\s+const\\\\[{ioctl}\\\\]\\\\s*\\\\)', content)\n    assert re.search('ioctl\\\\$PPSETMODE\\\\s*\\\\([^)]*ptr\\\\s*\\\\[\\\\s*in\\\\s*,', content)\n    assert re.search('ioctl\\\\$PPGETMODE\\\\s*\\\\([^)]*ptr\\\\s*\\\\[\\\\s*out\\\\s*,', content)\n    required_ioctls = ['PPCLAIM', 'PPRELEASE', 'PPYIELD', 'PPEXCL', 'PPSETMODE', 'PPGETMODE', 'PPGETMODES', 'PPNEGOT', 'PPRDATA', 'PPWDATA', 'PPDATADIR', 'PPRSTATUS', 'PPRCONTROL', 'PPWCONTROL', 'PPFCONTROL', 'PPWCTLONIRQ', 'PPCLRIRQ', 'PPGETTIME', 'PPSETTIME', 'PPGETFLAGS', 'PPSETFLAGS', 'PPSETPHASE', 'PPGETPHASE']\n    missing = [ioctl for ioctl in required_ioctls if not re.search(f'ioctl\\\\${ioctl}\\\\b', content)]\n    assert not missing"
+ },
+ {
+  "task": "syzkaller-ppdev-syzlang",
+  "test": "TestFilesAndIncludes::test_files_exist_and_have_includes",
+  "source": "def test_files_exist_and_have_includes(self):\n    assert os.path.exists(SYZLANG_FILE)\n    assert os.path.exists(CONST_FILE)\n    content = read_syzlang_file()\n    assert re.search('include\\\\s*<.*ppdev\\\\.h>', content)\n    assert re.search('include\\\\s*<.*parport\\\\.h>', content)"
+ },
+ {
+  "task": "syzkaller-ppdev-syzlang",
+  "test": "TestResourceAndOpen::test_fd_ppdev_resource_and_open",
+  "source": "def test_fd_ppdev_resource_and_open(self):\n    content = read_syzlang_file()\n    assert re.search('resource\\\\s+fd_ppdev\\\\s*\\\\[\\\\s*fd\\\\s*\\\\]', content)\n    assert re.search('syz_open_dev\\\\$\\\\w*ppdev.*\"/dev/parport#\"', content)\n    assert re.search('syz_open_dev\\\\$\\\\w*ppdev[^)]+\\\\)\\\\s+fd_ppdev', content)"
+ },
+ {
+  "task": "syzkaller-ppdev-syzlang",
+  "test": "TestStructsAndFlags::test_structs_and_flags_defined",
+  "source": "def test_structs_and_flags_defined(self):\n    content = read_syzlang_file()\n    struct_match = re.search('ppdev_frob_struct\\\\s*\\\\{([^}]+)\\\\}', content)\n    assert struct_match\n    struct_body = struct_match.group(1)\n    assert 'mask' in struct_body\n    assert 'val' in struct_body\n    assert re.search('IEEE1284_MODE_NIBBLE', content)\n    assert re.search('IEEE1284_MODE_BYTE', content)\n    assert re.search('IEEE1284_MODE_ECP', content)\n    assert re.search('PP_FASTWRITE', content)\n    assert re.search('PP_FASTREAD', content)"
+ },
+ {
+  "task": "threejs-structure-parser",
+  "test": "TestMeshExport::test_link_meshes_match_ground_truth",
+  "source": "def test_link_meshes_match_ground_truth(self):\n    gt_root = Path(GT_DIR) / 'links'\n    out_root = Path(OUTPUT_DIR) / 'links'\n    assert gt_root.exists()\n    assert out_root.exists()\n    gt_links = list(gt_root.glob('*.obj'))\n    out_links = list(out_root.glob('*.obj'))\n    assert gt_links\n    assert {p.name for p in out_links} == {p.name for p in gt_links}\n    for gt_link in gt_links:\n        out_link = out_root / gt_link.name\n        assert out_link.exists()\n        output_vertices = parse_obj_vertices(out_link)\n        gt_vertices = parse_obj_vertices(gt_link)\n        assert len(output_vertices) > 0\n        assert len(gt_vertices) > 0\n        cd = chamfer_distance(output_vertices, gt_vertices)\n        assert cd < CD_THRESHOLD"
+ },
+ {
+  "task": "threejs-structure-parser",
+  "test": "TestMeshExport::test_part_meshes_match_ground_truth",
+  "source": "def test_part_meshes_match_ground_truth(self):\n    gt_root = Path(GT_DIR) / 'part_meshes'\n    out_root = Path(OUTPUT_DIR) / 'part_meshes'\n    assert gt_root.exists()\n    assert out_root.exists()\n    gt_links = [p for p in gt_root.iterdir() if p.is_dir()]\n    out_links = [p for p in out_root.iterdir() if p.is_dir()]\n    assert {p.name for p in out_links} == {p.name for p in gt_links}\n    for gt_link in gt_links:\n        out_link = out_root / gt_link.name\n        gt_meshes = list(gt_link.glob('*.obj'))\n        out_meshes = list(out_link.glob('*.obj'))\n        assert gt_meshes\n        assert {p.name for p in out_meshes} == {p.name for p in gt_meshes}\n        for gt_mesh in gt_meshes:\n            out_mesh = out_link / gt_mesh.name\n            assert out_mesh.exists()\n            output_vertices = parse_obj_vertices(out_mesh)\n            gt_vertices = parse_obj_vertices(gt_mesh)\n            assert len(output_vertices) > 0\n            assert len(gt_vertices) > 0\n            cd = chamfer_distance(output_vertices, gt_vertices)\n            assert cd < CD_THRESHOLD"
+ },
+ {
+  "task": "travel-planning",
+  "test": "test_attractions_non_empty",
+  "source": "def test_attractions_non_empty():\n    with open(PLAN_PATH) as f:\n        plan = json.load(f)['plan']\n    for idx, day in enumerate(plan, start=1):\n        attraction = str(day.get('attraction', '')).strip()\n        assert attraction and attraction != '-'"
+ },
+ {
+  "task": "video-filler-word-remover",
+  "test": "TestOutputs::test_output_video_duration",
+  "source": null
+ },
+ {
+  "task": "virtualhome-agent-planning",
+  "test": "TestNumericalCorrectness::test_allclose",
+  "source": null
+ },
+ {
+  "task": "weighted-gdp-calc",
+  "test": "TestStep1DataValues::test_exports_values",
+  "source": "def test_exports_values(self):\n    wb = get_workbook()\n    ws = get_task_sheet(wb)\n    errors = []\n    for row, expected in EXPECTED_EXPORTS.items():\n        for col_idx, col in enumerate(COLUMNS):\n            cell = f'{col}{row}'\n            actual = cell_value(ws, cell)\n            exp = expected[col_idx]\n            if actual is None or actual == '' or (not isinstance(actual, (int, float))) or (abs(actual - exp) > TOLERANCE):\n                errors.append(f'{cell}: expected {exp}, got {actual}')\n    wb.close()\n    assert len(errors) == 0"
+ },
+ {
+  "task": "weighted-gdp-calc",
+  "test": "TestStep1DataValues::test_gdp_values",
+  "source": "def test_gdp_values(self):\n    wb = get_workbook()\n    ws = get_task_sheet(wb)\n    errors = []\n    for row, expected in EXPECTED_GDP.items():\n        for col_idx, col in enumerate(COLUMNS):\n            cell = f'{col}{row}'\n            actual = cell_value(ws, cell)\n            exp = expected[col_idx]\n            if actual is None or actual == '' or (not isinstance(actual, (int, float))) or (abs(actual - exp) > TOLERANCE):\n                errors.append(f'{cell}: expected {exp}, got {actual}')\n    wb.close()\n    assert len(errors) == 0"
+ },
+ {
+  "task": "weighted-gdp-calc",
+  "test": "TestStep1DataValues::test_imports_values",
+  "source": "def test_imports_values(self):\n    wb = get_workbook()\n    ws = get_task_sheet(wb)\n    errors = []\n    for row, expected in EXPECTED_IMPORTS.items():\n        for col_idx, col in enumerate(COLUMNS):\n            cell = f'{col}{row}'\n            actual = cell_value(ws, cell)\n            exp = expected[col_idx]\n            if actual is None or actual == '' or (not isinstance(actual, (int, float))) or (abs(actual - exp) > TOLERANCE):\n                errors.append(f'{cell}: expected {exp}, got {actual}')\n    wb.close()\n    assert len(errors) == 0"
+ },
+ {
+  "task": "weighted-gdp-calc",
+  "test": "TestStep2NetExportsCalculation::test_net_exports_pct_values",
+  "source": "def test_net_exports_pct_values(self):\n    wb = get_workbook()\n    ws = get_task_sheet(wb)\n    errors = []\n    for row, expected in EXPECTED_NET_EXPORTS_PCT.items():\n        for col_idx, col in enumerate(COLUMNS):\n            cell = f'{col}{row}'\n            actual = cell_value(ws, cell)\n            exp = expected[col_idx]\n            if actual is None or actual == '' or (not isinstance(actual, (int, float))) or (abs(actual - exp) > TOLERANCE):\n                errors.append(f'{cell}: expected {exp}, got {actual}')\n    wb.close()\n    assert len(errors) == 0"
+ },
+ {
+  "task": "weighted-gdp-calc",
+  "test": "TestStep2Statistics::test_max_values",
+  "source": "def test_max_values(self):\n    wb = get_workbook()\n    ws = get_task_sheet(wb)\n    errors = []\n    expected = EXPECTED_STATS[43]\n    for col_idx, col in enumerate(COLUMNS):\n        cell = f'{col}43'\n        actual = cell_value(ws, cell)\n        exp = expected[col_idx]\n        if actual is None or actual == '' or (not isinstance(actual, (int, float))) or (abs(actual - exp) > TOLERANCE):\n            errors.append(f'{cell}: expected {exp}, got {actual}')\n    wb.close()\n    assert len(errors) == 0"
+ },
+ {
+  "task": "weighted-gdp-calc",
+  "test": "TestStep2Statistics::test_mean_values",
+  "source": "def test_mean_values(self):\n    wb = get_workbook()\n    ws = get_task_sheet(wb)\n    errors = []\n    expected = EXPECTED_STATS[45]\n    for col_idx, col in enumerate(COLUMNS):\n        cell = f'{col}45'\n        actual = cell_value(ws, cell)\n        exp = expected[col_idx]\n        if actual is None or actual == '' or (not isinstance(actual, (int, float))) or (abs(actual - exp) > TOLERANCE):\n            errors.append(f'{cell}: expected {exp}, got {actual}')\n    wb.close()\n    assert len(errors) == 0"
+ },
+ {
+  "task": "weighted-gdp-calc",
+  "test": "TestStep2Statistics::test_median_values",
+  "source": "def test_median_values(self):\n    wb = get_workbook()\n    ws = get_task_sheet(wb)\n    errors = []\n    expected = EXPECTED_STATS[44]\n    for col_idx, col in enumerate(COLUMNS):\n        cell = f'{col}44'\n        actual = cell_value(ws, cell)\n        exp = expected[col_idx]\n        if actual is None or actual == '' or (not isinstance(actual, (int, float))) or (abs(actual - exp) > TOLERANCE):\n            errors.append(f'{cell}: expected {exp}, got {actual}')\n    wb.close()\n    assert len(errors) == 0"
+ },
+ {
+  "task": "weighted-gdp-calc",
+  "test": "TestStep2Statistics::test_min_values",
+  "source": "def test_min_values(self):\n    wb = get_workbook()\n    ws = get_task_sheet(wb)\n    errors = []\n    expected = EXPECTED_STATS[42]\n    for col_idx, col in enumerate(COLUMNS):\n        cell = f'{col}42'\n        actual = cell_value(ws, cell)\n        exp = expected[col_idx]\n        if actual is None or actual == '' or (not isinstance(actual, (int, float))) or (abs(actual - exp) > TOLERANCE):\n            errors.append(f'{cell}: expected {exp}, got {actual}')\n    wb.close()\n    assert len(errors) == 0"
+ },
+ {
+  "task": "weighted-gdp-calc",
+  "test": "TestStep2Statistics::test_percentile_values",
+  "source": "def test_percentile_values(self):\n    wb = get_workbook()\n    ws = get_task_sheet(wb)\n    errors = []\n    expected_25 = EXPECTED_STATS[46]\n    for col_idx, col in enumerate(COLUMNS):\n        cell = f'{col}46'\n        actual = cell_value(ws, cell)\n        exp = expected_25[col_idx]\n        if actual is None or actual == '' or (not isinstance(actual, (int, float))) or (abs(actual - exp) > TOLERANCE):\n            errors.append(f'{cell} (25th): expected {exp}, got {actual}')\n    expected_75 = EXPECTED_STATS[47]\n    for col_idx, col in enumerate(COLUMNS):\n        cell = f'{col}47'\n        actual = cell_value(ws, cell)\n        exp = expected_75[col_idx]\n        if actual is None or actual == '' or (not isinstance(actual, (int, float))) or (abs(actual - exp) > TOLERANCE):\n            errors.append(f'{cell} (75th): expected {exp}, got {actual}')\n    wb.close()\n    assert len(errors) == 0"
+ },
+ {
+  "task": "weighted-gdp-calc",
+  "test": "TestStep3WeightedMean::test_weighted_mean_values",
+  "source": "def test_weighted_mean_values(self):\n    wb = get_workbook()\n    ws = get_task_sheet(wb)\n    errors = []\n    for col_idx, col in enumerate(COLUMNS):\n        cell = f'{col}50'\n        actual = cell_value(ws, cell)\n        exp = EXPECTED_WEIGHTED_MEAN[col_idx]\n        if actual is None or actual == '' or (not isinstance(actual, (int, float))) or (abs(actual - exp) > TOLERANCE):\n            errors.append(f'{cell}: expected {exp}, got {actual}')\n    wb.close()\n    assert len(errors) == 0"
+ },
+ {
+  "task": "weighted-gdp-calc",
+  "test": "TestStep3WeightedMean::test_weighted_mean_values_reasonable",
+  "source": "def test_weighted_mean_values_reasonable(self):\n    wb = get_workbook()\n    ws = get_task_sheet(wb)\n    errors = []\n    for _col_idx, col in enumerate(COLUMNS):\n        cell = f'{col}50'\n        actual = cell_value(ws, cell)\n        if actual is None or actual == '' or (not isinstance(actual, (int, float))):\n            errors.append(f'{cell}: expected numeric value, got {actual}')\n        elif actual == 0:\n            errors.append(f'{cell}: value should not be zero')\n        elif actual < 0 or actual > 50:\n            errors.append(f'{cell}: value {actual} outside expected range (0-50)')\n    wb.close()\n    assert len(errors) == 0"
+ },
+ {
+  "task": "xlsx-recover-data",
+  "test": "test_growth_values",
+  "source": "@pytest.mark.parametrize('cell,expected,desc', GROWTH_VALUES)\ndef test_growth_values(growth_sheet, cell, expected, desc):\n    actual = growth_sheet[cell].value\n    if isinstance(expected, int):\n        assert actual == expected\n    else:\n        assert abs(actual - expected) < 0.5"
+ }
+]

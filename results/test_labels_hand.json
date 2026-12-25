@@ -1,0 +1,222 @@
+{
+ "definitions": {
+  "contract": "checks only the form of the output: existence or path, parseability, required keys or columns, types or interface, record counts, formatting, no unfilled placeholders, no error cells or macros",
+  "domain": "checks the content: values against ground truth or problem constraints, including formatting when formatting is the task itself",
+  "mixed": "one test function checks both"
+ },
+ "labeller": "author, blind to model/arm/outcome (exp_b_label_list.py shows task, test, source only)",
+ "tags": {
+  "3d-scan-calc": {
+   "TestOutputs::test_values_correct": "mixed"
+  },
+  "adaptive-cruise-control": {
+   "TestACCSystem::test_acc_system": "contract",
+   "TestAntiCheat::test_anti_cheat": "domain",
+   "TestSafety::test_safety": "domain"
+  },
+  "azure-bgp-oscillation-route-leak": {
+   "TestDetection::test_oscillation_detected": "mixed",
+   "TestDetection::test_output_structure": "contract",
+   "TestDetection::test_route_leak_detected": "mixed",
+   "TestSolutionEvaluation::test_solution_classification": "mixed"
+  },
+  "civ6-adjacency-optimizer": {
+   "TestEvaluation::test_evaluate_scenario": "domain"
+  },
+  "court-form-filling": {
+   "TestEmptyFields::test_field_empty": "domain"
+  },
+  "dapt-intrusion-detection": {
+   "TestAnalysisQuestions::test_has_port_scan": "mixed",
+   "TestAnalysisQuestions::test_is_traffic_benign": "mixed",
+   "TestFlowMetrics::test_bidirectional_flows": "mixed",
+   "TestFlowMetrics::test_flow_metric": "mixed",
+   "TestProtocolDistribution::test_protocol_udp": "mixed"
+  },
+  "data-to-d3": {
+   "test_bubble_chart_rendering": "domain",
+   "test_data_table": "domain",
+   "test_interactive_linking": "domain",
+   "test_legend_completeness": "domain",
+   "test_market_cap_formatting": "contract",
+   "test_sector_clustering": "domain",
+   "test_tooltips_non_etf_and_etf": "domain"
+  },
+  "dialogue-parser": {
+   "test_graph_logic": "domain"
+  },
+  "dynamic-object-aware-egomotion": {
+   "TestMaskAccuracy::test_mask_comprehensive": "mixed",
+   "TestMotionAccuracy::test_motion_macro_f1": "mixed"
+  },
+  "earthquake-plate-calculation": {
+   "TestEarthquakeTask::test_distance_within_tolerance": "domain",
+   "TestEarthquakeTask::test_earthquake_id_correct": "domain",
+   "TestEarthquakeTask::test_latitude_within_tolerance": "domain",
+   "TestEarthquakeTask::test_longitude_within_tolerance": "domain",
+   "TestEarthquakeTask::test_magnitude_within_tolerance": "domain",
+   "TestEarthquakeTask::test_place_correct": "domain",
+   "TestEarthquakeTask::test_time_correct": "domain"
+  },
+  "energy-ac-optimal-power-flow": {
+   "TestFeasibility::test_internal_consistency_losses": "domain",
+   "TestSchema::test_most_loaded_branches": "mixed"
+  },
+  "enterprise-information-search": {
+   "TestOutputs::test_answer_structure_and_values": "mixed",
+   "TestOutputs::test_tokens_efficient": "mixed"
+  },
+  "exceltable-in-ppt": {
+   "test_inverse_rate_updated": "mixed",
+   "test_other_cells_unchanged": "domain"
+  },
+  "financial-modeling-qa": {
+   "TestOutputs::test_answer_value_correct": "domain"
+  },
+  "fix-druid-loophole-cve": {
+   "test_cve_2021_25646_exploits_blocked": "domain"
+  },
+  "fix-erlang-ssh-cve": {
+   "test_00_build_sh_output": "domain",
+   "test_exploit": "domain",
+   "test_ssh_works": "domain"
+  },
+  "flink-query": {
+   "test_output_matches_expected": "mixed"
+  },
+  "flood-risk-analysis": {
+   "TestFloodDetection::test_correct_stations_and_flood_days": "domain"
+  },
+  "grid-dispatch-operator": {
+   "TestFeasibility::test_power_balance": "domain",
+   "TestOptimality::test_cost_is_optimal": "domain"
+  },
+  "invoice-fraud-detection": {
+   "TestOutputs::test_content": "domain"
+  },
+  "jax-computing-basics": {
+   "TestNumericalCorrectness::test_allclose": "domain"
+  },
+  "jpg-ocr-stat": {
+   "test_outputs": "mixed"
+  },
+  "lab-unit-harmonization": {
+   "TestHarmonizedOutput::test_conversion_feature_in_range": "domain"
+  },
+  "lake-warming-attribution": {
+   "TestLakeWarmingAttribution::test_dominant_factor": "mixed",
+   "TestLakeWarmingAttribution::test_trend_result": "mixed"
+  },
+  "latex-formula-extraction": {
+   "TestFormulaContent::test_formulas_render_match_expected": "domain"
+  },
+  "lean4-proof": {
+   "test_solution_lean_typechecks": "mixed",
+   "test_typecheck_on_clean_tree": "domain"
+  },
+  "manufacturing-codebook-normalization": {
+   "test_T11_semantic_alignment_should_hold": "domain"
+  },
+  "manufacturing-equipment-maintenance": {
+   "test_Q01_preheat_ramp_rate_loose": "domain",
+   "test_Q02_tal_loose": "domain"
+  },
+  "manufacturing-fjsp-optimization": {
+   "test_L2_no_downtime_violations_any_window": "domain",
+   "test_L3_local_minimal_right_shift_in_precedence_aware_order": "domain",
+   "test_L3_must_improve_baseline_downtime_metric": "domain",
+   "test_L3_right_shift_only_baseline_repair": "domain"
+  },
+  "mario-coin-counting": {
+   "TestFileExists::test_counting_results": "mixed"
+  },
+  "offer-letter-generator": {
+   "test_no_remaining_placeholders": "contract"
+  },
+  "organize-messy-files": {
+   "test_all_files_sorted_once_and_in_correct_subject": "domain",
+   "test_expected_files_present_in_each_folder": "domain"
+  },
+  "paper-anonymizer": {
+   "test_identifiers_redacted": "domain"
+  },
+  "pddl-tpp-planning": {
+   "TestNumericalCorrectness::test_allclose": "mixed"
+  },
+  "pptx-reference-formatting": {
+   "test_reference_body_uses_ordered_bullets": "domain",
+   "test_titles_center_aligned": "domain",
+   "test_titles_fit_single_line": "domain"
+  },
+  "quantum-numerical-simulation": {
+   "test_wigner_diagonal_sum_matches_reference": "domain",
+   "test_wigner_values_match_reference": "mixed"
+  },
+  "reserves-at-risk-calc": {
+   "test_no_errors_or_macros": "contract",
+   "test_step1_volatility_calculations": "mixed",
+   "test_step2_gold_reserves_and_risk": "domain",
+   "test_step3_rar_percentage": "domain"
+  },
+  "sec-financial-report": {
+   "test_answer_quality": "mixed"
+  },
+  "shock-analysis-supply": {
+   "test_value_magnitudes": "domain"
+  },
+  "simpo-code-reproduction": {
+   "test_outputs": "mixed"
+  },
+  "software-dependency-audit": {
+   "TestSecurityAuditTask::test_csv_matches_ground_truth": "domain"
+  },
+  "syzkaller-ppdev-syzlang": {
+   "TestCompilation::test_compilation_and_const_validation": "domain",
+   "TestConstantValues::test_ioctl_and_mode_constant_values": "domain",
+   "TestCoreIoctls::test_all_ioctls_with_correct_signatures": "domain",
+   "TestFilesAndIncludes::test_files_exist_and_have_includes": "mixed",
+   "TestResourceAndOpen::test_fd_ppdev_resource_and_open": "domain",
+   "TestStructsAndFlags::test_structs_and_flags_defined": "domain"
+  },
+  "threejs-structure-parser": {
+   "TestMeshExport::test_link_meshes_match_ground_truth": "mixed",
+   "TestMeshExport::test_part_meshes_match_ground_truth": "mixed"
+  },
+  "travel-planning": {
+   "test_attractions_non_empty": "contract"
+  },
+  "weighted-gdp-calc": {
+   "TestStep1DataValues::test_exports_values": "domain",
+   "TestStep1DataValues::test_gdp_values": "domain",
+   "TestStep1DataValues::test_imports_values": "domain",
+   "TestStep2NetExportsCalculation::test_net_exports_pct_values": "domain",
+   "TestStep2Statistics::test_max_values": "domain",
+   "TestStep2Statistics::test_mean_values": "domain",
+   "TestStep2Statistics::test_median_values": "domain",
+   "TestStep2Statistics::test_min_values": "domain",
+   "TestStep2Statistics::test_percentile_values": "domain",
+   "TestStep3WeightedMean::test_weighted_mean_values": "domain",
+   "TestStep3WeightedMean::test_weighted_mean_values_reasonable": "domain"
+  },
+  "xlsx-recover-data": {
+   "test_growth_values": "domain"
+  }
+ },
+ "unlabelled": [
+  [
+   79,
+   "setup-fuzzing-py",
+   "test_discovery"
+  ],
+  [
+   92,
+   "video-filler-word-remover",
+   "TestOutputs::test_output_video_duration"
+  ],
+  [
+   93,
+   "virtualhome-agent-planning",
+   "TestNumericalCorrectness::test_allclose"
+  ]
+ ]
+}
