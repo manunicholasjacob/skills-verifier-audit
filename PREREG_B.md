@@ -42,3 +42,12 @@ behind the paper's headline.
 
 ## Analysis script
 `scripts/exp_b_ctrf.py` (tested on a two-trial synthetic fixture only).
+
+## Amendment 1 (25 Dec 2026, before any trial data is downloaded or read)
+The hand check (`results/test_tags_handcheck.md`) found the automatic tags invalid at test level (contract
+tag agrees in 5 of 15). Primary analysis therefore uses hand labels: every test function that appears as
+failing in at least one trial is labelled contract, domain or mixed from the v1.1 verifier source alone,
+with the trial's model, arm and outcome hidden from the labeller (the labelling script shows only task,
+test name and source). Labels are saved to `results/test_labels_hand.json` and committed before
+`exp_b_ctrf.py` is run on them. The automatic tags are reported as a secondary analysis only. Outcomes,
+bootstrap and verdict rules are unchanged.
