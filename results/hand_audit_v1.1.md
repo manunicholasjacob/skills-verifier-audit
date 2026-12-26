@@ -20,11 +20,11 @@ drawn with `random.seed(7); random.sample(flagged, 10)` over the task names in
 
 Result: 9 of 10 are true output-path assertions; 1 false positive.
 
-# Reward type: the six verifiers that are not all-or-nothing
+# Reward type: the seven verifiers that are not all-or-nothing
 
 Primary classifier (`coverage_analysis.py`, keyword rules on test.sh) and the
 independent classifier (`robustness.py`, every value written to reward.txt,
-and whether test_outputs.py writes reward.txt itself) agree on 86 of 86.
+and whether any Python file in the verifier writes reward.txt) agree on 86 of 86.
 
 | task | how reward.txt is written |
 |---|---|
@@ -34,10 +34,12 @@ and whether test_outputs.py writes reward.txt itself) agree on 86 of 86.
 | dialogue-parser | fraction of tests passed |
 | drone-planning-control | n_success / n_total written by a test |
 | lab-unit-harmonization | fraction of tests passed |
+| tictoc-unnecessary-abort-detection | graded policy-ladder score from score_outputs.py, called by test.sh after pytest passes |
 
 The 87th task, setup-fuzzing-py, has no test_outputs.py (its verifier is
 test_lib.py + test_setup.py) and writes a PERCENTAGE to reward.txt, so it is
-partial credit as well. Over all 87 tasks: 80 all-or-nothing, 7 not.
+partial credit as well. Over all 87 tasks: 79 all-or-nothing, 8 not (corrected 25 Dec 2026; the first
+version of this note missed the tictoc helper script).
 
 # Round 1 (25 Dec 2026)
 

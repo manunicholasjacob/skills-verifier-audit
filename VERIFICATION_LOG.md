@@ -87,3 +87,17 @@ their precision check): flips 5/31.
 
 A broken cross-reference ("Section~" + carriage return from an earlier regex replacement) in the discussion was found
 and fixed this round; the previous PDF showed "Section ef{...}" text there.
+
+## Round 3 (25 Dec 2026)
+
+| Number | Pass 1 | Pass 2 |
+|---|---|---|
+| 80/86 match a path or key/column pattern (headline, pattern count) | assertion_classes_v2.py | verify_numbers.py re-tally |
+| 73/86 after reading all 31 single-class verifiers (table only) | classes_v2_single_hit_check.json: 7 removed (adds fix-erlang-ssh-cve, exploit marker; flink-query, verifier-written file) | make_numbers.py asserts the pattern count before subtracting; matching lines of all 22 path-only verifiers re-read (Claude) |
+| 0/31 flips on a missing path, key or column name | exp_b_missing_name.py over the fired statements | separate scan of raw ctrf.json, failing lines only ('>' and 'E'): 0 flips; 10 failed trials overall (8 path, all documented faults; 2 name, azure-bgp Sonnet) |
+| at least 15/104 documented-fault matches | exp_b_trace.py | exp_b_trace_verify.py (no shared code) |
+| 6/31 form or NaN; groups 2 task / 1 supplied / 3 neither | exp_b_trace.py + exp_b_trace_stated.json | simpo: environment.yml l.39 and README l.162 at dd648c3; energy-ac: no number in task or any skill; v1.1 verifiers still enforce all three (grep) |
+| at least 10/24 content flips with rule absent from the task (2 inferred) | exp_b_flip_evidence.json, read from dd648c3 files | lab-unit: ckd_lab_features.md l.129 to 130 and test_outputs.py l.241; sec-financial: one_fund_analysis.py l.6 to 32 (missing commas); flood and earthquake: instruction text plus Zhang and Long Sec. III-A; software-dependency: expected CSV l.18 to 22 and truncated trace (inferred) |
+| 38 cells with reward but no CTRF; 33 flips by reward | review count | recomputed in round 2 flow check (cells 328, reward 251, ctrf 213) |
+| Related-work figures 18/75, 24/125, 16 of 28 | arXiv HTML full text (WebFetch) | table captions quoted in the same fetch |
+| PR #733 merged 25 Apr 2026; PR #764 merged 1 May 2026 UTC | gh pr view | file lists name syzkaller and organize-messy-files |

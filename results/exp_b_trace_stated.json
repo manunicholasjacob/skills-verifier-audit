@@ -1,17 +1,53 @@
 {
- "note": "For the six fail-to-pass flips whose fired assertions are all form or NaN-value checks: is the requirement stated in task.md as the trials ran it (SkillsBench commit dd648c3, 21 Apr 2026)? Quoted evidence; read from the instruction text.",
+ "note": "For the six fail-to-pass flips whose fired assertions are all form or NaN-value checks: is the requirement stated in task.md as the trials ran it (SkillsBench commit dd648c3, 21 Apr 2026)? Quoted evidence; read from the instruction text. Groups: task = stated in the instruction; supplied_file = only in a file shipped with the task; neither.",
  "rows": [
-  {"task": "offer-letter-generator", "model": "sonnet46", "fired": "Unreplaced placeholders: ['{{DOC_ID}}', '{{COMPANY_NAME}}']", "stated": true,
-   "evidence": "instruction.md l.5: 'Your task is to fill in the placeholders in the template and save the result to /root/offer_letter_filled.docx.'"},
-  {"task": "travel-planning", "model": "opus47", "fired": "Day 1 attraction should not be empty or '-'", "stated": true,
-   "evidence": "instruction.md l.20 to 21: '-' is allowed only for breakfast, lunch, dinner; 'attraction: string; list multiple attractions separated by ;'"},
-  {"task": "energy-ac-optimal-power-flow", "model": "sonnet46", "fired": "Expected 10 most loaded branches, got 20", "stated": false,
-   "evidence": "instruction.md gives the most_loaded_branches field and an example entry but no count; '10' does not appear"},
-  {"task": "simpo-code-reproduction", "model": "sonnet46", "fired": "Environment info does not contain 'python 3.10'", "stated": false,
-   "evidence": "instruction.md l.8 asks to log 'python -VV' to /root/python_info.txt; no Python version is required"},
-  {"task": "exceltable-in-ppt", "model": "opus47", "fired": "Expected: 0.142, Got: nan", "stated": false,
-   "evidence": "instruction.md l.6: 'keep formula cells as they are'; nothing asks for recalculated cached values, which the verifier reads with pandas"},
-  {"task": "exceltable-in-ppt", "model": "sonnet46", "fired": "Expected: 0.142, Got: nan", "stated": false,
-   "evidence": "as above"}
+  {
+   "task": "offer-letter-generator",
+   "model": "sonnet46",
+   "fired": "Unreplaced placeholders: ['{{DOC_ID}}', '{{COMPANY_NAME}}']",
+   "stated": true,
+   "evidence": "instruction.md l.5: 'Your task is to fill in the placeholders in the template and save the result to /root/offer_letter_filled.docx.'; the skill also teaches how to find placeholders split across runs",
+   "where": "task"
+  },
+  {
+   "task": "travel-planning",
+   "model": "opus47",
+   "fired": "Day 1 attraction should not be empty or '-'",
+   "stated": true,
+   "evidence": "instruction.md l.20 to 21: '-' is allowed only for breakfast, lunch, dinner; 'attraction: string; list multiple attractions separated by ;'",
+   "where": "task"
+  },
+  {
+   "task": "energy-ac-optimal-power-flow",
+   "model": "sonnet46",
+   "fired": "Expected 10 most loaded branches, got 20",
+   "stated": false,
+   "evidence": "instruction.md gives the most_loaded_branches field and an example entry but no count; '10' does not appear; no skill file mentions the number either",
+   "where": "neither"
+  },
+  {
+   "task": "simpo-code-reproduction",
+   "model": "sonnet46",
+   "fired": "Environment info does not contain 'python 3.10'",
+   "stated": false,
+   "evidence": "instruction.md l.8 asks to log 'python -VV' to /root/python_info.txt; no Python version is required; but environment/SimPO/environment.yml l.39 pins python=3.10.14 and environment/SimPO/README.md l.162 creates python=3.10",
+   "where": "supplied_file"
+  },
+  {
+   "task": "exceltable-in-ppt",
+   "model": "opus47",
+   "fired": "Expected: 0.142, Got: nan",
+   "stated": false,
+   "evidence": "instruction.md l.6: 'keep formula cells as they are'; nothing asks for recalculated cached values, which the verifier reads with pandas (cached-value cause inferred from the trace and the verifier, not checked on an output file; the xlsx skill calls recalculation mandatory)",
+   "where": "neither"
+  },
+  {
+   "task": "exceltable-in-ppt",
+   "model": "sonnet46",
+   "fired": "Expected: 0.142, Got: nan",
+   "stated": false,
+   "evidence": "as above (cached-value cause inferred from the trace and the verifier, not checked on an output file; the xlsx skill calls recalculation mandatory)",
+   "where": "neither"
+  }
  ]
 }

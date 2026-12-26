@@ -137,11 +137,6 @@ def main(res, label, out):
     m["undeclWrap"] = ub["mut_wrapper"]["caught"]
     m["renameK"] = mut["by_mutation"]["mut_rename_column"]["caught"]
     m["renameN"] = mut["by_mutation"]["mut_rename_column"]["applied"]
-    # failure-taxonomy bound from SkillsBench v4 Table 11 and the headline pass rates
-    nv0, nv1 = 66.1 * (1 - 0.903), 49.5 * (1 - 0.878)
-    m["boundNoSkill"] = f"{nv0:.1f}"
-    m["boundSkill"] = f"{nv1:.1f}"
-    m["boundDiff"] = f"{nv0 - nv1:.1f}"
 
     eb_path = os.path.join(res, "exp_b_hand.json")
     if os.path.exists(eb_path):
@@ -187,8 +182,22 @@ def main(res, label, out):
         m["tbFormWLo"], m["tbFormWHi"] = pct(f["wilson95"][0]), pct(f["wilson95"][1])
         m["tbFormBLo"], m["tbFormBHi"] = pct(f["cluster_boot95"][0]), pct(f["cluster_boot95"][1])
         m["tbFormTasks"] = f["n_tasks"]
-        m["tbStated"] = sum(r["stated"] for r in st)
-        m["tbUnstated"] = sum(not r["stated"] for r in st)
+        m["tbStated"] = sum(r["where"] == "task" for r in st)
+        m["tbSupplied"] = sum(r["where"] == "supplied_file" for r in st)
+        m["tbUnstated"] = sum(r["where"] == "neither" for r in st)
+        mn = json.load(open(os.path.join(res, "exp_b_missing_name.json")))
+        m["tbMissFlips"] = mn["flips_path"] + mn["flips_name"]
+        m["tbMissPath"] = len(mn["path"])
+        m["tbMissName"] = len(mn["name"])
+        lo, hi = wilson_ci(0, tr["flips"])
+        m["tbMissHi"] = pct(hi)
+        ev = json.load(open(os.path.join(res, "exp_b_flip_evidence.json")))["rows"]
+        content = [r for r in ev if r[2] == "content"]
+        m["tbContentAbsent"] = sum(r[4] in ("skill only", "verifier only (inferred)") for r in content)
+        m["tbContentInferred"] = sum(r[4] == "verifier only (inferred)" for r in content)
+        m["tbContentPartly"] = sum("partly" in r[4] for r in content)
+        m["tbContentTask"] = sum(r[4] == "task" for r in content)
+        m["tbContentNA"] = sum(r[4] == "not assessed" for r in content)
         m["tbReverse"] = tr["reverse_pairs"]
         m["tbReverseContent"] = tr["reverse_by_kind"]["content"]
         x = tr["flips_excl_bug"]

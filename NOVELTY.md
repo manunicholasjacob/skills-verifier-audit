@@ -19,8 +19,8 @@ five queries and was not reachable; Google Scholar was not queried directly (no 
 ## What is genuinely new
 
 1. First measurement of the mechanical surface of the SkillsBench verifiers: 79 of 86 all-or-nothing (corrected 25 Dec
-   from 80), and 75 of 86 whose test code checks an output path or key/column name (80 by pattern; 5 single-hit false
-   positives removed after reading), with Wilson intervals, an independent classifier and leave-one-out checks.
+   from 80), and 80 of 86 whose test code matches an output-path or key/column pattern (73 after reading the 31
+   single-class verifiers), with Wilson intervals, an independent classifier and leave-one-out checks.
 2. For the 45 verifiers that write output paths as literal strings, the task text names every checked file in 44
    (plain text search; the in-sample deriver finds 38).
 3. Version-pinned and digest-verified across v1.0, v1.1 and main, so results attach to the public release.
@@ -50,7 +50,7 @@ and tag tests as contract or domain.
   enforce and how many of the files they check are named in the task instructions". The distinctive angle stated in
   the paper: stated-contract compliance lift (this paper) vs undeclared-contract disclosure lift (Zhang and Long).
 
-## Round 2 update (25 Dec 2026)
+## Round 2 update (26 Dec 2026)
 
 - **Li et al. (NeurIPS 2026 workshop) corrected.** Per the full abstract on neurips.cc/virtual/2026/172973, their outcome
   mutations and assertion mapping qualify verifiers for tasks they synthesize; SkillsBench v1.1 is used only to evaluate the
@@ -64,3 +64,10 @@ and tag tests as contract or domain.
 - **New, mechanically re-derivable result:** the trace-level classification of the 31 fail-to-pass pairs (6 form or NaN, 4
   of them on unstated requirements) and the 15 of 104 failed trials matching faults documented in benchflow issue #192 and
   SkillsBench PRs #808 and #846. No prior SkillsBench analysis found reports these.
+
+## Round 3 update (25 Dec 2026)
+
+Headline rests on rule-based counts: 79/86 all-or-nothing, 80/86 pattern matches, 0/31 fail-to-pass pairs on a missing
+file or field name, at least 15/104 documented-fault matches. New and checkable: the 31-pair evidence table, including
+the dapt-intrusion-detection verifier that contradicts its own task text, and at least 10 content flips decided by rules
+found only in a skill or the verifier. Not new: undeclared grader requirements as a mechanism (Zhang and Long).

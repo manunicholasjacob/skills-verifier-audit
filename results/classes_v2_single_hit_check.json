@@ -1,13 +1,21 @@
 {
- "note": "Verifiers that enter the path-or-schema count through a single class, read from the cleaned test code by a large language model (Claude) to decide whether the matching line checks an output's form. The nine schema-only verifiers were all read; among path-only verifiers, only debug-trl-grpo (already known from the precision sample) was read.",
+ "note": "Verifiers that enter the path-or-schema count through a single class: all 9 schema-only and all 22 path-only verifiers, with every matching line read in its test function by a large language model (Claude). Verifiers matching both classes were not read in full, and the patterns miss at least one real path check (seismic-phase-picking).",
  "pattern_count": 80,
  "not_output_checks": {
   "debug-trl-grpo": "path class only: asserts that library source files still exist (environment integrity)",
   "python-scala-translation": "schema class only: results.get('passed') reads an internal results dict",
   "organize-messy-files": "schema class only: keys() of the verifier's own expected-paper dict",
   "react-performance-debugging": "schema class only: substring checks on rendered page text",
-  "sales-pivot-analysis": "schema class only: iterates sheet names and collects content values"
+  "sales-pivot-analysis": "schema class only: iterates sheet names and collects content values",
+  "fix-erlang-ssh-cve": "path class only: asserts that an exploit marker (/tmp/success) is absent",
+  "flink-query": "path class only: /app/workspace/out.txt is written by the job the verifier runs; the agent's Java source is checked only with an if, not asserted"
  },
- "output_schema_checks_kept": ["dapt-intrusion-detection", "hvac-control", "powerlifting-coef-calc", "r2r-mpc-control", "radar-vital-signs"],
- "checked_count": 75
+ "output_schema_checks_kept": [
+  "dapt-intrusion-detection",
+  "hvac-control",
+  "powerlifting-coef-calc",
+  "r2r-mpc-control",
+  "radar-vital-signs"
+ ],
+ "checked_count": 73
 }

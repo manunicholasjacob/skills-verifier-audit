@@ -128,8 +128,6 @@ def main(snap, res, label):
     check("path or schema (clean code)", ps, macros["cleanPathSchema"])
     check("verifiers with <=1 test", sum(t["n_tests"] <= 1 for t in v2["per_task"]), macros["leOneTest"])
     check("non-binary of 87", 87 - nbin, macros["nNonBinaryAll"])
-    check("bound no-skill pp", f"{66.1 * 0.097:.1f}", macros["boundNoSkill"])
-    check("bound skill pp", f"{49.5 * 0.122:.1f}", macros["boundSkill"])
 
     for stem in ("aon", "mech", "recFull", "recall", "mutAll", "mutDecl", "mutUndecl", "mutContent",
                  "clsPath", "clsSchema", "clsNumfmt", "clsComplete", "misread", "recExact", "recBroad"):

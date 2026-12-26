@@ -1,7 +1,7 @@
 # SkillsBench verifier audit
 
 Audit scripts and results for the SkillsBench verifier audit manuscript
-(Manu Nicholas Jacob). Standard library Python only; no model calls and no
+(Manu Nicholas Jacob). Standard library Python only. The scripts make no model calls and run no
 containers. Network access is needed once, to fetch the benchmark's release tags if the
 clone lacks them.
 
@@ -42,10 +42,13 @@ precision checks.
 Every judgment in this repository that is not a fixed rule (the precision samples, the reading of
 single-hit verifiers, the per-test labels in `results/test_labels_hand.json`, and whether a task states a
 requirement in `results/exp_b_trace_stated.json`) was made by a large language model (Claude) reading the
-verifier source and task text. The file name `test_labels_hand.json` is historical. The trace-level
-analysis (`scripts/exp_b_trace.py`) uses fixed text rules and can be re-run on the trial records. A blind
-human labelling sheet for the 31 fail-to-pass pairs, with an agreement script, is kept outside this
-repository until it is filled in.
+verifier source and task text; each judgment was made once and no second reader checked it. The file
+name `test_labels_hand.json` is historical, and the commit message of 6ecb6c1 ("blind hand labels") is
+wrong in the same way: those labels were made by the model. The trace-level analysis
+(`scripts/exp_b_trace.py`) uses fixed text rules that were written after the 31 fail-to-pass pairs had
+been read; it can be re-run on the trial records, and `scripts/exp_b_trace_verify.py` repeats the count
+with separate code. The 31-pair evidence table is `results/exp_b_flip_evidence.json`, printed in the
+paper's appendix by `scripts/make_flip_table.py`.
 
 ## Experiment B (public trial records)
 
@@ -53,6 +56,7 @@ repository until it is filled in.
     python3 -I scripts/exp_b_fired.py DATA_DIR results/exp_b_fired.json
     python3 -I scripts/exp_b_trace.py DATA_DIR results/exp_b_fired.json results/test_labels_hand.json results/exp_b_trace.json
     python3 -I scripts/exp_b_trace_verify.py DATA_DIR
+    python3 -I scripts/exp_b_missing_name.py results/exp_b_trace.json
 
 DATA_DIR holds `verifier/ctrf.json`, `verifier/reward.txt`, `result.json` and `config.json` for every trial in
 the Hugging Face dataset `benchflow/skillsbench-trajectories-apr2026`, revision 841dfc7 (18 MB). The trial

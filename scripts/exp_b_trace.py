@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Experiment B, post hoc trace-level analysis (not part of the
 pre-registration). Classifies every failed trial by the assertion that
-actually fired, using fixed text rules on the stored pytest trace, so the
-result can be re-derived mechanically from the trial records.
+actually fired, using fixed text rules on the stored pytest trace. The rules
+were written after the traces of the 31 fail-to-pass pairs had been read, so
+they are fitted to those cases; the result can be re-derived from the trial
+records but is not an out-of-sample test.
 
 For each failing test the fired statement ('>' line) and error ('E' lines)
 are taken from exp_b_fired.json. Rules, applied in order:
