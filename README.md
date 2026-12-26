@@ -8,14 +8,15 @@ clone lacks them.
 ## What is audited
 
 SkillsBench v1.1 (git tag `v1.1`, commit
-`b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af`, released 14 June 2026, Apache-2.0),
+`b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af`, released 14 June 2026, tag moved to this commit on 16 June 2026, Apache-2.0),
 https://github.com/benchflow-ai/skillsbench . The extracted snapshot matches all
 87 per-task content digests pinned in the benchmark's own `registry.json`
 (`results/digests_v1.1.txt`). The same analysis is repeated on v1.0 (tag
 `v1.0`, commit `14f3396`, 87 of 87 digests match) and on `main` at `c4fd665`
 (9 Dec 2026, the latest commit on 23 Dec 2026). Every headline count is
 identical across the three (`results/compare_versions.txt`). This is expected: the
-verifiers are unchanged after v1.1, and v1.0 differs only in directory layout.
+verifiers are unchanged after v1.1. The v1.0 test files are the same apart from directory names, and a few
+of its shell scripts differ (a CTRF plugin version, a build-job limit, CTRF file names, comments).
 
 ## Scripts
 
@@ -41,10 +42,12 @@ precision checks.
 
 Every judgment in this repository that is not a fixed rule (the precision samples, the reading of
 single-hit verifiers, the per-test labels in `results/test_labels_hand.json`, and whether a task states a
-requirement in `results/exp_b_trace_stated.json`) was made by a large language model (Claude) reading the
+requirement in `results/exp_b_trace_stated.json`) was made by a large language model (Claude Opus 5.5, model identifier
+`claude-opus-5-5`, Anthropic, between 24 and 26 December 2026 UTC, as the session record shows) reading the
 verifier source and task text; each judgment was made once and no second reader checked it. The file
 name `test_labels_hand.json` is historical, and the commit message of 6ecb6c1 ("blind hand labels") is
-wrong in the same way: those labels were made by the model. The trace-level analysis
+wrong in the same way: those labels were made by the model. So is the line "Single rater (the author)" in
+the version of `results/test_tags_handcheck.md` in commit 5dd674a: the model did that check too. The trace-level analysis
 (`scripts/exp_b_trace.py`) uses fixed text rules that were written after the 31 fail-to-pass pairs had
 been read; it can be re-run on the trial records, and `scripts/exp_b_trace_verify.py` repeats the count
 with separate code. The 31-pair evidence table is `results/exp_b_flip_evidence.json`, printed in the
@@ -57,6 +60,7 @@ paper's appendix by `scripts/make_flip_table.py`.
     python3 -I scripts/exp_b_trace.py DATA_DIR results/exp_b_fired.json results/test_labels_hand.json results/exp_b_trace.json
     python3 -I scripts/exp_b_trace_verify.py DATA_DIR
     python3 -I scripts/exp_b_missing_name.py results/exp_b_trace.json
+    python3 -I scripts/exp_b_flow.py DATA_DIR
 
 DATA_DIR holds `verifier/ctrf.json`, `verifier/reward.txt`, `result.json` and `config.json` for every trial in
 the Hugging Face dataset `benchflow/skillsbench-trajectories-apr2026`, revision 841dfc7 (18 MB). The trial

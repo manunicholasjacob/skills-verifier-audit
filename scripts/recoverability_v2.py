@@ -12,6 +12,9 @@ substring baseline that involves no deriver at all:
     VERIFIER_WRITTEN with the line that writes them. Template files copied
     in by the Dockerfile and filled in place by the agent (powerlifting,
     dapt-intrusion-detection) stay in: the agent must produce them.
+  - files shipped in environment/ under the name the verifier reads are
+    dropped as inputs, also where the agent edits them in place. Those
+    are listed in EDITED_IN_PLACE and added back in a sensitivity count.
 
 For every task whose verifier names at least one output path it reports:
   verbatim  - every asserted full path appears in task.md
@@ -43,6 +46,16 @@ VERIFIER_WRITTEN = {
     },
 }
 
+# shipped files the task tells the agent to edit and the verifier then reads
+EDITED_IN_PLACE = {
+    "flink-query": "/app/workspace/src/main/java/clusterdata/query/LongestSessionPerJob.java",
+    "lean4-proof": "/app/workspace/solution.lean",
+    "protein-expression-analysis": "/root/protein_expression.xlsx",
+    "shock-analysis-demand": "/root/test_demand.xlsx",
+    "suricata-custom-exfil": "/root/local.rules",
+    "weighted-gdp-calc": "/root/gdp.xlsx",
+}
+
 COPY_RE = re.compile(r"^\s*(?:COPY|ADD)\s+(?:--\S+\s+)*(.+)$", re.M | re.I)
 
 
@@ -63,6 +76,7 @@ def docker_inputs(task_dir):
 def main(snap, res, label):
     tasks = os.path.join(snap, "tasks")
     rows = []
+    inplace = {}
     for name in sorted(os.listdir(tasks)):
         tp = os.path.join(tasks, name, "task.md")
         vp = os.path.join(tasks, name, "verifier", "test_outputs.py")
@@ -75,6 +89,10 @@ def main(snap, res, label):
         inputs = rec.environment_basenames(tdir)
         raw = {p.strip() for p in rec.verifier_paths(vtext)}
         asserted = {}
+        if name in EDITED_IN_PLACE:
+            p = EDITED_IN_PLACE[name]
+            assert p in raw, (name, p)
+            inplace[name] = {"file": p, "verbatim": p.lower() in tlow, "basename": os.path.basename(p).lower() in tlow}
         for p in sorted(raw):
             if os.path.basename(p).lower() in inputs or p.lower() in inputs:
                 continue
@@ -98,6 +116,14 @@ def main(snap, res, label):
     for k in ("verbatim", "basename", "deriver"):
         out[f"tasks_all_{k}"] = sum(all(p[k] for p in r["paths"]) for r in rows)
         out[f"paths_{k}"] = sum(p[k] for r in rows for p in r["paths"])
+    named = {r["task"]: all(p["basename"] for p in r["paths"]) for r in rows}
+    for t, d in inplace.items():
+        named[t] = named.get(t, True) and d["basename"]
+    out["with_files_edited_in_place"] = {
+        "tasks": len(named), "tasks_all_basename": sum(named.values()),
+        "paths": out["paths"] + len(inplace),
+        "paths_basename": out["paths_basename"] + sum(d["basename"] for d in inplace.values()),
+        "files": inplace}
     out["basename_misses"] = [(r["task"], p["alternatives"]) for r in rows for p in r["paths"] if not p["basename"]]
     out["deriver_misses"] = [(r["task"], p["alternatives"]) for r in rows for p in r["paths"] if not p["deriver"]]
     out["per_task"] = rows

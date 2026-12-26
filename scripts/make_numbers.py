@@ -108,6 +108,9 @@ def main(res, label, out):
     m["gVerbPaths"] = r2["paths_verbatim"]
     m["gDerTasks"] = r2["tasks_all_deriver"]
     m["gDerPaths"] = r2["paths_deriver"]
+    ip = r2["with_files_edited_in_place"]
+    m["gInpTasks"], m["gInpBaseTasks"] = ip["tasks"], ip["tasks_all_basename"]
+    m["gInpAdded"] = ip["tasks"] - r2["tasks"]
     m["gBasePct"] = pct(r2["tasks_all_basename"] / r2["tasks"])
     m["gVerbPct"] = pct(r2["tasks_all_verbatim"] / r2["tasks"])
     m["gDerPct"] = pct(r2["tasks_all_deriver"] / r2["tasks"])
@@ -198,6 +201,9 @@ def main(res, label, out):
         m["tbContentPartly"] = sum("partly" in r[4] for r in content)
         m["tbContentTask"] = sum(r[4] == "task" for r in content)
         m["tbContentNA"] = sum(r[4] == "not assessed" for r in content)
+        m["tbNotAssessed"] = sum(r[4] == "not assessed" for r in ev)
+        m["tbAssessed"] = len(ev) - m["tbNotAssessed"]
+        m["tbLocated"] = sum(r[4] not in ("not assessed", "documented fault", "key disputed") for r in ev)
         m["tbReverse"] = tr["reverse_pairs"]
         m["tbReverseContent"] = tr["reverse_by_kind"]["content"]
         x = tr["flips_excl_bug"]

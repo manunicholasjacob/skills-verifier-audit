@@ -3,13 +3,15 @@
 results/exp_b_flip_evidence.json, so the printed evidence and the data file
 cannot diverge. Usage: python3 -I make_flip_table.py EVIDENCE_JSON OUT_TEX"""
 import json
+import re
 import sys
 
 ESC = {"\\": r"\textbackslash{}", "_": r"\_", "%": r"\%", "&": r"\&", "#": r"\#", "$": r"\$",
-       "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}"}
+       "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}", "<": "$<$", ">": "$>$"}
 
 
 def esc(s):
+    s = re.sub(r"(^|[\s(])'", r"\1`", s)  # opening quotation marks
     return "".join(ESC.get(c, c) for c in s).replace("-", "-\\allowbreak{}").replace("/", "/\\allowbreak{}")
 
 

@@ -1,0 +1,25 @@
+{
+ "trial_folders": 988,
+ "cells": 328,
+ "tasks": 82,
+ "cells_with_reward": 251,
+ "reward_but_no_ctrf": 38,
+ "cells_with_ctrf": 213,
+ "ctrf_tasks": 61,
+ "ctrf_by_model": {
+  "opus47": 116,
+  "sonnet46": 97
+ },
+ "ctrf_status": {
+  "fail": 110,
+  "none": 4,
+  "pass": 99
+ },
+ "pairs": 101,
+ "pair_tasks": 57,
+ "fail_to_pass_by_reward": 33,
+ "by_reward_without_both_reports": [
+  "opus47|protein-expression-analysis",
+  "sonnet46|protein-expression-analysis"
+ ]
+}

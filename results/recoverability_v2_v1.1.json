@@ -7,6 +7,44 @@
  "paths_basename": 51,
  "tasks_all_deriver": 38,
  "paths_deriver": 41,
+ "with_files_edited_in_place": {
+  "tasks": 50,
+  "tasks_all_basename": 49,
+  "paths": 58,
+  "paths_basename": 57,
+  "files": {
+   "flink-query": {
+    "file": "/app/workspace/src/main/java/clusterdata/query/LongestSessionPerJob.java",
+    "verbatim": true,
+    "basename": true
+   },
+   "lean4-proof": {
+    "file": "/app/workspace/solution.lean",
+    "verbatim": true,
+    "basename": true
+   },
+   "protein-expression-analysis": {
+    "file": "/root/protein_expression.xlsx",
+    "verbatim": false,
+    "basename": true
+   },
+   "shock-analysis-demand": {
+    "file": "/root/test_demand.xlsx",
+    "verbatim": false,
+    "basename": true
+   },
+   "suricata-custom-exfil": {
+    "file": "/root/local.rules",
+    "verbatim": true,
+    "basename": true
+   },
+   "weighted-gdp-calc": {
+    "file": "/root/gdp.xlsx",
+    "verbatim": false,
+    "basename": true
+   }
+  }
+ },
  "basename_misses": [
   [
    "flink-query",

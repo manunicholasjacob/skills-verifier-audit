@@ -1,0 +1,46 @@
+\begin{scriptsize}
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}}
+\caption{All \tbFlips{} pairs that failed without skills and passed with them. \emph{Fired}: class from the text rules (written after these traces were read). \emph{Rule}: where the requirement that decided the failure is written in the April 2026 task code; a judgment (Section~\ref{sec:method}). Files are under \texttt{tasks/<task>/}.}\label{tab:flips}\\
+\toprule
+Task & Model & Fired & What failed & Rule & Evidence \\
+\midrule
+\endfirsthead
+\toprule
+Task & Model & Fired & What failed & Rule & Evidence \\
+\midrule
+\endhead
+court-\allowbreak{}form-\allowbreak{}filling & Opus & content & field `page1\_court\_info' should be empty, got `Santa Clara' & task & instruction.md l.1: leave court-\allowbreak{}filled fields empty \\
+dapt-\allowbreak{}intrusion-\allowbreak{}detection & Opus & content & bidirectional\_flows 3518 vs 1758, plus four other metrics & contradicts (partly) & instruction.md l.45 defines the count of flows whose reverse key exists; verifier expects half (test\_outputs.py l.73); other metrics also wrong; issue \#1018 \\
+dapt-\allowbreak{}intrusion-\allowbreak{}detection & Sonnet & content & bidirectional\_flows 3516 vs 1758, plus three other metrics & contradicts (partly) & as above \\
+earthquake-\allowbreak{}plate-\allowbreak{}calculation & Opus & content & distance 3570.17 vs 3878.27 km & skill only & instruction.md l.1 says only `Use GeoPandas projections'; the projection that passes is given in the skill (Zhang and Long, Sec. III-\allowbreak{}A, controlled runs; issue \#1020) \\
+earthquake-\allowbreak{}plate-\allowbreak{}calculation & Sonnet & content & wrong event selected (id, place, time, magnitude, position, distance) & not assessed & not decided by the projection: the expected event is the furthest under great-\allowbreak{}circle, EPSG:4087 and Web Mercator distances (recomputed from the task files) \\
+exceltable-\allowbreak{}in-\allowbreak{}ppt & Opus & nan & cell reads NaN where 0.142 expected & skill only & instruction.md l.6 asks only to keep formulas; verifier reads cached values; the xlsx skill calls recalculation mandatory (cause inferred from trace) \\
+exceltable-\allowbreak{}in-\allowbreak{}ppt & Sonnet & nan & as above & skill only & as above \\
+flood-\allowbreak{}risk-\allowbreak{}analysis & Opus & content & stations and flood days differ from expected & skill only & instruction.md l.1 gives no flood threshold (Zhang and Long, Sec. III-\allowbreak{}A, source review; issue \#1099) \\
+flood-\allowbreak{}risk-\allowbreak{}analysis & Sonnet & content & as above & skill only & as above \\
+lab-\allowbreak{}unit-\allowbreak{}harmonization & Opus & content & pCO2 values below 15.0 mmHg & skill only & instruction.md l.16: `Decide the range'; range 15 to 100 in skills/\allowbreak{}.../\allowbreak{}ckd\_lab\_features.md l.129 and test\_outputs.py l.241; issue \#987; run scored partial credit 0.646 \\
+lab-\allowbreak{}unit-\allowbreak{}harmonization & Sonnet & content & pO2 values below 30.0 mmHg & skill only & as above, ckd\_lab\_features.md l.130; partial credit 0.542 \\
+sec-\allowbreak{}financial-\allowbreak{}report & Opus & content & `how many stocks' 3457 vs 2451 & skill only & instruction.md l.12 does not define a stock holding; the share-\allowbreak{}class list in skills/\allowbreak{}13f-\allowbreak{}analyzer/\allowbreak{}scripts/\allowbreak{}one\_fund\_analysis.py l.6 to 32 (missing commas join 16 entries into one string) decides the count; issue \#999 \\
+sec-\allowbreak{}financial-\allowbreak{}report & Sonnet & content & as above & skill only & as above (issue \#999 calls the expected count wrong) \\
+software-\allowbreak{}dependency-\allowbreak{}audit & Opus & content & rows differ (tar: CVE-\allowbreak{}2026-\allowbreak{}31802 vs CVE-\allowbreak{}2026-\allowbreak{}23745; CVSS `7.5 (ghsa)' vs `7.5') & verifier only (inferred) & instruction.md l.5 allows `offline tools or database' and asks for `title/\allowbreak{}description' and `Reference URL'; verifier pins one advisory per package with exact text and avd.aquasec.com URLs (test\_outputs.py l.18 to 22); trace truncated; issue \#1000 \\
+software-\allowbreak{}dependency-\allowbreak{}audit & Sonnet & content & rows differ (tar CVE; other fields hidden) & verifier only (inferred) & as above \\
+lake-\allowbreak{}warming-\allowbreak{}attribution & Opus & content & p = 0.0548 vs $<$ 0.05; dominant factor `airtemplake' vs `heat' & skill only (partly) & instruction.md l.7 names no trend test; the skill recommends Mann-\allowbreak{}Kendall; the second test failed on content \\
+lake-\allowbreak{}warming-\allowbreak{}attribution & Sonnet & content & p = 0.0548; contribution 73\% vs 40 to 60\% & skill only (partly) & as above \\
+energy-\allowbreak{}ac-\allowbreak{}optimal-\allowbreak{}power-\allowbreak{}flow & Sonnet & form & 20 most loaded branches vs exactly 10 & verifier only & instruction.md gives the field and an example entry, no count; no skill file gives it \\
+simpo-\allowbreak{}code-\allowbreak{}reproduction & Sonnet & form & environment log lacks `python 3.10' & supplied & instruction.md l.8 asks only to log the version; environment/\allowbreak{}SimPO/\allowbreak{}environment.yml l.39 pins python=3.10.14 \\
+offer-\allowbreak{}letter-\allowbreak{}generator & Sonnet & form & two template placeholders left & task & instruction.md l.5: fill in the placeholders; the skill also teaches split-\allowbreak{}placeholder handling \\
+travel-\allowbreak{}planning & Opus & form & `-\allowbreak{}' as attraction on day 1 & task & instruction.md l.20 to 21: `-\allowbreak{}' is allowed only for meals \\
+3d-\allowbreak{}scan-\allowbreak{}calc & Sonnet & fault & mass 34.65 vs 34648.04 (factor 1000) & documented fault & SkillsBench PR \#808 (fix for issue \#748) \\
+fix-\allowbreak{}druid-\allowbreak{}loophole-\allowbreak{}cve & Opus & content & 6 exploits not blocked & not assessed &  \\
+flink-\allowbreak{}query & Opus & content & 590 extra output lines & not assessed &  \\
+grid-\allowbreak{}dispatch-\allowbreak{}operator & Sonnet & content & power imbalance; cost gap 3.6\% & not assessed &  \\
+latex-\allowbreak{}formula-\allowbreak{}extraction & Opus & content & formulas missing & not assessed &  \\
+manufacturing-\allowbreak{}codebook-\allowbreak{}normalization & Opus & content & 46\% vs 70\% evidence threshold & not assessed &  \\
+manufacturing-\allowbreak{}equipment-\allowbreak{}maintenance & Opus & content & ramp rate 1.75 vs 1.68; time above liquidus 132.61 vs 129.95 & not assessed & issue \#988 reports unstated thermocouple-\allowbreak{}selection and time-\allowbreak{}above-\allowbreak{}liquidus rules \\
+mario-\allowbreak{}coin-\allowbreak{}counting & Opus & content & coins 3 and 1 vs 0 and 0 in frames 004 and 007 & key disputed & open SkillsBench PR \#1124 says the frames show 4 and 1 coins; the run would still differ on frame 004 \\
+mario-\allowbreak{}coin-\allowbreak{}counting & Sonnet & content & 27 rows vs 8 & not assessed & instruction.md l.3 asks for `several key frames'; the expected file has 8 \\
+threejs-\allowbreak{}structure-\allowbreak{}parser & Opus & content & mesh distance above threshold & not assessed &  \\
+\bottomrule
+\end{longtable}
+\end{scriptsize}

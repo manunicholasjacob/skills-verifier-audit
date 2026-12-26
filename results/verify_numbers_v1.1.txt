@@ -25,8 +25,6 @@ OK   deriver tasks / paths                        independent=38/41        repor
 OK   path or schema (clean code)                  independent=80           reported=80
 OK   verifiers with <=1 test                      independent=5            reported=5
 OK   non-binary of 87                             independent=8            reported=8
-OK   bound no-skill pp                            independent=6.4          reported=6.4
-OK   bound skill pp                               independent=6.0          reported=6.0
 OK   aon pct / Wilson                             independent=92 [84,96]   reported=92 [84,96]
 OK   mech pct / Wilson                            independent=98 [92,99]   reported=98 [92,99]
 OK   recFull pct / Wilson                         independent=84 [71,92]   reported=84 [71,92]

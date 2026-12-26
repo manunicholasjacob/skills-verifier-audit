@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Experiment A runner (PREREG_A.md, Amendment 1). NOT YET RUN: needs Manu's approval of the
-# image pulls and package installs listed in YOUR_CLICKS_R4.md (item "Experiment A").
+# Experiment A runner (PREREG_A.md, Amendment 1). NOT RUN; no result of it is
+# reported. It pulls container images and installs packages.
 #
 # Run inside WSL from the repository root:
 #   flock /tmp/LAPTOP_BENCH.lock bash scripts/exp_a_run.sh [task ...]

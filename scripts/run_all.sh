@@ -42,5 +42,8 @@ if [ -n "$TRIALS" ]; then
   "$PY" -I scripts/exp_b_trace.py "$TRIALS" results/exp_b_fired.json results/test_labels_hand.json results/exp_b_trace.json > results/exp_b_trace.txt
   "$PY" -I scripts/exp_b_trace_verify.py "$TRIALS" | tee results/exp_b_trace_verify.txt
   "$PY" -I scripts/exp_b_verify.py "$TRIALS" results/test_labels_hand.json | tee results/exp_b_verify.txt
+  "$PY" -I scripts/exp_b_missing_name.py results/exp_b_trace.json > results/exp_b_missing_name.json
+  "$PY" -I scripts/exp_b_flow.py "$TRIALS" > results/exp_b_flow.json
   "$PY" scripts/make_numbers.py results v1.1 results/numbers.tex
+  "$PY" -I scripts/make_flip_table.py results/exp_b_flip_evidence.json results/flip_table.tex
 fi
