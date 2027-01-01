@@ -155,9 +155,10 @@ def main(root, out):
         num += lift * sum(t["cls"] in ("form", "nan_value") for t in f) / len(f)
     res["lift_weighted_form_share_positive_cells"] = [round(num / sum(pos.values()), 4) if pos else None, len(pos)]
     res["rows"] = [t for t in tr if t["cls"] not in ("pass",)]
+    res["all_trials"] = tr
     with open(out, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(res, fh, indent=1)
-    print(json.dumps({k: v for k, v in res.items() if k not in ("rows", "class_counts")}, indent=1))
+    print(json.dumps({k: v for k, v in res.items() if k not in ("rows", "class_counts", "all_trials")}, indent=1))
     return 0
 
 
