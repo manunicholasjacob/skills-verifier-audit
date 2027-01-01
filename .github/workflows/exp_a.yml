@@ -1,0 +1,29 @@
+name: exp-a
+on:
+  workflow_dispatch:
+    inputs:
+      oracle_only: {default: "1", type: string}
+      tasks: {default: '["3d-scan-calc", "ada-bathroom-plan-repair", "azure-bgp-oscillation-route-leak", "bike-rebalance", "citation-check", "civ6-adjacency-optimizer", "dapt-intrusion-detection", "dialogue-parser", "drone-planning-control", "dynamic-object-aware-egomotion", "earthquake-phase-association", "earthquake-plate-calculation", "energy-ac-optimal-power-flow", "energy-market-pricing", "energy-unit-commitment", "enterprise-information-search", "exam-block-sequencing", "flood-risk-analysis", "gravitational-wave-detection", "grid-dispatch-operator", "invoice-fraud-detection", "lab-unit-harmonization", "lake-warming-attribution", "llm-prefix-cache-replay", "manufacturing-codebook-normalization", "manufacturing-equipment-maintenance", "manufacturing-fjsp-optimization", "mars-clouds-clustering", "multilingual-video-dubbing", "paratransit-routing", "pdf-excel-diff", "radar-vital-signs", "sec-financial-report", "seismic-phase-picking", "software-dependency-audit", "tictoc-unnecessary-abort-detection", "travel-planning"]', type: string}
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        task: ${{ fromJSON(inputs.tasks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Benchmark at v1.1
+        run: |
+          git clone -q --filter=blob:none --no-checkout https://github.com/benchflow-ai/skillsbench sb
+          git -C sb sparse-checkout set "tasks/${{ matrix.task }}"
+          git -C sb checkout -q b63b7b2850226b6aa4fb5929a8c1ac7bc4d9a6af
+          mkdir -p snapshots/v1.1 && mv sb/tasks snapshots/v1.1/tasks && ls snapshots/v1.1/tasks/${{ matrix.task }}
+      - name: Run
+        env: {ORACLE_ONLY: "${{ inputs.oracle_only }}"}
+        run: bash scripts/exp_a_run.sh "${{ matrix.task }}" && cat results/exp_a/*.tsv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "${{ matrix.task }}", path: results/exp_a}

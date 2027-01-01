@@ -1,11 +1,9 @@
 #!/usr/bin/env bash
-# Experiment A runner (PREREG_A.md, Amendment 1). NOT RUN; no result of it is
-# reported. It pulls container images and installs packages.
+# Experiment A runner (PREREG_A.md, Amendments 1 and 2). It pulls container images and installs packages.
 #
-# Run inside WSL from the repository root:
-#   flock /tmp/LAPTOP_BENCH.lock bash scripts/exp_a_run.sh [task ...]
-# One task container at a time. Refuses to start between 13:00 and 23:00 UTC unless
-# FORCE_IDLE=1 is set after checking the machine is idle.
+# Runs on a GitHub-hosted Linux runner, one job per task (Amendment 2), from the
+# repository root:  bash scripts/exp_a_run.sh TASK
+# ORACLE_ONLY=1 stops after the two verifier runs on unmodified oracle output.
 #
 # Per task: build the image from the v1.1 Dockerfile, run oracle/solve.sh, run the
 # official verifier, keep the task only if the oracle scores 1, then for each mutation
@@ -18,28 +16,23 @@ SNAP=snapshots/v1.1/tasks
 OUT=results/exp_a
 mkdir -p "$OUT"
 
-hour=$(date -u +%H)
-if [ "$hour" -ge 13 ] && [ "$hour" -lt 23 ] && [ "${FORCE_IDLE:-0}" != 1 ]; then
-  echo "inside 13:00 to 23:00 UTC; set FORCE_IDLE=1 only if the machine is idle" >&2; exit 2
-fi
-
 MUTS="mut_wrong_name mut_missing mut_key_drift mut_wrapper mut_scientific mut_drop_key mut_index_column mut_rename_column mut_empty_cells mut_values"
 TASKS=${*:-$("$PY" -I -c "import json;print(' '.join(sorted({t['task'] for t in json.load(open('results/robustness_v1.1.json'))['mutation_trials']})))")}
 
 reward() {  # run the official verifier in container $1, print reward
-  docker exec "$1" bash -c 'rm -f /logs/verifier/reward.txt; mkdir -p /logs/verifier; bash /verifier/test.sh >/dev/null 2>&1; cat /logs/verifier/reward.txt 2>/dev/null || echo NA'
+  docker exec "$1" bash -c 'rm -f /logs/verifier/reward.txt; mkdir -p /logs/verifier; timeout 1800 bash /verifier/test.sh >/logs/last_test.txt 2>&1; cat /logs/verifier/reward.txt 2>/dev/null || echo NA'
 }
 
 for t in $TASKS; do
   [ -f "$OUT/$t.tsv" ] && { echo "skip $t (done)"; continue; }
   img="skva-$t"; c="skva-run-$t"
-  docker build -q -t "$img" "$SNAP/$t/environment" >/dev/null
+  docker build -q -t "$img" "$SNAP/$t/environment" >/dev/null || { printf "%s\tBUILD_FAILED\t\tNA\n" "$t" > "$OUT/$t.tsv"; continue; }
   docker rm -f "$c" >/dev/null 2>&1 || true
   docker run -d --name "$c" -w /root "$img" sleep infinity >/dev/null
   docker cp "$SNAP/$t/oracle" "$c:/oracle"
   docker cp "$SNAP/$t/verifier" "$c:/verifier"
-  set +e; docker exec "$c" bash /oracle/solve.sh >/dev/null 2>&1; oracle_rc=$?; set -e
-  base=$(reward "$c"); base2=$(reward "$c")   # verifier run twice on the unmodified oracle output
+  set +e; docker exec "$c" timeout 3600 bash /oracle/solve.sh >"$OUT/$t.solve.log" 2>&1; oracle_rc=$?; set -e
+  base=$(reward "$c"); docker cp "$c:/logs/last_test.txt" "$OUT/$t.verify.log" >/dev/null 2>&1 || true; base2=$(reward "$c")   # verifier run twice on the unmodified oracle output
   [ "$base" = "$base2" ] || base="UNSTABLE($base,$base2)"
   out=$("$PY" -I -c "
 import sys; sys.path.insert(0,'vendor'); from derive_contract import derive
@@ -48,7 +41,7 @@ print(a[0]['path'] if a else '')")
   tmp=$(mktemp -d)
   printf "task\tmutation\tresult_file\treward\n" > "$tmp/res.tsv"
   printf "%s\tORACLE(rc=%s)\t%s\t%s\n" "$t" "$oracle_rc" "$out" "$base" >> "$tmp/res.tsv"
-  if [ "$base" = "1" ] && [ -n "$out" ] && docker cp "$c:$out" "$tmp/orig" 2>/dev/null; then
+  if [ "${ORACLE_ONLY:-0}" != 1 ] && [ "$base" = "1" ] && [ -n "$out" ] && docker cp "$c:$out" "$tmp/orig" 2>/dev/null; then
     d=$(dirname "$out")
     for m in $MUTS; do
       rm -rf "$tmp/w"; mkdir "$tmp/w"; cp "$tmp/orig" "$tmp/w/$(basename "$out")"
