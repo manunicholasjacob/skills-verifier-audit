@@ -35,17 +35,19 @@ for t in $TASKS; do
 import sys; sys.path.insert(0,'vendor'); from derive_contract import derive
 for x in derive(open('$SNAP/$t/task.md',encoding='utf-8').read())['artifacts']:
     if not x['path'].startswith('<') and x.get('format') in ('json','csv','tsv'): print(x['path'])")
-  pre=$(docker exec "$c" find / -xdev \( -name '*.json' -o -name '*.csv' -o -name '*.tsv' \) -not -path '/proc/*' 2>/dev/null || true)
+  # checksum and path of every JSON, CSV or TSV file before and after the oracle
+  sums() { docker exec "$c" bash -c "find / -xdev \\( -name '*.json' -o -name '*.csv' -o -name '*.tsv' \\) -type f -not -path '/proc/*' -not -path '/oracle/*' -not -path '/verifier/*' -print0 2>/dev/null | xargs -0 -r sha256sum 2>/dev/null" || true; }
+  sums > "$OUT/$t.pre.txt"; echo none >> "$OUT/$t.pre.txt"
   wd=$(docker inspect -f '{{.Config.WorkingDir}}' "$img"); wd=${wd:-/root}
   set +e; docker exec "$c" timeout 3600 bash /oracle/solve.sh >"$OUT/$t.solve.log" 2>&1; oracle_rc=$?; set -e
+  changed=$(sums | grep -vxF -f "$OUT/$t.pre.txt" || true); rm -f "$OUT/$t.pre.txt"  # new or altered by the oracle
   base=$(reward "$c"); docker cp "$c:/logs/last_test.txt" "$OUT/$t.verify.log" >/dev/null 2>&1 || true; base2=$(reward "$c")   # verifier run twice on the unmodified oracle output
   [ "$base" = "$base2" ] || base="UNSTABLE($base,$base2)"
   out=""
   for p in $cands; do
     case "$p" in /*) q="$p";; *) q="${wd%/}/${p#./}";; esac
-    grep -qxF -- "$q" <<<"$pre" && continue
-    if docker exec "$c" test -f "$q"; then out="$q"; break; fi
-    hit=$(docker exec "$c" find / -xdev -name "$(basename "$p")" -type f -not -path '/proc/*' -not -path '/oracle/*' -not -path '/verifier/*' 2>/dev/null | grep -vxF -- "$pre" || true)
+    if sed 's/^[0-9a-f]\{64\}  //' <<<"$changed" | grep -qxF -- "$q"; then out="$q"; break; fi
+    hit=$(sed 's/^[0-9a-f]\{64\}  //' <<<"$changed" | awk -v b="/$(basename "$p")" 'substr($0,length($0)-length(b)+1)==b' || true)
     if [ -n "$hit" ] && [ "$(wc -l <<<"$hit")" = 1 ]; then out="$hit"; break; fi
   done
   tmp=$(mktemp -d)

@@ -65,3 +65,7 @@ left out of the primary outcome and named. The verdict rules are unchanged.
 Scoring is fixed in `scripts/exp_a_score.py`, committed before any mutated run. "Stated" and "not stated" are compared
 directly; "partly" is listed but left out of the difference. A run in which the verifier writes no reward counts as
 below 1 and is counted separately.
+
+## Amendment 5 (1 Jan 2027, before any mutated run)
+The deliverable is the first JSON, CSV or TSV file named in `task.md` that the oracle creates or changes. Amendment 3
+missed tasks in which the oracle fills in a template shipped with the task. Found in the runs on unmodified output.
