@@ -61,3 +61,7 @@ Form-only mutations, which make up the primary outcome:
 Reported separately: the same file parsed and written again with nothing changed (control for the rewriting itself),
 missing file, dropped field, empty cell, every number times 1.1. A task whose unchanged rewrite does not score 1 is
 left out of the primary outcome and named. The verdict rules are unchanged.
+
+Scoring is fixed in `scripts/exp_a_score.py`, committed before any mutated run. "Stated" and "not stated" are compared
+directly; "partly" is listed but left out of the difference. A run in which the verifier writes no reward counts as
+below 1 and is counted separately.
