@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Experiment A runner (PREREG_A.md, Amendments 1 and 2). It pulls container images and installs packages.
+# Experiment A runner (PREREG_A.md, Amendments 1 to 5). It pulls container images and installs packages.
 #
 # Runs on a GitHub-hosted Linux runner, one job per task (Amendment 2), from the
 # repository root:  bash scripts/exp_a_run.sh TASK

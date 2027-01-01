@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Score Experiment A (PREREG_A.md, Amendments 1 to 4). Committed before any
+"""Score Experiment A (PREREG_A.md, Amendments 1 to 5). Committed before any
 mutated run.
 
 Usage: python3 -I exp_a_score.py TSV_DIR LABELS_JSON OUT_JSON

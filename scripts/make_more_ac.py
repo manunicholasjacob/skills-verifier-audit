@@ -93,10 +93,14 @@ rows = []
 for k, lab in (("no_file", "Missing file"), ("missing_part", "Missing or empty part"), ("name", "Wrong name"),
                ("type_format", "Wrong type or format"), ("content", "Content by the guide"), ("several", "More than one of these")):
     top = ", ".join(f"{t} ({n})" for t, n in T["top_tasks"][k][:2])
+    c3 = T["top_tasks"][k][:3]
+    if len(c3) == 3 and c3[1][1] == c3[2][1]:
+        top = f"{c3[0][0]}, {c3[1][0]}, {c3[2][0]} ({c3[0][1]} each)"
+        assert c3[0][1] == c3[2][1]
     rows.append(f'{lab} & {T["runs"]["without"].get(k, 0)} & {T["runs"]["with"].get(k, 0)} & {top} \\\\')
 for a in P:
     assert sum(T["runs"][a].values()) == P[a]["form"] and not T["runs"][a].get("unclear"), a
-write("types_table.tex", "\n".join(["\\begin{tabular}{lrrp{6.6cm}}", "\\toprule", "Type & Without skills & With skills & Tasks with most runs \\\\", "\\midrule",
+write("types_table.tex", "\n".join(["\\begin{tabular}{lrr>{\\raggedright\\arraybackslash}p{6.6cm}}", "\\toprule", "Type & Without skills & With skills & Tasks with most runs \\\\", "\\midrule",
                                    *rows, "\\bottomrule", "\\end{tabular}"]))
 
 
