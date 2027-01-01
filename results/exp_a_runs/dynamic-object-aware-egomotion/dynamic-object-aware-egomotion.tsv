@@ -1,0 +1,7 @@
+task	mutation	result_file	reward
+dynamic-object-aware-egomotion	ORACLE(rc=0)	/root/pred_instructions.json	1
+dynamic-object-aware-egomotion	mut_wrong_name	pred_instruction.json	0
+dynamic-object-aware-egomotion	mut_wrap	pred_instructions.json	0
+dynamic-object-aware-egomotion	mut_same	pred_instructions.json	1
+dynamic-object-aware-egomotion	mut_missing	MISSING	0
+dynamic-object-aware-egomotion	mut_drop_key	pred_instructions.json	0

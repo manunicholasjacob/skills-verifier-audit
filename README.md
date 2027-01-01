@@ -83,17 +83,22 @@ data are untrusted: run with `-I` and keep scripts outside the data folder.
 
 ## Experiment C (seven models, public leaderboard runs)
 
-    python3 -I scripts/exp_c.py DATA_DIR FULL_JSON              # registered text rules
+    python3 -I scripts/fetch_exp_c.py results/exp_c_files.txt DATA_DIR              # download, about 8,500 small files
+    python3 -I scripts/exp_c.py DATA_DIR FULL_JSON              # planned text rules
     python3 -I scripts/exp_c_recount.py DATA_DIR results/exp_c_files.txt OUT_JSON   # second implementation
     python3 -I scripts/exp_c_label.py FULL_JSON results/exp_c_labels results/exp_c_label.json results/exp_c_labels/third.json
     python3 -I scripts/exp_c_label_recount.py DATA_DIR          # second implementation
+    python3 -I scripts/exp_c_more.py FULL_JSON results/exp_c_labels results/exp_c_no_report.tsv snapshots/v1.1/tasks results/exp_c_more.json
 
 DATA_DIR holds the per-test reports, rewards and configurations of 14 directories of the Hugging Face dataset
 `benchflow/skillsbench-leaderboard`, revision f104580. `results/exp_c.json` is the registered estimate.
 `results/exp_c_sample/` is the blind accuracy sample, which showed that the text rules miss form failures.
 `results/exp_c_labels/` holds the labels of all 988 distinct failures by `claude-opus-5-6` (A, and the third
 reading) and `claude-sonnet-5-6` (B), made on 1 January 2027 after the registered result was known.
-`results/exp_c_label.json` is the estimate from those labels.
+`results/exp_c_label.json` is the estimate from those labels. `results/exp_c_more.json` holds the analyses of
+Amendment 2 in `PREREG_C.md` (rate of form failures among runs without a content failure, types of form failure,
+runs without a report, variations). Its labels of failure types are in `results/exp_c_labels/types/`, made by the same
+two models on the same day. `results/exp_c_no_report.tsv` lists the 779 runs without a per-test report.
 
 ## Reproduce
 

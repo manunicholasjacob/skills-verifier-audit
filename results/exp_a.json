@@ -1,0 +1,2153 @@
+{
+ "tasks": {
+  "3d-scan-calc": "used",
+  "ada-bathroom-plan-repair": "used",
+  "azure-bgp-oscillation-route-leak": "used",
+  "bike-rebalance": "used",
+  "citation-check": "used",
+  "civ6-adjacency-optimizer": "used",
+  "dapt-intrusion-detection": "used",
+  "dialogue-parser": "used",
+  "drone-planning-control": "no deliverable found",
+  "dynamic-object-aware-egomotion": "used",
+  "earthquake-phase-association": "image did not build",
+  "earthquake-plate-calculation": "used",
+  "energy-ac-optimal-power-flow": "used",
+  "energy-market-pricing": "used",
+  "energy-unit-commitment": "used",
+  "enterprise-information-search": "used",
+  "exam-block-sequencing": "used",
+  "flood-risk-analysis": "used",
+  "gravitational-wave-detection": "oracle scored 0",
+  "grid-dispatch-operator": "used",
+  "invoice-fraud-detection": "used",
+  "lab-unit-harmonization": "used",
+  "lake-warming-attribution": "used",
+  "llm-prefix-cache-replay": "used",
+  "manufacturing-codebook-normalization": "used",
+  "manufacturing-equipment-maintenance": "used",
+  "manufacturing-fjsp-optimization": "used",
+  "mars-clouds-clustering": "used",
+  "multilingual-video-dubbing": "used",
+  "paratransit-routing": "used",
+  "pdf-excel-diff": "used",
+  "radar-vital-signs": "used",
+  "sec-financial-report": "used",
+  "seismic-phase-picking": "image did not build",
+  "software-dependency-audit": "used",
+  "tictoc-unnecessary-abort-detection": "used",
+  "travel-planning": "used"
+ },
+ "used": 33,
+ "no_reward_written": 0,
+ "primary_form_only": {
+  "failed": 104,
+  "n": 117,
+  "tasks": 33,
+  "share": 0.8889,
+  "boot95": [
+   0.8305,
+   0.9412
+  ]
+ },
+ "by_mutation": {
+  "mut_drop_key": {
+   "failed": 18,
+   "n": 21,
+   "tasks": 21,
+   "share": 0.8571,
+   "boot95": [
+    0.6667,
+    1.0
+   ]
+  },
+  "mut_empty_cells": {
+   "failed": 7,
+   "n": 8,
+   "tasks": 8,
+   "share": 0.875,
+   "boot95": [
+    0.625,
+    1.0
+   ]
+  },
+  "mut_index_column": {
+   "failed": 2,
+   "n": 8,
+   "tasks": 8,
+   "share": 0.25,
+   "boot95": [
+    0.0,
+    0.5
+   ]
+  },
+  "mut_key_drift": {
+   "failed": 18,
+   "n": 18,
+   "tasks": 18,
+   "share": 1.0,
+   "boot95": [
+    1.0,
+    1.0
+   ]
+  },
+  "mut_missing": {
+   "failed": 33,
+   "n": 33,
+   "tasks": 33,
+   "share": 1.0,
+   "boot95": [
+    1.0,
+    1.0
+   ]
+  },
+  "mut_number_strings": {
+   "failed": 18,
+   "n": 22,
+   "tasks": 22,
+   "share": 0.8182,
+   "boot95": [
+    0.6364,
+    0.9545
+   ]
+  },
+  "mut_rename_column": {
+   "failed": 6,
+   "n": 6,
+   "tasks": 6,
+   "share": 1.0,
+   "boot95": [
+    1.0,
+    1.0
+   ]
+  },
+  "mut_same": {
+   "failed": 0,
+   "n": 33,
+   "tasks": 33,
+   "share": 0.0,
+   "boot95": [
+    0.0,
+    0.0
+   ]
+  },
+  "mut_scientific_same": {
+   "failed": 2,
+   "n": 5,
+   "tasks": 5,
+   "share": 0.4,
+   "boot95": [
+    0.0,
+    0.8
+   ]
+  },
+  "mut_values": {
+   "failed": 27,
+   "n": 30,
+   "tasks": 30,
+   "share": 0.9,
+   "boot95": [
+    0.7667,
+    1.0
+   ]
+  },
+  "mut_wrap": {
+   "failed": 25,
+   "n": 25,
+   "tasks": 25,
+   "share": 1.0,
+   "boot95": [
+    1.0,
+    1.0
+   ]
+  },
+  "mut_wrong_name": {
+   "failed": 33,
+   "n": 33,
+   "tasks": 33,
+   "share": 1.0,
+   "boot95": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "stated": {
+  "stated": {
+   "failed": 81,
+   "n": 90,
+   "tasks": 33,
+   "share": 0.9,
+   "boot95": [
+    0.8427,
+    0.9556
+   ]
+  },
+  "partly": {
+   "failed": 16,
+   "n": 19,
+   "tasks": 17,
+   "share": 0.8421,
+   "boot95": [
+    0.6667,
+    1.0
+   ]
+  },
+  "not_stated": {
+   "failed": 7,
+   "n": 8,
+   "tasks": 6,
+   "share": 0.875,
+   "boot95": [
+    0.5,
+    1.0
+   ]
+  }
+ },
+ "stated_minus_not_stated": [
+  0.025,
+  [
+   -0.1429,
+   0.3724
+  ]
+ ],
+ "rows": [
+  {
+   "task": "3d-scan-calc",
+   "mut": "mut_wrong_name",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/mass_report.json",
+   "stated": "stated"
+  },
+  {
+   "task": "3d-scan-calc",
+   "mut": "mut_key_drift",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/mass_report.json",
+   "stated": "stated"
+  },
+  {
+   "task": "3d-scan-calc",
+   "mut": "mut_wrap",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/mass_report.json",
+   "stated": "stated"
+  },
+  {
+   "task": "3d-scan-calc",
+   "mut": "mut_number_strings",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/mass_report.json",
+   "stated": "partly"
+  },
+  {
+   "task": "3d-scan-calc",
+   "mut": "mut_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/mass_report.json",
+   "stated": null
+  },
+  {
+   "task": "3d-scan-calc",
+   "mut": "mut_missing",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/mass_report.json",
+   "stated": null
+  },
+  {
+   "task": "3d-scan-calc",
+   "mut": "mut_drop_key",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/mass_report.json",
+   "stated": null
+  },
+  {
+   "task": "3d-scan-calc",
+   "mut": "mut_values",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/mass_report.json",
+   "stated": null
+  },
+  {
+   "task": "ada-bathroom-plan-repair",
+   "mut": "mut_wrong_name",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/output/repaired_layout.json",
+   "stated": "stated"
+  },
+  {
+   "task": "ada-bathroom-plan-repair",
+   "mut": "mut_key_drift",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/output/repaired_layout.json",
+   "stated": "partly"
+  },
+  {
+   "task": "ada-bathroom-plan-repair",
+   "mut": "mut_wrap",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/output/repaired_layout.json",
+   "stated": "not_stated"
+  },
+  {
+   "task": "ada-bathroom-plan-repair",
+   "mut": "mut_number_strings",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/output/repaired_layout.json",
+   "stated": "not_stated"
+  },
+  {
+   "task": "ada-bathroom-plan-repair",
+   "mut": "mut_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/output/repaired_layout.json",
+   "stated": null
+  },
+  {
+   "task": "ada-bathroom-plan-repair",
+   "mut": "mut_missing",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/output/repaired_layout.json",
+   "stated": null
+  },
+  {
+   "task": "ada-bathroom-plan-repair",
+   "mut": "mut_drop_key",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/output/repaired_layout.json",
+   "stated": null
+  },
+  {
+   "task": "ada-bathroom-plan-repair",
+   "mut": "mut_values",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/output/repaired_layout.json",
+   "stated": null
+  },
+  {
+   "task": "azure-bgp-oscillation-route-leak",
+   "mut": "mut_wrong_name",
+   "reward": "0",
+   "fail": true,
+   "file": "/app/output/oscillation_report.json",
+   "stated": "stated"
+  },
+  {
+   "task": "azure-bgp-oscillation-route-leak",
+   "mut": "mut_key_drift",
+   "reward": "0",
+   "fail": true,
+   "file": "/app/output/oscillation_report.json",
+   "stated": "stated"
+  },
+  {
+   "task": "azure-bgp-oscillation-route-leak",
+   "mut": "mut_wrap",
+   "reward": "0",
+   "fail": true,
+   "file": "/app/output/oscillation_report.json",
+   "stated": "stated"
+  },
+  {
+   "task": "azure-bgp-oscillation-route-leak",
+   "mut": "mut_number_strings",
+   "reward": "0",
+   "fail": true,
+   "file": "/app/output/oscillation_report.json",
+   "stated": "partly"
+  },
+  {
+   "task": "azure-bgp-oscillation-route-leak",
+   "mut": "mut_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/app/output/oscillation_report.json",
+   "stated": null
+  },
+  {
+   "task": "azure-bgp-oscillation-route-leak",
+   "mut": "mut_missing",
+   "reward": "0",
+   "fail": true,
+   "file": "/app/output/oscillation_report.json",
+   "stated": null
+  },
+  {
+   "task": "azure-bgp-oscillation-route-leak",
+   "mut": "mut_drop_key",
+   "reward": "0",
+   "fail": true,
+   "file": "/app/output/oscillation_report.json",
+   "stated": null
+  },
+  {
+   "task": "azure-bgp-oscillation-route-leak",
+   "mut": "mut_values",
+   "reward": "0",
+   "fail": true,
+   "file": "/app/output/oscillation_report.json",
+   "stated": null
+  },
+  {
+   "task": "bike-rebalance",
+   "mut": "mut_wrong_name",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": "stated"
+  },
+  {
+   "task": "bike-rebalance",
+   "mut": "mut_wrap",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": "stated"
+  },
+  {
+   "task": "bike-rebalance",
+   "mut": "mut_number_strings",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": "partly"
+  },
+  {
+   "task": "bike-rebalance",
+   "mut": "mut_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/report.json",
+   "stated": null
+  },
+  {
+   "task": "bike-rebalance",
+   "mut": "mut_missing",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": null
+  },
+  {
+   "task": "bike-rebalance",
+   "mut": "mut_drop_key",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": null
+  },
+  {
+   "task": "bike-rebalance",
+   "mut": "mut_values",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": null
+  },
+  {
+   "task": "citation-check",
+   "mut": "mut_wrong_name",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/answer.json",
+   "stated": "stated"
+  },
+  {
+   "task": "citation-check",
+   "mut": "mut_key_drift",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/answer.json",
+   "stated": "stated"
+  },
+  {
+   "task": "citation-check",
+   "mut": "mut_wrap",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/answer.json",
+   "stated": "stated"
+  },
+  {
+   "task": "citation-check",
+   "mut": "mut_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/answer.json",
+   "stated": null
+  },
+  {
+   "task": "citation-check",
+   "mut": "mut_missing",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/answer.json",
+   "stated": null
+  },
+  {
+   "task": "civ6-adjacency-optimizer",
+   "mut": "mut_wrong_name",
+   "reward": "0.000",
+   "fail": true,
+   "file": "/output/scenario_3.json",
+   "stated": "stated"
+  },
+  {
+   "task": "civ6-adjacency-optimizer",
+   "mut": "mut_key_drift",
+   "reward": "0.000",
+   "fail": true,
+   "file": "/output/scenario_3.json",
+   "stated": "partly"
+  },
+  {
+   "task": "civ6-adjacency-optimizer",
+   "mut": "mut_wrap",
+   "reward": "0.000",
+   "fail": true,
+   "file": "/output/scenario_3.json",
+   "stated": "stated"
+  },
+  {
+   "task": "civ6-adjacency-optimizer",
+   "mut": "mut_number_strings",
+   "reward": "0.000",
+   "fail": true,
+   "file": "/output/scenario_3.json",
+   "stated": "partly"
+  },
+  {
+   "task": "civ6-adjacency-optimizer",
+   "mut": "mut_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/output/scenario_3.json",
+   "stated": null
+  },
+  {
+   "task": "civ6-adjacency-optimizer",
+   "mut": "mut_missing",
+   "reward": "0.000",
+   "fail": true,
+   "file": "/output/scenario_3.json",
+   "stated": null
+  },
+  {
+   "task": "civ6-adjacency-optimizer",
+   "mut": "mut_drop_key",
+   "reward": "0.000",
+   "fail": true,
+   "file": "/output/scenario_3.json",
+   "stated": null
+  },
+  {
+   "task": "civ6-adjacency-optimizer",
+   "mut": "mut_values",
+   "reward": "0.000",
+   "fail": true,
+   "file": "/output/scenario_3.json",
+   "stated": null
+  },
+  {
+   "task": "dapt-intrusion-detection",
+   "mut": "mut_wrong_name",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/network_stats.csv",
+   "stated": "stated"
+  },
+  {
+   "task": "dapt-intrusion-detection",
+   "mut": "mut_index_column",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/network_stats.csv",
+   "stated": "partly"
+  },
+  {
+   "task": "dapt-intrusion-detection",
+   "mut": "mut_rename_column",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/network_stats.csv",
+   "stated": "partly"
+  },
+  {
+   "task": "dapt-intrusion-detection",
+   "mut": "mut_scientific_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/network_stats.csv",
+   "stated": "not_stated"
+  },
+  {
+   "task": "dapt-intrusion-detection",
+   "mut": "mut_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/network_stats.csv",
+   "stated": null
+  },
+  {
+   "task": "dapt-intrusion-detection",
+   "mut": "mut_missing",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/network_stats.csv",
+   "stated": null
+  },
+  {
+   "task": "dapt-intrusion-detection",
+   "mut": "mut_empty_cells",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/network_stats.csv",
+   "stated": null
+  },
+  {
+   "task": "dapt-intrusion-detection",
+   "mut": "mut_values",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/network_stats.csv",
+   "stated": null
+  },
+  {
+   "task": "dialogue-parser",
+   "mut": "mut_wrong_name",
+   "reward": "0.167",
+   "fail": true,
+   "file": "/app/dialogue.json",
+   "stated": "stated"
+  },
+  {
+   "task": "dialogue-parser",
+   "mut": "mut_wrap",
+   "reward": "0.167",
+   "fail": true,
+   "file": "/app/dialogue.json",
+   "stated": "stated"
+  },
+  {
+   "task": "dialogue-parser",
+   "mut": "mut_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/app/dialogue.json",
+   "stated": null
+  },
+  {
+   "task": "dialogue-parser",
+   "mut": "mut_missing",
+   "reward": "0.167",
+   "fail": true,
+   "file": "/app/dialogue.json",
+   "stated": null
+  },
+  {
+   "task": "dialogue-parser",
+   "mut": "mut_drop_key",
+   "reward": "0.167",
+   "fail": true,
+   "file": "/app/dialogue.json",
+   "stated": null
+  },
+  {
+   "task": "dynamic-object-aware-egomotion",
+   "mut": "mut_wrong_name",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/pred_instructions.json",
+   "stated": "stated"
+  },
+  {
+   "task": "dynamic-object-aware-egomotion",
+   "mut": "mut_wrap",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/pred_instructions.json",
+   "stated": "stated"
+  },
+  {
+   "task": "dynamic-object-aware-egomotion",
+   "mut": "mut_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/pred_instructions.json",
+   "stated": null
+  },
+  {
+   "task": "dynamic-object-aware-egomotion",
+   "mut": "mut_missing",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/pred_instructions.json",
+   "stated": null
+  },
+  {
+   "task": "dynamic-object-aware-egomotion",
+   "mut": "mut_drop_key",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/pred_instructions.json",
+   "stated": null
+  },
+  {
+   "task": "earthquake-plate-calculation",
+   "mut": "mut_wrong_name",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/answer.json",
+   "stated": "stated"
+  },
+  {
+   "task": "earthquake-plate-calculation",
+   "mut": "mut_key_drift",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/answer.json",
+   "stated": "stated"
+  },
+  {
+   "task": "earthquake-plate-calculation",
+   "mut": "mut_wrap",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/answer.json",
+   "stated": "partly"
+  },
+  {
+   "task": "earthquake-plate-calculation",
+   "mut": "mut_number_strings",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/answer.json",
+   "stated": "stated"
+  },
+  {
+   "task": "earthquake-plate-calculation",
+   "mut": "mut_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/answer.json",
+   "stated": null
+  },
+  {
+   "task": "earthquake-plate-calculation",
+   "mut": "mut_missing",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/answer.json",
+   "stated": null
+  },
+  {
+   "task": "earthquake-plate-calculation",
+   "mut": "mut_drop_key",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/answer.json",
+   "stated": null
+  },
+  {
+   "task": "earthquake-plate-calculation",
+   "mut": "mut_values",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/answer.json",
+   "stated": null
+  },
+  {
+   "task": "energy-ac-optimal-power-flow",
+   "mut": "mut_wrong_name",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": "stated"
+  },
+  {
+   "task": "energy-ac-optimal-power-flow",
+   "mut": "mut_key_drift",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": "stated"
+  },
+  {
+   "task": "energy-ac-optimal-power-flow",
+   "mut": "mut_wrap",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": "stated"
+  },
+  {
+   "task": "energy-ac-optimal-power-flow",
+   "mut": "mut_number_strings",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": "partly"
+  },
+  {
+   "task": "energy-ac-optimal-power-flow",
+   "mut": "mut_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/report.json",
+   "stated": null
+  },
+  {
+   "task": "energy-ac-optimal-power-flow",
+   "mut": "mut_missing",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": null
+  },
+  {
+   "task": "energy-ac-optimal-power-flow",
+   "mut": "mut_drop_key",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": null
+  },
+  {
+   "task": "energy-ac-optimal-power-flow",
+   "mut": "mut_values",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": null
+  },
+  {
+   "task": "energy-market-pricing",
+   "mut": "mut_wrong_name",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": "stated"
+  },
+  {
+   "task": "energy-market-pricing",
+   "mut": "mut_key_drift",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": "stated"
+  },
+  {
+   "task": "energy-market-pricing",
+   "mut": "mut_wrap",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": "stated"
+  },
+  {
+   "task": "energy-market-pricing",
+   "mut": "mut_number_strings",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": "partly"
+  },
+  {
+   "task": "energy-market-pricing",
+   "mut": "mut_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/report.json",
+   "stated": null
+  },
+  {
+   "task": "energy-market-pricing",
+   "mut": "mut_missing",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": null
+  },
+  {
+   "task": "energy-market-pricing",
+   "mut": "mut_drop_key",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": null
+  },
+  {
+   "task": "energy-market-pricing",
+   "mut": "mut_values",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": null
+  },
+  {
+   "task": "energy-unit-commitment",
+   "mut": "mut_wrong_name",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": "stated"
+  },
+  {
+   "task": "energy-unit-commitment",
+   "mut": "mut_key_drift",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": "stated"
+  },
+  {
+   "task": "energy-unit-commitment",
+   "mut": "mut_wrap",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": "stated"
+  },
+  {
+   "task": "energy-unit-commitment",
+   "mut": "mut_number_strings",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/report.json",
+   "stated": "stated"
+  },
+  {
+   "task": "energy-unit-commitment",
+   "mut": "mut_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/report.json",
+   "stated": null
+  },
+  {
+   "task": "energy-unit-commitment",
+   "mut": "mut_missing",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": null
+  },
+  {
+   "task": "energy-unit-commitment",
+   "mut": "mut_drop_key",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": null
+  },
+  {
+   "task": "energy-unit-commitment",
+   "mut": "mut_values",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": null
+  },
+  {
+   "task": "enterprise-information-search",
+   "mut": "mut_wrong_name",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/answer.json",
+   "stated": "stated"
+  },
+  {
+   "task": "enterprise-information-search",
+   "mut": "mut_wrap",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/answer.json",
+   "stated": "stated"
+  },
+  {
+   "task": "enterprise-information-search",
+   "mut": "mut_number_strings",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/answer.json",
+   "stated": "partly"
+  },
+  {
+   "task": "enterprise-information-search",
+   "mut": "mut_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/answer.json",
+   "stated": null
+  },
+  {
+   "task": "enterprise-information-search",
+   "mut": "mut_missing",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/answer.json",
+   "stated": null
+  },
+  {
+   "task": "enterprise-information-search",
+   "mut": "mut_drop_key",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/answer.json",
+   "stated": null
+  },
+  {
+   "task": "enterprise-information-search",
+   "mut": "mut_values",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/answer.json",
+   "stated": null
+  },
+  {
+   "task": "exam-block-sequencing",
+   "mut": "mut_wrong_name",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/output/metrics.json",
+   "stated": "stated"
+  },
+  {
+   "task": "exam-block-sequencing",
+   "mut": "mut_key_drift",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/output/metrics.json",
+   "stated": "stated"
+  },
+  {
+   "task": "exam-block-sequencing",
+   "mut": "mut_wrap",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/output/metrics.json",
+   "stated": "partly"
+  },
+  {
+   "task": "exam-block-sequencing",
+   "mut": "mut_number_strings",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/output/metrics.json",
+   "stated": "not_stated"
+  },
+  {
+   "task": "exam-block-sequencing",
+   "mut": "mut_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/output/metrics.json",
+   "stated": null
+  },
+  {
+   "task": "exam-block-sequencing",
+   "mut": "mut_missing",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/output/metrics.json",
+   "stated": null
+  },
+  {
+   "task": "exam-block-sequencing",
+   "mut": "mut_drop_key",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/output/metrics.json",
+   "stated": null
+  },
+  {
+   "task": "exam-block-sequencing",
+   "mut": "mut_values",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/output/metrics.json",
+   "stated": null
+  },
+  {
+   "task": "flood-risk-analysis",
+   "mut": "mut_wrong_name",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/output/flood_results.csv",
+   "stated": "stated"
+  },
+  {
+   "task": "flood-risk-analysis",
+   "mut": "mut_index_column",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/output/flood_results.csv",
+   "stated": "stated"
+  },
+  {
+   "task": "flood-risk-analysis",
+   "mut": "mut_rename_column",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/output/flood_results.csv",
+   "stated": "stated"
+  },
+  {
+   "task": "flood-risk-analysis",
+   "mut": "mut_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/output/flood_results.csv",
+   "stated": null
+  },
+  {
+   "task": "flood-risk-analysis",
+   "mut": "mut_missing",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/output/flood_results.csv",
+   "stated": null
+  },
+  {
+   "task": "flood-risk-analysis",
+   "mut": "mut_empty_cells",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/output/flood_results.csv",
+   "stated": null
+  },
+  {
+   "task": "flood-risk-analysis",
+   "mut": "mut_values",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/output/flood_results.csv",
+   "stated": null
+  },
+  {
+   "task": "grid-dispatch-operator",
+   "mut": "mut_wrong_name",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": "stated"
+  },
+  {
+   "task": "grid-dispatch-operator",
+   "mut": "mut_key_drift",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": "stated"
+  },
+  {
+   "task": "grid-dispatch-operator",
+   "mut": "mut_wrap",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": "stated"
+  },
+  {
+   "task": "grid-dispatch-operator",
+   "mut": "mut_number_strings",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": "partly"
+  },
+  {
+   "task": "grid-dispatch-operator",
+   "mut": "mut_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/report.json",
+   "stated": null
+  },
+  {
+   "task": "grid-dispatch-operator",
+   "mut": "mut_missing",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": null
+  },
+  {
+   "task": "grid-dispatch-operator",
+   "mut": "mut_drop_key",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": null
+  },
+  {
+   "task": "grid-dispatch-operator",
+   "mut": "mut_values",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": null
+  },
+  {
+   "task": "invoice-fraud-detection",
+   "mut": "mut_wrong_name",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/fraud_report.json",
+   "stated": "stated"
+  },
+  {
+   "task": "invoice-fraud-detection",
+   "mut": "mut_key_drift",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/fraud_report.json",
+   "stated": "stated"
+  },
+  {
+   "task": "invoice-fraud-detection",
+   "mut": "mut_wrap",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/fraud_report.json",
+   "stated": "stated"
+  },
+  {
+   "task": "invoice-fraud-detection",
+   "mut": "mut_number_strings",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/fraud_report.json",
+   "stated": "partly"
+  },
+  {
+   "task": "invoice-fraud-detection",
+   "mut": "mut_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/fraud_report.json",
+   "stated": null
+  },
+  {
+   "task": "invoice-fraud-detection",
+   "mut": "mut_missing",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/fraud_report.json",
+   "stated": null
+  },
+  {
+   "task": "invoice-fraud-detection",
+   "mut": "mut_drop_key",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/fraud_report.json",
+   "stated": null
+  },
+  {
+   "task": "invoice-fraud-detection",
+   "mut": "mut_values",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/fraud_report.json",
+   "stated": null
+  },
+  {
+   "task": "lab-unit-harmonization",
+   "mut": "mut_wrong_name",
+   "reward": "0.0",
+   "fail": true,
+   "file": "/root/ckd_lab_data_harmonized.csv",
+   "stated": "stated"
+  },
+  {
+   "task": "lab-unit-harmonization",
+   "mut": "mut_index_column",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/ckd_lab_data_harmonized.csv",
+   "stated": "partly"
+  },
+  {
+   "task": "lab-unit-harmonization",
+   "mut": "mut_scientific_same",
+   "reward": "0.958",
+   "fail": true,
+   "file": "/root/ckd_lab_data_harmonized.csv",
+   "stated": "stated"
+  },
+  {
+   "task": "lab-unit-harmonization",
+   "mut": "mut_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/ckd_lab_data_harmonized.csv",
+   "stated": null
+  },
+  {
+   "task": "lab-unit-harmonization",
+   "mut": "mut_missing",
+   "reward": "0.0",
+   "fail": true,
+   "file": "/root/ckd_lab_data_harmonized.csv",
+   "stated": null
+  },
+  {
+   "task": "lab-unit-harmonization",
+   "mut": "mut_empty_cells",
+   "reward": "0.979",
+   "fail": true,
+   "file": "/root/ckd_lab_data_harmonized.csv",
+   "stated": null
+  },
+  {
+   "task": "lab-unit-harmonization",
+   "mut": "mut_values",
+   "reward": "0.104",
+   "fail": true,
+   "file": "/root/ckd_lab_data_harmonized.csv",
+   "stated": null
+  },
+  {
+   "task": "lake-warming-attribution",
+   "mut": "mut_wrong_name",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/output/dominant_factor.csv",
+   "stated": "stated"
+  },
+  {
+   "task": "lake-warming-attribution",
+   "mut": "mut_index_column",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/output/dominant_factor.csv",
+   "stated": "stated"
+  },
+  {
+   "task": "lake-warming-attribution",
+   "mut": "mut_rename_column",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/output/dominant_factor.csv",
+   "stated": "stated"
+  },
+  {
+   "task": "lake-warming-attribution",
+   "mut": "mut_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/output/dominant_factor.csv",
+   "stated": null
+  },
+  {
+   "task": "lake-warming-attribution",
+   "mut": "mut_missing",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/output/dominant_factor.csv",
+   "stated": null
+  },
+  {
+   "task": "lake-warming-attribution",
+   "mut": "mut_empty_cells",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/output/dominant_factor.csv",
+   "stated": null
+  },
+  {
+   "task": "lake-warming-attribution",
+   "mut": "mut_values",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/output/dominant_factor.csv",
+   "stated": null
+  },
+  {
+   "task": "llm-prefix-cache-replay",
+   "mut": "mut_wrong_name",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": "stated"
+  },
+  {
+   "task": "llm-prefix-cache-replay",
+   "mut": "mut_key_drift",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": "stated"
+  },
+  {
+   "task": "llm-prefix-cache-replay",
+   "mut": "mut_wrap",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": "partly"
+  },
+  {
+   "task": "llm-prefix-cache-replay",
+   "mut": "mut_number_strings",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": "not_stated"
+  },
+  {
+   "task": "llm-prefix-cache-replay",
+   "mut": "mut_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/report.json",
+   "stated": null
+  },
+  {
+   "task": "llm-prefix-cache-replay",
+   "mut": "mut_missing",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": null
+  },
+  {
+   "task": "llm-prefix-cache-replay",
+   "mut": "mut_drop_key",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": null
+  },
+  {
+   "task": "llm-prefix-cache-replay",
+   "mut": "mut_values",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": null
+  },
+  {
+   "task": "manufacturing-codebook-normalization",
+   "mut": "mut_wrong_name",
+   "reward": "0",
+   "fail": true,
+   "file": "/app/output/solution.json",
+   "stated": "stated"
+  },
+  {
+   "task": "manufacturing-codebook-normalization",
+   "mut": "mut_wrap",
+   "reward": "0",
+   "fail": true,
+   "file": "/app/output/solution.json",
+   "stated": "stated"
+  },
+  {
+   "task": "manufacturing-codebook-normalization",
+   "mut": "mut_number_strings",
+   "reward": "1",
+   "fail": false,
+   "file": "/app/output/solution.json",
+   "stated": "partly"
+  },
+  {
+   "task": "manufacturing-codebook-normalization",
+   "mut": "mut_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/app/output/solution.json",
+   "stated": null
+  },
+  {
+   "task": "manufacturing-codebook-normalization",
+   "mut": "mut_missing",
+   "reward": "0",
+   "fail": true,
+   "file": "/app/output/solution.json",
+   "stated": null
+  },
+  {
+   "task": "manufacturing-codebook-normalization",
+   "mut": "mut_values",
+   "reward": "1",
+   "fail": false,
+   "file": "/app/output/solution.json",
+   "stated": null
+  },
+  {
+   "task": "manufacturing-equipment-maintenance",
+   "mut": "mut_wrong_name",
+   "reward": "0",
+   "fail": true,
+   "file": "/app/output/q01.json",
+   "stated": "stated"
+  },
+  {
+   "task": "manufacturing-equipment-maintenance",
+   "mut": "mut_key_drift",
+   "reward": "0",
+   "fail": true,
+   "file": "/app/output/q01.json",
+   "stated": "stated"
+  },
+  {
+   "task": "manufacturing-equipment-maintenance",
+   "mut": "mut_wrap",
+   "reward": "0",
+   "fail": true,
+   "file": "/app/output/q01.json",
+   "stated": "stated"
+  },
+  {
+   "task": "manufacturing-equipment-maintenance",
+   "mut": "mut_number_strings",
+   "reward": "1",
+   "fail": false,
+   "file": "/app/output/q01.json",
+   "stated": "stated"
+  },
+  {
+   "task": "manufacturing-equipment-maintenance",
+   "mut": "mut_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/app/output/q01.json",
+   "stated": null
+  },
+  {
+   "task": "manufacturing-equipment-maintenance",
+   "mut": "mut_missing",
+   "reward": "0",
+   "fail": true,
+   "file": "/app/output/q01.json",
+   "stated": null
+  },
+  {
+   "task": "manufacturing-equipment-maintenance",
+   "mut": "mut_drop_key",
+   "reward": "1",
+   "fail": false,
+   "file": "/app/output/q01.json",
+   "stated": null
+  },
+  {
+   "task": "manufacturing-equipment-maintenance",
+   "mut": "mut_values",
+   "reward": "0",
+   "fail": true,
+   "file": "/app/output/q01.json",
+   "stated": null
+  },
+  {
+   "task": "manufacturing-fjsp-optimization",
+   "mut": "mut_wrong_name",
+   "reward": "0",
+   "fail": true,
+   "file": "/app/output/schedule.csv",
+   "stated": "stated"
+  },
+  {
+   "task": "manufacturing-fjsp-optimization",
+   "mut": "mut_index_column",
+   "reward": "1",
+   "fail": false,
+   "file": "/app/output/schedule.csv",
+   "stated": "stated"
+  },
+  {
+   "task": "manufacturing-fjsp-optimization",
+   "mut": "mut_rename_column",
+   "reward": "0",
+   "fail": true,
+   "file": "/app/output/schedule.csv",
+   "stated": "stated"
+  },
+  {
+   "task": "manufacturing-fjsp-optimization",
+   "mut": "mut_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/app/output/schedule.csv",
+   "stated": null
+  },
+  {
+   "task": "manufacturing-fjsp-optimization",
+   "mut": "mut_missing",
+   "reward": "0",
+   "fail": true,
+   "file": "/app/output/schedule.csv",
+   "stated": null
+  },
+  {
+   "task": "manufacturing-fjsp-optimization",
+   "mut": "mut_empty_cells",
+   "reward": "0",
+   "fail": true,
+   "file": "/app/output/schedule.csv",
+   "stated": null
+  },
+  {
+   "task": "manufacturing-fjsp-optimization",
+   "mut": "mut_values",
+   "reward": "0",
+   "fail": true,
+   "file": "/app/output/schedule.csv",
+   "stated": null
+  },
+  {
+   "task": "mars-clouds-clustering",
+   "mut": "mut_wrong_name",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/pareto_frontier.csv",
+   "stated": "stated"
+  },
+  {
+   "task": "mars-clouds-clustering",
+   "mut": "mut_index_column",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/pareto_frontier.csv",
+   "stated": "stated"
+  },
+  {
+   "task": "mars-clouds-clustering",
+   "mut": "mut_rename_column",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/pareto_frontier.csv",
+   "stated": "stated"
+  },
+  {
+   "task": "mars-clouds-clustering",
+   "mut": "mut_scientific_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/pareto_frontier.csv",
+   "stated": "stated"
+  },
+  {
+   "task": "mars-clouds-clustering",
+   "mut": "mut_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/pareto_frontier.csv",
+   "stated": null
+  },
+  {
+   "task": "mars-clouds-clustering",
+   "mut": "mut_missing",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/pareto_frontier.csv",
+   "stated": null
+  },
+  {
+   "task": "mars-clouds-clustering",
+   "mut": "mut_empty_cells",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/pareto_frontier.csv",
+   "stated": null
+  },
+  {
+   "task": "mars-clouds-clustering",
+   "mut": "mut_values",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/pareto_frontier.csv",
+   "stated": null
+  },
+  {
+   "task": "multilingual-video-dubbing",
+   "mut": "mut_wrong_name",
+   "reward": "0",
+   "fail": true,
+   "file": "/outputs/report.json",
+   "stated": "stated"
+  },
+  {
+   "task": "multilingual-video-dubbing",
+   "mut": "mut_key_drift",
+   "reward": "0",
+   "fail": true,
+   "file": "/outputs/report.json",
+   "stated": "stated"
+  },
+  {
+   "task": "multilingual-video-dubbing",
+   "mut": "mut_wrap",
+   "reward": "0",
+   "fail": true,
+   "file": "/outputs/report.json",
+   "stated": "stated"
+  },
+  {
+   "task": "multilingual-video-dubbing",
+   "mut": "mut_number_strings",
+   "reward": "0",
+   "fail": true,
+   "file": "/outputs/report.json",
+   "stated": "partly"
+  },
+  {
+   "task": "multilingual-video-dubbing",
+   "mut": "mut_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/outputs/report.json",
+   "stated": null
+  },
+  {
+   "task": "multilingual-video-dubbing",
+   "mut": "mut_missing",
+   "reward": "0",
+   "fail": true,
+   "file": "/outputs/report.json",
+   "stated": null
+  },
+  {
+   "task": "multilingual-video-dubbing",
+   "mut": "mut_drop_key",
+   "reward": "0",
+   "fail": true,
+   "file": "/outputs/report.json",
+   "stated": null
+  },
+  {
+   "task": "multilingual-video-dubbing",
+   "mut": "mut_values",
+   "reward": "0",
+   "fail": true,
+   "file": "/outputs/report.json",
+   "stated": null
+  },
+  {
+   "task": "paratransit-routing",
+   "mut": "mut_wrong_name",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": "stated"
+  },
+  {
+   "task": "paratransit-routing",
+   "mut": "mut_wrap",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": "not_stated"
+  },
+  {
+   "task": "paratransit-routing",
+   "mut": "mut_number_strings",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": "not_stated"
+  },
+  {
+   "task": "paratransit-routing",
+   "mut": "mut_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/report.json",
+   "stated": null
+  },
+  {
+   "task": "paratransit-routing",
+   "mut": "mut_missing",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": null
+  },
+  {
+   "task": "paratransit-routing",
+   "mut": "mut_values",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/report.json",
+   "stated": null
+  },
+  {
+   "task": "pdf-excel-diff",
+   "mut": "mut_wrong_name",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/diff_report.json",
+   "stated": "stated"
+  },
+  {
+   "task": "pdf-excel-diff",
+   "mut": "mut_key_drift",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/diff_report.json",
+   "stated": "stated"
+  },
+  {
+   "task": "pdf-excel-diff",
+   "mut": "mut_wrap",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/diff_report.json",
+   "stated": "stated"
+  },
+  {
+   "task": "pdf-excel-diff",
+   "mut": "mut_number_strings",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/diff_report.json",
+   "stated": "stated"
+  },
+  {
+   "task": "pdf-excel-diff",
+   "mut": "mut_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/diff_report.json",
+   "stated": null
+  },
+  {
+   "task": "pdf-excel-diff",
+   "mut": "mut_missing",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/diff_report.json",
+   "stated": null
+  },
+  {
+   "task": "pdf-excel-diff",
+   "mut": "mut_drop_key",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/diff_report.json",
+   "stated": null
+  },
+  {
+   "task": "pdf-excel-diff",
+   "mut": "mut_values",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/diff_report.json",
+   "stated": null
+  },
+  {
+   "task": "radar-vital-signs",
+   "mut": "mut_wrong_name",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/results.csv",
+   "stated": "stated"
+  },
+  {
+   "task": "radar-vital-signs",
+   "mut": "mut_index_column",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/results.csv",
+   "stated": "stated"
+  },
+  {
+   "task": "radar-vital-signs",
+   "mut": "mut_rename_column",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/results.csv",
+   "stated": "stated"
+  },
+  {
+   "task": "radar-vital-signs",
+   "mut": "mut_scientific_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/results.csv",
+   "stated": "stated"
+  },
+  {
+   "task": "radar-vital-signs",
+   "mut": "mut_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/results.csv",
+   "stated": null
+  },
+  {
+   "task": "radar-vital-signs",
+   "mut": "mut_missing",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/results.csv",
+   "stated": null
+  },
+  {
+   "task": "radar-vital-signs",
+   "mut": "mut_empty_cells",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/results.csv",
+   "stated": null
+  },
+  {
+   "task": "radar-vital-signs",
+   "mut": "mut_values",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/results.csv",
+   "stated": null
+  },
+  {
+   "task": "sec-financial-report",
+   "mut": "mut_wrong_name",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/answers.json",
+   "stated": "stated"
+  },
+  {
+   "task": "sec-financial-report",
+   "mut": "mut_key_drift",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/answers.json",
+   "stated": "stated"
+  },
+  {
+   "task": "sec-financial-report",
+   "mut": "mut_wrap",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/answers.json",
+   "stated": "stated"
+  },
+  {
+   "task": "sec-financial-report",
+   "mut": "mut_number_strings",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/answers.json",
+   "stated": "stated"
+  },
+  {
+   "task": "sec-financial-report",
+   "mut": "mut_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/answers.json",
+   "stated": null
+  },
+  {
+   "task": "sec-financial-report",
+   "mut": "mut_missing",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/answers.json",
+   "stated": null
+  },
+  {
+   "task": "sec-financial-report",
+   "mut": "mut_drop_key",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/answers.json",
+   "stated": null
+  },
+  {
+   "task": "sec-financial-report",
+   "mut": "mut_values",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/answers.json",
+   "stated": null
+  },
+  {
+   "task": "software-dependency-audit",
+   "mut": "mut_wrong_name",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/security_audit.csv",
+   "stated": "stated"
+  },
+  {
+   "task": "software-dependency-audit",
+   "mut": "mut_index_column",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/security_audit.csv",
+   "stated": "stated"
+  },
+  {
+   "task": "software-dependency-audit",
+   "mut": "mut_scientific_same",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/security_audit.csv",
+   "stated": "not_stated"
+  },
+  {
+   "task": "software-dependency-audit",
+   "mut": "mut_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/security_audit.csv",
+   "stated": null
+  },
+  {
+   "task": "software-dependency-audit",
+   "mut": "mut_missing",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/security_audit.csv",
+   "stated": null
+  },
+  {
+   "task": "software-dependency-audit",
+   "mut": "mut_empty_cells",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/security_audit.csv",
+   "stated": null
+  },
+  {
+   "task": "software-dependency-audit",
+   "mut": "mut_values",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/security_audit.csv",
+   "stated": null
+  },
+  {
+   "task": "tictoc-unnecessary-abort-detection",
+   "mut": "mut_wrong_name",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/unnecessary_aborts.json",
+   "stated": "stated"
+  },
+  {
+   "task": "tictoc-unnecessary-abort-detection",
+   "mut": "mut_wrap",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/unnecessary_aborts.json",
+   "stated": "stated"
+  },
+  {
+   "task": "tictoc-unnecessary-abort-detection",
+   "mut": "mut_number_strings",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/unnecessary_aborts.json",
+   "stated": "stated"
+  },
+  {
+   "task": "tictoc-unnecessary-abort-detection",
+   "mut": "mut_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/root/unnecessary_aborts.json",
+   "stated": null
+  },
+  {
+   "task": "tictoc-unnecessary-abort-detection",
+   "mut": "mut_missing",
+   "reward": "0",
+   "fail": true,
+   "file": "/root/unnecessary_aborts.json",
+   "stated": null
+  },
+  {
+   "task": "tictoc-unnecessary-abort-detection",
+   "mut": "mut_values",
+   "reward": "0.000000000000",
+   "fail": true,
+   "file": "/root/unnecessary_aborts.json",
+   "stated": null
+  },
+  {
+   "task": "travel-planning",
+   "mut": "mut_wrong_name",
+   "reward": "0",
+   "fail": true,
+   "file": "/app/output/itinerary.json",
+   "stated": "stated"
+  },
+  {
+   "task": "travel-planning",
+   "mut": "mut_key_drift",
+   "reward": "0",
+   "fail": true,
+   "file": "/app/output/itinerary.json",
+   "stated": "stated"
+  },
+  {
+   "task": "travel-planning",
+   "mut": "mut_wrap",
+   "reward": "0",
+   "fail": true,
+   "file": "/app/output/itinerary.json",
+   "stated": "stated"
+  },
+  {
+   "task": "travel-planning",
+   "mut": "mut_number_strings",
+   "reward": "0",
+   "fail": true,
+   "file": "/app/output/itinerary.json",
+   "stated": "stated"
+  },
+  {
+   "task": "travel-planning",
+   "mut": "mut_same",
+   "reward": "1",
+   "fail": false,
+   "file": "/app/output/itinerary.json",
+   "stated": null
+  },
+  {
+   "task": "travel-planning",
+   "mut": "mut_missing",
+   "reward": "0",
+   "fail": true,
+   "file": "/app/output/itinerary.json",
+   "stated": null
+  },
+  {
+   "task": "travel-planning",
+   "mut": "mut_drop_key",
+   "reward": "1",
+   "fail": false,
+   "file": "/app/output/itinerary.json",
+   "stated": null
+  },
+  {
+   "task": "travel-planning",
+   "mut": "mut_values",
+   "reward": "0",
+   "fail": true,
+   "file": "/app/output/itinerary.json",
+   "stated": null
+  }
+ ],
+ "verdict": "the verifiers are strict on form"
+}

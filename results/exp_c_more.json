@@ -1,0 +1,1320 @@
+{
+ "labelled": {
+  "cells": 441,
+  "tasks": 78,
+  "gain": [
+   0.21618,
+   [
+    0.14778,
+    0.28636
+   ]
+  ],
+  "drop": [
+   -0.0155,
+   [
+    -0.05699,
+    0.02867
+   ]
+  ],
+  "S": [
+   -0.07168,
+   [
+    -0.3211,
+    0.12037
+   ]
+  ]
+ },
+ "conditional": {
+  "rate_without": [
+   0.31513,
+   [
+    0.18576,
+    0.44564
+   ]
+  ],
+  "rate_with": [
+   0.21789,
+   [
+    0.14986,
+    0.29693
+   ]
+  ],
+  "fall": [
+   0.09723,
+   [
+    -0.00794,
+    0.1983
+   ]
+  ],
+  "share_of_gain": [
+   0.21393,
+   [
+    -0.0206,
+    0.39949
+   ]
+  ],
+  "share_form_first": [
+   0.16183,
+   [
+    -0.01504,
+    0.32005
+   ]
+  ],
+  "share_form_last": [
+   0.26604,
+   [
+    -0.02559,
+    0.48485
+   ]
+  ],
+  "content_ok_without": [
+   0.35979,
+   [
+    0.28037,
+    0.44253
+   ]
+  ],
+  "content_ok_with": [
+   0.59146,
+   [
+    0.51364,
+    0.66631
+   ]
+  ]
+ },
+ "conditional_reader_A": {
+  "rate_without": [
+   0.31513,
+   [
+    0.18576,
+    0.44564
+   ]
+  ],
+  "rate_with": [
+   0.21789,
+   [
+    0.14986,
+    0.29693
+   ]
+  ],
+  "fall": [
+   0.09723,
+   [
+    -0.00794,
+    0.1983
+   ]
+  ],
+  "share_of_gain": [
+   0.21393,
+   [
+    -0.0206,
+    0.39949
+   ]
+  ],
+  "share_form_first": [
+   0.16183,
+   [
+    -0.01504,
+    0.32005
+   ]
+  ],
+  "share_form_last": [
+   0.26604,
+   [
+    -0.02559,
+    0.48485
+   ]
+  ],
+  "content_ok_without": [
+   0.35979,
+   [
+    0.28037,
+    0.44253
+   ]
+  ],
+  "content_ok_with": [
+   0.59146,
+   [
+    0.51364,
+    0.66631
+   ]
+  ]
+ },
+ "conditional_reader_B": {
+  "rate_without": [
+   0.3306,
+   [
+    0.19908,
+    0.46091
+   ]
+  ],
+  "rate_with": [
+   0.22678,
+   [
+    0.15714,
+    0.3075
+   ]
+  ],
+  "fall": [
+   0.10381,
+   [
+    3e-05,
+    0.20204
+   ]
+  ],
+  "share_of_gain": [
+   0.23203,
+   [
+    0.0001,
+    0.4148
+   ]
+  ],
+  "share_form_first": [
+   0.17677,
+   [
+    8e-05,
+    0.33408
+   ]
+  ],
+  "share_form_last": [
+   0.28729,
+   [
+    0.00012,
+    0.50089
+   ]
+  ],
+  "content_ok_without": [
+   0.3681,
+   [
+    0.28897,
+    0.45083
+   ]
+  ],
+  "content_ok_with": [
+   0.59826,
+   [
+    0.52192,
+    0.67194
+   ]
+  ]
+ },
+ "reader_A": {
+  "cells": 441,
+  "tasks": 78,
+  "gain": [
+   0.21618,
+   [
+    0.14778,
+    0.28636
+   ]
+  ],
+  "drop": [
+   -0.0155,
+   [
+    -0.05699,
+    0.02867
+   ]
+  ],
+  "S": [
+   -0.07168,
+   [
+    -0.3211,
+    0.12037
+   ]
+  ]
+ },
+ "reader_B": {
+  "cells": 441,
+  "tasks": 78,
+  "gain": [
+   0.21618,
+   [
+    0.14778,
+    0.28636
+   ]
+  ],
+  "drop": [
+   -0.01398,
+   [
+    -0.05531,
+    0.0303
+   ]
+  ],
+  "S": [
+   -0.06469,
+   [
+    -0.31023,
+    0.12772
+   ]
+  ]
+ },
+ "wide": {
+  "cells": 441,
+  "tasks": 78,
+  "gain": [
+   0.21618,
+   [
+    0.14778,
+    0.28636
+   ]
+  ],
+  "drop": [
+   0.02268,
+   [
+    -0.02558,
+    0.07517
+   ]
+  ],
+  "S": [
+   0.1049,
+   [
+    -0.13907,
+    0.31848
+   ]
+  ]
+ },
+ "pooled_counts": {
+  "without": {
+   "bug_match": 41,
+   "content": 804,
+   "pass": 326,
+   "form": 152
+  },
+  "with": {
+   "pass": 606,
+   "content": 510,
+   "form": 175,
+   "bug_match": 33
+  }
+ },
+ "both_form_and_content": {
+  "without": 143,
+  "with": 101
+ },
+ "june_reports": [
+  105,
+  [
+   "anthropic-claude-opus-4-5-20251101"
+  ],
+  12
+ ],
+ "without_june": {
+  "cells": 423,
+  "tasks": 66,
+  "gain": [
+   0.22222,
+   [
+    0.15105,
+    0.29566
+   ]
+  ],
+  "drop": [
+   -0.01182,
+   [
+    -0.05529,
+    0.03474
+   ]
+  ],
+  "S": [
+   -0.05319,
+   [
+    -0.2987,
+    0.1439
+   ]
+  ]
+ },
+ "conditional_without_june": {
+  "rate_without": [
+   0.31739,
+   [
+    0.186,
+    0.45136
+   ]
+  ],
+  "rate_with": [
+   0.21268,
+   [
+    0.1447,
+    0.29237
+   ]
+  ],
+  "fall": [
+   0.10471,
+   [
+    -0.00266,
+    0.20979
+   ]
+  ],
+  "share_of_gain": [
+   0.22594,
+   [
+    -0.00596,
+    0.41378
+   ]
+  ],
+  "share_form_first": [
+   0.1708,
+   [
+    -0.00437,
+    0.33192
+   ]
+  ],
+  "share_form_last": [
+   0.28108,
+   [
+    -0.00756,
+    0.50127
+   ]
+  ],
+  "content_ok_without": [
+   0.36249,
+   [
+    0.27989,
+    0.44965
+   ]
+  ],
+  "content_ok_with": [
+   0.59653,
+   [
+    0.51522,
+    0.67449
+   ]
+  ]
+ },
+ "without_june_registered": {
+  "cells": 423,
+  "tasks": 66,
+  "gain": [
+   0.22222,
+   [
+    0.15105,
+    0.29566
+   ]
+  ],
+  "drop": [
+   0.02561,
+   [
+    0.0,
+    0.05894
+   ]
+  ],
+  "S": [
+   0.11525,
+   [
+    0.0,
+    0.25984
+   ]
+  ]
+ },
+ "could_hide": {
+  "counts": {
+   "without": 53,
+   "with": 101
+  },
+  "hide": {
+   "cells": 441,
+   "tasks": 78,
+   "gain": [
+    0.21618,
+    [
+     0.14778,
+     0.28636
+    ]
+   ],
+   "drop": [
+    -0.03439,
+    [
+     -0.0603,
+     -0.00989
+    ]
+   ],
+   "S": [
+    -0.15909,
+    [
+     -0.33221,
+     -0.04229
+    ]
+   ]
+  },
+  "not_hide": {
+   "cells": 441,
+   "tasks": 78,
+   "gain": [
+    0.21618,
+    [
+     0.14778,
+     0.28636
+    ]
+   ],
+   "drop": [
+    0.0189,
+    [
+     -0.01231,
+     0.05483
+    ]
+   ],
+   "S": [
+    0.08741,
+    [
+     -0.06566,
+     0.24138
+    ]
+   ]
+  }
+ },
+ "three_runs": {
+  "cells": 407,
+  "tasks": 75,
+  "gain": [
+   0.22768,
+   [
+    0.15753,
+    0.30118
+   ]
+  ],
+  "drop": [
+   -0.00901,
+   [
+    -0.05288,
+    0.03751
+   ]
+  ],
+  "S": [
+   -0.03957,
+   [
+    -0.26943,
+    0.15139
+   ]
+  ]
+ },
+ "conditional_three_runs": {
+  "rate_without": [
+   0.31707,
+   [
+    0.18277,
+    0.45434
+   ]
+  ],
+  "rate_with": [
+   0.20811,
+   [
+    0.13903,
+    0.28824
+   ]
+  ],
+  "fall": [
+   0.10897,
+   [
+    0.00362,
+    0.21584
+   ]
+  ],
+  "share_of_gain": [
+   0.23341,
+   [
+    0.00846,
+    0.41953
+   ]
+  ],
+  "share_form_first": [
+   0.17677,
+   [
+    0.00613,
+    0.33508
+   ]
+  ],
+  "share_form_last": [
+   0.29005,
+   [
+    0.01046,
+    0.50706
+   ]
+  ],
+  "content_ok_without": [
+   0.36937,
+   [
+    0.285,
+    0.45627
+   ]
+  ],
+  "content_ok_with": [
+   0.60606,
+   [
+    0.52913,
+    0.68135
+   ]
+  ]
+ },
+ "runs_equal": {
+  "gain": [
+   0.21129,
+   [
+    0.14382,
+    0.28272
+   ]
+  ],
+  "drop": [
+   -0.01728,
+   [
+    -0.06167,
+    0.03029
+   ]
+  ],
+  "S": [
+   -0.0818,
+   [
+    -0.34715,
+    0.13098
+   ]
+  ]
+ },
+ "statements_in_v11": [
+  3465,
+  3565
+ ],
+ "same_statements": {
+  "cells": 375,
+  "tasks": 67,
+  "gain": [
+   0.22356,
+   [
+    0.144,
+    0.30688
+   ]
+  ],
+  "drop": [
+   -0.01733,
+   [
+    -0.06462,
+    0.03351
+   ]
+  ],
+  "S": [
+   -0.07753,
+   [
+    -0.35402,
+    0.1351
+   ]
+  ]
+ },
+ "disputed_form_without": {
+  "cells": 441,
+  "tasks": 78,
+  "gain": [
+   0.21618,
+   [
+    0.14778,
+    0.28636
+   ]
+  ],
+  "drop": [
+   -0.00265,
+   [
+    -0.04739,
+    0.04549
+   ]
+  ],
+  "S": [
+   -0.01224,
+   [
+    -0.25526,
+    0.2071
+   ]
+  ]
+ },
+ "disputed_form_with": {
+  "cells": 441,
+  "tasks": 78,
+  "gain": [
+   0.21618,
+   [
+    0.14778,
+    0.28636
+   ]
+  ],
+  "drop": [
+   -0.02532,
+   [
+    -0.07067,
+    0.02083
+   ]
+  ],
+  "S": [
+   -0.11713,
+   [
+    -0.40374,
+    0.08717
+   ]
+  ]
+ },
+ "no_report": {
+  "without": {
+   "runs": 386,
+   "pass": 64,
+   "zero": 278
+  },
+  "with": {
+   "runs": 393,
+   "pass": 132,
+   "zero": 214
+  }
+ },
+ "all_runs": {
+  "runs": 3426,
+  "form": {
+   "cells": 573,
+   "tasks": 87,
+   "gain": [
+    0.20273,
+    [
+     0.1436,
+     0.26374
+    ]
+   ],
+   "drop": [
+    -0.01163,
+    [
+     -0.04485,
+     0.02364
+    ]
+   ],
+   "S": [
+    -0.05739,
+    [
+     -0.25368,
+     0.10732
+    ]
+   ]
+  },
+  "unclassified": {
+   "cells": 573,
+   "tasks": 87,
+   "gain": [
+    0.20273,
+    [
+     0.1436,
+     0.26374
+    ]
+   ],
+   "drop": [
+    0.03578,
+    [
+     0.00911,
+     0.06615
+    ]
+   ],
+   "S": [
+    0.17647,
+    [
+     0.04724,
+     0.33021
+    ]
+   ]
+  }
+ },
+ "partial_reward_passes": 14,
+ "reward_rule_gain": [
+  0.20975,
+  [
+   0.14111,
+   0.28088
+  ]
+ ],
+ "types": {
+  "items": 473,
+  "agreement_and_kappa": [
+   0.8901,
+   0.8586
+  ],
+  "ties": 52,
+  "final": {
+   "name": 40,
+   "content": 123,
+   "type_format": 135,
+   "no_file": 97,
+   "missing_part": 70,
+   "unclear": 8
+  },
+  "of_form_items": {
+   "name": 40,
+   "content": 56,
+   "type_format": 133,
+   "no_file": 97,
+   "missing_part": 57,
+   "unclear": 5
+  },
+  "runs": {
+   "without": {
+    "name": 7,
+    "type_format": 60,
+    "no_file": 20,
+    "missing_part": 45,
+    "content": 6,
+    "several": 14
+   },
+   "with": {
+    "content": 24,
+    "no_file": 46,
+    "type_format": 55,
+    "name": 9,
+    "missing_part": 17,
+    "several": 24
+   }
+  },
+  "top_by_arm": {
+   "no_file": {
+    "without": [
+     [
+      "mars-clouds-clustering",
+      8
+     ],
+     [
+      "flink-query",
+      2
+     ],
+     [
+      "parallel-tfidf-search",
+      1
+     ],
+     [
+      "latex-formula-extraction",
+      1
+     ]
+    ],
+    "with": [
+     [
+      "quantum-numerical-simulation",
+      8
+     ],
+     [
+      "exoplanet-detection-period",
+      7
+     ],
+     [
+      "gravitational-wave-detection",
+      6
+     ],
+     [
+      "latex-formula-extraction",
+      6
+     ]
+    ]
+   },
+   "missing_part": {
+    "without": [
+     [
+      "offer-letter-generator",
+      18
+     ],
+     [
+      "sales-pivot-analysis",
+      12
+     ],
+     [
+      "shock-analysis-supply",
+      8
+     ],
+     [
+      "travel-planning",
+      5
+     ]
+    ],
+    "with": [
+     [
+      "offer-letter-generator",
+      3
+     ],
+     [
+      "shock-analysis-supply",
+      3
+     ],
+     [
+      "court-form-filling",
+      3
+     ],
+     [
+      "earthquake-phase-association",
+      3
+     ]
+    ]
+   },
+   "name": {
+    "without": [
+     [
+      "travel-planning",
+      4
+     ],
+     [
+      "civ6-adjacency-optimizer",
+      3
+     ]
+    ],
+    "with": [
+     [
+      "travel-planning",
+      4
+     ],
+     [
+      "civ6-adjacency-optimizer",
+      2
+     ],
+     [
+      "mars-clouds-clustering",
+      1
+     ],
+     [
+      "ada-bathroom-plan-repair",
+      1
+     ]
+    ]
+   },
+   "type_format": {
+    "without": [
+     [
+      "setup-fuzzing-py",
+      21
+     ],
+     [
+      "exceltable-in-ppt",
+      17
+     ],
+     [
+      "pptx-reference-formatting",
+      12
+     ],
+     [
+      "pddl-airport-planning",
+      3
+     ]
+    ],
+    "with": [
+     [
+      "setup-fuzzing-py",
+      20
+     ],
+     [
+      "exceltable-in-ppt",
+      8
+     ],
+     [
+      "pptx-reference-formatting",
+      6
+     ],
+     [
+      "xlsx-recover-data",
+      6
+     ]
+    ]
+   },
+   "content": {
+    "without": [
+     [
+      "powerlifting-coef-calc",
+      3
+     ],
+     [
+      "dialogue-parser",
+      2
+     ],
+     [
+      "lean4-proof",
+      1
+     ]
+    ],
+    "with": [
+     [
+      "weighted-gdp-calc",
+      9
+     ],
+     [
+      "lean4-proof",
+      3
+     ],
+     [
+      "energy-ac-optimal-power-flow",
+      3
+     ],
+     [
+      "dialogue-parser",
+      2
+     ]
+    ]
+   },
+   "unclear": {
+    "without": [],
+    "with": []
+   }
+  },
+  "top_tasks": {
+   "name": [
+    [
+     "travel-planning",
+     8
+    ],
+    [
+     "civ6-adjacency-optimizer",
+     5
+    ],
+    [
+     "mars-clouds-clustering",
+     1
+    ]
+   ],
+   "type_format": [
+    [
+     "setup-fuzzing-py",
+     41
+    ],
+    [
+     "exceltable-in-ppt",
+     25
+    ],
+    [
+     "pptx-reference-formatting",
+     18
+    ]
+   ],
+   "no_file": [
+    [
+     "mars-clouds-clustering",
+     8
+    ],
+    [
+     "exoplanet-detection-period",
+     8
+    ],
+    [
+     "quantum-numerical-simulation",
+     8
+    ]
+   ],
+   "missing_part": [
+    [
+     "offer-letter-generator",
+     21
+    ],
+    [
+     "sales-pivot-analysis",
+     13
+    ],
+    [
+     "shock-analysis-supply",
+     11
+    ]
+   ],
+   "content": [
+    [
+     "weighted-gdp-calc",
+     9
+    ],
+    [
+     "powerlifting-coef-calc",
+     5
+    ],
+    [
+     "dialogue-parser",
+     4
+    ]
+   ],
+   "several": [
+    [
+     "shock-analysis-supply",
+     18
+    ],
+    [
+     "shock-analysis-demand",
+     9
+    ],
+    [
+     "xlsx-recover-data",
+     3
+    ]
+   ]
+  }
+ },
+ "guide": {
+  "cells": 441,
+  "tasks": 78,
+  "gain": [
+   0.21618,
+   [
+    0.14778,
+    0.28636
+   ]
+  ],
+  "drop": [
+   0.0034,
+   [
+    -0.03469,
+    0.04471
+   ]
+  ],
+  "S": [
+   0.01573,
+   [
+    -0.19604,
+    0.18973
+   ]
+  ],
+  "counts": {
+   "without": 144,
+   "with": 145
+  }
+ },
+ "conditional_guide": {
+  "rate_without": [
+   0.3049,
+   [
+    0.17228,
+    0.43912
+   ]
+  ],
+  "rate_with": [
+   0.18454,
+   [
+    0.11583,
+    0.26521
+   ]
+  ],
+  "fall": [
+   0.12036,
+   [
+    0.01826,
+    0.21931
+   ]
+  ],
+  "share_of_gain": [
+   0.25661,
+   [
+    0.0435,
+    0.43484
+   ]
+  ],
+  "share_form_first": [
+   0.19737,
+   [
+    0.03162,
+    0.35184
+   ]
+  ],
+  "share_form_last": [
+   0.31584,
+   [
+    0.05492,
+    0.51965
+   ]
+  ],
+  "content_ok_without": [
+   0.3545,
+   [
+    0.27589,
+    0.43516
+   ]
+  ],
+  "content_ok_with": [
+   0.56727,
+   [
+    0.48995,
+    0.64196
+   ]
+  ]
+ },
+ "guide_no_file": {
+  "cells": 441,
+  "tasks": 78,
+  "gain": [
+   0.21618,
+   [
+    0.14778,
+    0.28636
+   ]
+  ],
+  "drop": [
+   0.01663,
+   [
+    -0.01572,
+    0.05316
+   ]
+  ],
+  "S": [
+   0.07692,
+   [
+    -0.08044,
+    0.23404
+   ]
+  ],
+  "counts": {
+   "without": 124,
+   "with": 99
+  }
+ },
+ "conditional_guide_no_file": {
+  "rate_without": [
+   0.27475,
+   [
+    0.13397,
+    0.41553
+   ]
+  ],
+  "rate_with": [
+   0.14226,
+   [
+    0.07692,
+    0.22023
+   ]
+  ],
+  "fall": [
+   0.13249,
+   [
+    0.03316,
+    0.23207
+   ]
+  ],
+  "share_of_gain": [
+   0.26939,
+   [
+    0.07159,
+    0.44439
+   ]
+  ],
+  "share_form_first": [
+   0.20824,
+   [
+    0.05263,
+    0.3655
+   ]
+  ],
+  "share_form_last": [
+   0.33054,
+   [
+    0.09059,
+    0.52735
+   ]
+  ],
+  "content_ok_without": [
+   0.33976,
+   [
+    0.26404,
+    0.41923
+   ]
+  ],
+  "content_ok_with": [
+   0.5393,
+   [
+    0.45727,
+    0.61796
+   ]
+  ]
+ },
+ "guide_no_file_part": {
+  "cells": 441,
+  "tasks": 78,
+  "gain": [
+   0.21618,
+   [
+    0.14778,
+    0.28636
+   ]
+  ],
+  "drop": [
+   0.00227,
+   [
+    -0.01655,
+    0.02386
+   ]
+  ],
+  "S": [
+   0.01049,
+   [
+    -0.08142,
+    0.11461
+   ]
+  ],
+  "counts": {
+   "without": 68,
+   "with": 64
+  }
+ },
+ "conditional_guide_no_file_part": {
+  "rate_without": [
+   0.17573,
+   [
+    0.05568,
+    0.30895
+   ]
+  ],
+  "rate_with": [
+   0.09801,
+   [
+    0.04154,
+    0.17026
+   ]
+  ],
+  "fall": [
+   0.07772,
+   [
+    0.0021,
+    0.15808
+   ]
+  ],
+  "share_of_gain": [
+   0.14592,
+   [
+    0.00383,
+    0.2998
+   ]
+  ],
+  "share_form_first": [
+   0.10747,
+   [
+    0.00267,
+    0.23376
+   ]
+  ],
+  "share_form_last": [
+   0.18437,
+   [
+    0.00508,
+    0.36856
+   ]
+  ],
+  "content_ok_without": [
+   0.29894,
+   [
+    0.22705,
+    0.37595
+   ]
+  ],
+  "content_ok_with": [
+   0.51285,
+   [
+    0.42934,
+    0.59338
+   ]
+  ]
+ },
+ "flips": {
+  "pairs": 57,
+  "form_only": 9,
+  "form_only_tasks": [
+   "exceltable-in-ppt",
+   "fix-build-agentops",
+   "mars-clouds-clustering",
+   "offer-letter-generator",
+   "pptx-reference-formatting",
+   "sales-pivot-analysis"
+  ]
+ },
+ "gain_weighted_form_share": {
+  "rules": 0.104,
+  "labels": 0.1775
+ },
+ "offer_letter_points": [
+  0.01134,
+  0.01134
+ ],
+ "label_changes": {
+  "0.1": 4,
+  "0.25": 9
+ }
+}

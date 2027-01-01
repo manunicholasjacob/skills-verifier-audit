@@ -1,0 +1,7 @@
+task	mutation	result_file	reward
+citation-check	ORACLE(rc=0)	/root/answer.json	1
+citation-check	mut_wrong_name	answers.json	0
+citation-check	mut_key_drift	answer.json	0
+citation-check	mut_wrap	answer.json	0
+citation-check	mut_same	answer.json	1
+citation-check	mut_missing	MISSING	0

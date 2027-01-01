@@ -1,0 +1,7 @@
+task	mutation	result_file	reward
+dialogue-parser	ORACLE(rc=0)	/app/dialogue.json	1
+dialogue-parser	mut_wrong_name	dialogues.json	0.167
+dialogue-parser	mut_wrap	dialogue.json	0.167
+dialogue-parser	mut_same	dialogue.json	1
+dialogue-parser	mut_missing	MISSING	0.167
+dialogue-parser	mut_drop_key	dialogue.json	0.167
