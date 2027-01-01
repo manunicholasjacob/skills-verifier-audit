@@ -61,3 +61,18 @@ decomposition is net.
 The test source shown to the readers is the pytest trace, which prints the test function up to the failing line, because
 the task version of these runs is unknown. The sample is drawn by `scripts/exp_c_sample.py`. Every number in the primary
 analysis is computed a second time by a separately written program, and any difference is explained.
+
+## Amendment 1 (1 Jan 2027, after the primary result and the accuracy check)
+The primary result with the frozen rules was known (S = 0.114, interval -0.002 to 0.259, verdict "between"). The two
+readers agreed on 90 of 94 sampled failures. They called 30 of the 34 failures that the rules put under form or nan
+form, and also 22 of the 60 that the rules put under content: missing files reported as FileNotFoundError, empty cells,
+wrong types, unfilled placeholders. The frozen rules therefore undercount form failures on new data.
+
+The sample is one of distinct failures, capped by task, so its error rates do not carry over to trials. Every distinct
+failure is therefore labelled: one item per (task, test, statement, error with numbers other than 0 masked). Two
+language-model readers (different models) label each item as form, content or unclear with the definitions used for the
+sample, blind to model, arm, the rule's label and the trial. A third reader decides where they differ. A trial keeps
+the documented-fault class where the rule finds one; otherwise it is content if any failing test is content or unclear,
+and form if all are form. Cells, drops, S, bootstrap and verdict thresholds are unchanged. This estimate is post hoc and
+is reported beside the registered one, which stays as it is. Sensitivity: unclear counted as form; each reader alone;
+no more than one task left out at a time; the three tasks named by Zhang and Long left out.

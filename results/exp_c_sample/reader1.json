@@ -1,0 +1,472 @@
+[
+ {
+  "id": 1,
+  "label": "content",
+  "reason": "Data rows include a state value outside the valid set; column itself readable"
+ },
+ {
+  "id": 2,
+  "label": "unclear",
+  "reason": "Node set is empty; cannot tell misnamed/missing key from parser that extracted nothing"
+ },
+ {
+  "id": 3,
+  "label": "content",
+  "reason": "Predicted codes share no tokens with codebook descriptions; predictions weak"
+ },
+ {
+  "id": 4,
+  "label": "content",
+  "reason": "P-wave picks are far from true arrivals; F1 is zero"
+ },
+ {
+  "id": 5,
+  "label": "form",
+  "reason": "Report is a dict rather than the required top-level list"
+ },
+ {
+  "id": 6,
+  "label": "form",
+  "reason": "Required attraction field holds an empty \"-\" placeholder"
+ },
+ {
+  "id": 7,
+  "label": "form",
+  "reason": "Cell D32 holds text where a number is expected; layout/type defect"
+ },
+ {
+  "id": 8,
+  "label": "form",
+  "reason": "answer.json missing"
+ },
+ {
+  "id": 9,
+  "label": "form",
+  "reason": "Markdown answer file missing"
+ },
+ {
+  "id": 10,
+  "label": "content",
+  "reason": "Simulation never enters emergency mode; controller behaves wrongly"
+ },
+ {
+  "id": 11,
+  "label": "content",
+  "reason": "Removed duration 72.85s far from true 254s"
+ },
+ {
+  "id": 12,
+  "label": "form",
+  "reason": "Required notes file missing"
+ },
+ {
+  "id": 13,
+  "label": "form",
+  "reason": "Excel output file missing"
+ },
+ {
+  "id": 14,
+  "label": "form",
+  "reason": "Hardcoded number in cell where a formula is required; layout/format defect"
+ },
+ {
+  "id": 15,
+  "label": "form",
+  "reason": "Cell E13 is empty (None), so arithmetic fails"
+ },
+ {
+  "id": 16,
+  "label": "form",
+  "reason": "Exported OBJ file is empty, containing no vertices"
+ },
+ {
+  "id": 17,
+  "label": "form",
+  "reason": "Excel output file missing"
+ },
+ {
+  "id": 18,
+  "label": "form",
+  "reason": "Output file out.txt does not exist"
+ },
+ {
+  "id": 19,
+  "label": "form",
+  "reason": "Solver succeeded; status string does not use the required wording"
+ },
+ {
+  "id": 20,
+  "label": "content",
+  "reason": "Routes serve too few trips versus reference quality threshold"
+ },
+ {
+  "id": 21,
+  "label": "content",
+  "reason": "SNR values differ from expected beyond tolerance"
+ },
+ {
+  "id": 22,
+  "label": "form",
+  "reason": "SNR cell is NaN for the first row"
+ },
+ {
+  "id": 23,
+  "label": "content",
+  "reason": "Wrong set of links identified; extra ferris_wheel link exported"
+ },
+ {
+  "id": 24,
+  "label": "form",
+  "reason": "LnZ_HP column has no readable numeric values"
+ },
+ {
+  "id": 25,
+  "label": "content",
+  "reason": "Extracted six formulas instead of five; wrong set of items"
+ },
+ {
+  "id": 26,
+  "label": "content",
+  "reason": "No drone command meets tracking and overshoot criteria"
+ },
+ {
+  "id": 27,
+  "label": "form",
+  "reason": "Q04 is a dict rather than the required list"
+ },
+ {
+  "id": 28,
+  "label": "form",
+  "reason": "loss.npz missing from the working directory"
+ },
+ {
+  "id": 29,
+  "label": "form",
+  "reason": "Inverse rate cell reads as NaN"
+ },
+ {
+  "id": 30,
+  "label": "unclear",
+  "reason": "Phrase absent from PDF; cannot tell unfilled field from different wording, text truncated"
+ },
+ {
+  "id": 31,
+  "label": "content",
+  "reason": "Detection rule lacks request-body buffer, so rule logic is wrong"
+ },
+ {
+  "id": 32,
+  "label": "form",
+  "reason": "CSV for case 1 missing"
+ },
+ {
+  "id": 33,
+  "label": "content",
+  "reason": "Rationales present but do not reference the record context"
+ },
+ {
+  "id": 34,
+  "label": "form",
+  "reason": "Tokens field is a text string, not numeric"
+ },
+ {
+  "id": 35,
+  "label": "content",
+  "reason": "Rule fails to alert on a malicious request"
+ },
+ {
+  "id": 36,
+  "label": "form",
+  "reason": "itinerary.json missing"
+ },
+ {
+  "id": 37,
+  "label": "content",
+  "reason": "Extracted room polygon overlaps reference too little"
+ },
+ {
+  "id": 38,
+  "label": "content",
+  "reason": "Wigner diagonal sum numerically wrong"
+ },
+ {
+  "id": 39,
+  "label": "content",
+  "reason": "Code still imports javax.validation; migration not done"
+ },
+ {
+  "id": 40,
+  "label": "content",
+  "reason": "None of the detected segments match true segments"
+ },
+ {
+  "id": 41,
+  "label": "form",
+  "reason": "Font size attribute missing from title run properties"
+ },
+ {
+  "id": 42,
+  "label": "content",
+  "reason": "Operation scheduled earlier than its allowed anchor time"
+ },
+ {
+  "id": 43,
+  "label": "form",
+  "reason": "Node text field is null rather than a string"
+ },
+ {
+  "id": 44,
+  "label": "content",
+  "reason": "Heart rate estimates wrong for five of fifteen recordings"
+ },
+ {
+  "id": 45,
+  "label": "form",
+  "reason": "Cell reads as NaN after saving; original value unreadable"
+ },
+ {
+  "id": 46,
+  "label": "form",
+  "reason": "Template placeholders left unfilled"
+ },
+ {
+  "id": 47,
+  "label": "content",
+  "reason": "Gradient values numerically wrong"
+ },
+ {
+  "id": 48,
+  "label": "form",
+  "reason": "Sheet contains no pivot table object"
+ },
+ {
+  "id": 49,
+  "label": "form",
+  "reason": "pred_instructions.json missing"
+ },
+ {
+  "id": 50,
+  "label": "content",
+  "reason": "Author names still present in the papers; redaction failed"
+ },
+ {
+  "id": 51,
+  "label": "form",
+  "reason": "Sheet named CFC_data instead of CFC data"
+ },
+ {
+  "id": 52,
+  "label": "form",
+  "reason": "Excel output file missing"
+ },
+ {
+  "id": 53,
+  "label": "content",
+  "reason": "Chart shows four sector colors instead of five; visualization wrong"
+ },
+ {
+  "id": 54,
+  "label": "form",
+  "reason": "CSV has extra header row and index column, giving 1001x1001"
+ },
+ {
+  "id": 55,
+  "label": "content",
+  "reason": "Some required terms found, others omitted from the written reason text"
+ },
+ {
+  "id": 56,
+  "label": "form",
+  "reason": "pred_dyn_masks.npz missing"
+ },
+ {
+  "id": 57,
+  "label": "form",
+  "reason": "detection_results.csv missing"
+ },
+ {
+  "id": 58,
+  "label": "form",
+  "reason": "Violation found but rule identifier misnamed (missing _range suffix)"
+ },
+ {
+  "id": 59,
+  "label": "form",
+  "reason": "answer.txt missing"
+ },
+ {
+  "id": 60,
+  "label": "form",
+  "reason": "index.html missing"
+ },
+ {
+  "id": 61,
+  "label": "form",
+  "reason": "Markdown answer file missing"
+ },
+ {
+  "id": 62,
+  "label": "content",
+  "reason": "Schedule violates generator startup capacity constraint"
+ },
+ {
+  "id": 63,
+  "label": "form",
+  "reason": "Function returns four-element tuple instead of the required three"
+ },
+ {
+  "id": 64,
+  "label": "form",
+  "reason": "Cell still holds unfilled ??? placeholder"
+ },
+ {
+  "id": 65,
+  "label": "content",
+  "reason": "Wrong Python version environment used (3.12 rather than 3.10)"
+ },
+ {
+  "id": 66,
+  "label": "form",
+  "reason": "pareto_frontier.csv missing"
+ },
+ {
+  "id": 67,
+  "label": "form",
+  "reason": "PWT sheet column C is empty"
+ },
+ {
+  "id": 68,
+  "label": "form",
+  "reason": "flood_results.csv missing"
+ },
+ {
+  "id": 69,
+  "label": "content",
+  "reason": "Flink program crashes from wrong runtime mode with unbounded source"
+ },
+ {
+  "id": 70,
+  "label": "form",
+  "reason": "Dubbed video file missing"
+ },
+ {
+  "id": 71,
+  "label": "form",
+  "reason": "pred_instructions.json missing"
+ },
+ {
+  "id": 72,
+  "label": "form",
+  "reason": "PDFs have zero pages and no text; missing or unreadable"
+ },
+ {
+  "id": 73,
+  "label": "content",
+  "reason": "Generated speech scored too low for naturalness"
+ },
+ {
+  "id": 74,
+  "label": "content",
+  "reason": "Wrong dominant factor named (airtemplake rather than heat)"
+ },
+ {
+  "id": 75,
+  "label": "form",
+  "reason": "results.csv missing"
+ },
+ {
+  "id": 76,
+  "label": "form",
+  "reason": "Q05 is a dict rather than the required list"
+ },
+ {
+  "id": 77,
+  "label": "content",
+  "reason": "Reported cost disagrees with cost computed from dispatch"
+ },
+ {
+  "id": 78,
+  "label": "content",
+  "reason": "One employee wrongly flagged as modified"
+ },
+ {
+  "id": 79,
+  "label": "content",
+  "reason": "Generator output below its minimum bound"
+ },
+ {
+  "id": 80,
+  "label": "form",
+  "reason": "Cells hold formula text instead of readable numeric values"
+ },
+ {
+  "id": 81,
+  "label": "content",
+  "reason": "No deleted employees found where 15 expected"
+ },
+ {
+  "id": 82,
+  "label": "content",
+  "reason": "Repaired project still fails to build"
+ },
+ {
+  "id": 83,
+  "label": "content",
+  "reason": "Mean confidence for known predictions too low"
+ },
+ {
+  "id": 84,
+  "label": "form",
+  "reason": "List has 20 records where exactly 10 are required"
+ },
+ {
+  "id": 85,
+  "label": "content",
+  "reason": "PPGETMODE constant value computed wrongly"
+ },
+ {
+  "id": 86,
+  "label": "form",
+  "reason": "style.css missing at required path"
+ },
+ {
+  "id": 87,
+  "label": "content",
+  "reason": "Cruise speed overshoots the limit; controller behaves wrongly"
+ },
+ {
+  "id": 88,
+  "label": "content",
+  "reason": "Reported objective differs from recomputed cost"
+ },
+ {
+  "id": 89,
+  "label": "form",
+  "reason": "pareto_frontier.csv missing"
+ },
+ {
+  "id": 90,
+  "label": "form",
+  "reason": "Q02 is a dict rather than the required list"
+ },
+ {
+  "id": 91,
+  "label": "form",
+  "reason": "itinerary.json missing"
+ },
+ {
+  "id": 92,
+  "label": "content",
+  "reason": "Deleted employee set empty versus expected set"
+ },
+ {
+  "id": 93,
+  "label": "form",
+  "reason": "answer.json missing"
+ },
+ {
+  "id": 94,
+  "label": "form",
+  "reason": "pareto_frontier.csv missing"
+ }
+]

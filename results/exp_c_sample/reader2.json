@@ -1,0 +1,472 @@
+[
+ {
+  "id": 1,
+  "label": "content",
+  "reason": "Source rows include a territory outside valid states; wrong set of data kept."
+ },
+ {
+  "id": 2,
+  "label": "form",
+  "reason": "Node collection is empty; required output content absent."
+ },
+ {
+  "id": 3,
+  "label": "content",
+  "reason": "Predicted codes have no keyword overlap with source spans."
+ },
+ {
+  "id": 4,
+  "label": "content",
+  "reason": "Picks produced but P-wave F1 is zero."
+ },
+ {
+  "id": 5,
+  "label": "form",
+  "reason": "Report is a dict where a list is expected."
+ },
+ {
+  "id": 6,
+  "label": "form",
+  "reason": "Attraction left as '-' placeholder."
+ },
+ {
+  "id": 7,
+  "label": "form",
+  "reason": "Cell holds a string where a number is expected."
+ },
+ {
+  "id": 8,
+  "label": "form",
+  "reason": "Output file missing."
+ },
+ {
+  "id": 9,
+  "label": "form",
+  "reason": "Output file missing."
+ },
+ {
+  "id": 10,
+  "label": "content",
+  "reason": "Simulation never enters emergency mode."
+ },
+ {
+  "id": 11,
+  "label": "content",
+  "reason": "Removed duration far from truth."
+ },
+ {
+  "id": 12,
+  "label": "form",
+  "reason": "Required note file missing."
+ },
+ {
+  "id": 13,
+  "label": "form",
+  "reason": "Output workbook missing."
+ },
+ {
+  "id": 14,
+  "label": "form",
+  "reason": "Hardcoded number where a formula is required."
+ },
+ {
+  "id": 15,
+  "label": "form",
+  "reason": "Source cell is empty (None), unreadable by verifier."
+ },
+ {
+  "id": 16,
+  "label": "content",
+  "reason": "Exported mesh has no vertices; program output wrong."
+ },
+ {
+  "id": 17,
+  "label": "form",
+  "reason": "Output workbook missing."
+ },
+ {
+  "id": 18,
+  "label": "form",
+  "reason": "Output file missing."
+ },
+ {
+  "id": 19,
+  "label": "form",
+  "reason": "Status string uses different wording than accepted keywords; solve succeeded."
+ },
+ {
+  "id": 20,
+  "label": "content",
+  "reason": "Routes serve too few trips."
+ },
+ {
+  "id": 21,
+  "label": "content",
+  "reason": "SNR values wrong."
+ },
+ {
+  "id": 22,
+  "label": "form",
+  "reason": "SNR cell is NaN."
+ },
+ {
+  "id": 23,
+  "label": "content",
+  "reason": "Extra link directory found; wrong set of parts."
+ },
+ {
+  "id": 24,
+  "label": "form",
+  "reason": "Required HP-filter column has no readable values."
+ },
+ {
+  "id": 25,
+  "label": "content",
+  "reason": "Found six formulas instead of five; wrong item set."
+ },
+ {
+  "id": 26,
+  "label": "content",
+  "reason": "Controller fails all success criteria."
+ },
+ {
+  "id": 27,
+  "label": "form",
+  "reason": "Dict where a JSON list is required."
+ },
+ {
+  "id": 28,
+  "label": "unclear",
+  "reason": "Missing file is described as ground truth; unclear who should supply it."
+ },
+ {
+  "id": 29,
+  "label": "form",
+  "reason": "Table cell reads NaN."
+ },
+ {
+  "id": 30,
+  "label": "content",
+  "reason": "Required claim wording absent from filled form."
+ },
+ {
+  "id": 31,
+  "label": "content",
+  "reason": "Detection rule omits request-body matching."
+ },
+ {
+  "id": 32,
+  "label": "form",
+  "reason": "Required CSV file missing."
+ },
+ {
+  "id": 33,
+  "label": "content",
+  "reason": "Rationales not grounded in record context."
+ },
+ {
+  "id": 34,
+  "label": "form",
+  "reason": "Text in numeric field."
+ },
+ {
+  "id": 35,
+  "label": "content",
+  "reason": "Rule fails to alert on positive case."
+ },
+ {
+  "id": 36,
+  "label": "form",
+  "reason": "Output file missing."
+ },
+ {
+  "id": 37,
+  "label": "content",
+  "reason": "Extracted room polygon is wrong."
+ },
+ {
+  "id": 38,
+  "label": "content",
+  "reason": "Computed Wigner values wrong."
+ },
+ {
+  "id": 39,
+  "label": "content",
+  "reason": "Code still uses javax; migration not performed."
+ },
+ {
+  "id": 40,
+  "label": "content",
+  "reason": "Detected segments all wrong."
+ },
+ {
+  "id": 41,
+  "label": "form",
+  "reason": "Font size attribute not set in run properties."
+ },
+ {
+  "id": 42,
+  "label": "content",
+  "reason": "Schedule starts operation before its anchor."
+ },
+ {
+  "id": 43,
+  "label": "form",
+  "reason": "Required text field is null."
+ },
+ {
+  "id": 44,
+  "label": "content",
+  "reason": "Heart-rate estimates inaccurate."
+ },
+ {
+  "id": 45,
+  "label": "form",
+  "reason": "Unchanged cell now reads NaN."
+ },
+ {
+  "id": 46,
+  "label": "form",
+  "reason": "Template placeholders left unfilled."
+ },
+ {
+  "id": 47,
+  "label": "content",
+  "reason": "Gradient values numerically wrong."
+ },
+ {
+  "id": 48,
+  "label": "form",
+  "reason": "Required pivot table is absent from sheet."
+ },
+ {
+  "id": 49,
+  "label": "form",
+  "reason": "Output file missing."
+ },
+ {
+  "id": 50,
+  "label": "content",
+  "reason": "Authors not redacted; processing failed its purpose."
+ },
+ {
+  "id": 51,
+  "label": "form",
+  "reason": "Sheet named CFC_data instead of CFC data."
+ },
+ {
+  "id": 52,
+  "label": "form",
+  "reason": "Output workbook missing."
+ },
+ {
+  "id": 53,
+  "label": "content",
+  "reason": "Visualization shows four sector colors instead of five."
+ },
+ {
+  "id": 54,
+  "label": "form",
+  "reason": "Grid is 1001x1001, apparently axis header row and column included."
+ },
+ {
+  "id": 55,
+  "label": "content",
+  "reason": "Appeal reason lacks required facts."
+ },
+ {
+  "id": 56,
+  "label": "form",
+  "reason": "Output file missing."
+ },
+ {
+  "id": 57,
+  "label": "form",
+  "reason": "Output file missing."
+ },
+ {
+  "id": 58,
+  "label": "form",
+  "reason": "Violation rule identifier misnamed, missing '_range' suffix."
+ },
+ {
+  "id": 59,
+  "label": "form",
+  "reason": "Output file missing."
+ },
+ {
+  "id": 60,
+  "label": "form",
+  "reason": "index.html missing."
+ },
+ {
+  "id": 61,
+  "label": "form",
+  "reason": "Output file missing."
+ },
+ {
+  "id": 62,
+  "label": "content",
+  "reason": "Schedule violates startup capacity constraint."
+ },
+ {
+  "id": 63,
+  "label": "form",
+  "reason": "Returns four-element tuple instead of three."
+ },
+ {
+  "id": 64,
+  "label": "form",
+  "reason": "Cell still holds '???' placeholder."
+ },
+ {
+  "id": 65,
+  "label": "content",
+  "reason": "Wrong Python version used for environment."
+ },
+ {
+  "id": 66,
+  "label": "form",
+  "reason": "Output file missing."
+ },
+ {
+  "id": 67,
+  "label": "form",
+  "reason": "Required data column is empty."
+ },
+ {
+  "id": 68,
+  "label": "form",
+  "reason": "Output file missing."
+ },
+ {
+  "id": 69,
+  "label": "content",
+  "reason": "Program crashes at runtime."
+ },
+ {
+  "id": 70,
+  "label": "form",
+  "reason": "Output video missing."
+ },
+ {
+  "id": 71,
+  "label": "form",
+  "reason": "Output file missing."
+ },
+ {
+  "id": 72,
+  "label": "form",
+  "reason": "Output PDFs have zero pages; effectively missing."
+ },
+ {
+  "id": 73,
+  "label": "content",
+  "reason": "Speech naturalness score too low."
+ },
+ {
+  "id": 74,
+  "label": "content",
+  "reason": "Wrong dominant factor reported."
+ },
+ {
+  "id": 75,
+  "label": "form",
+  "reason": "Predictions file missing."
+ },
+ {
+  "id": 76,
+  "label": "form",
+  "reason": "Dict where a JSON list is required."
+ },
+ {
+  "id": 77,
+  "label": "content",
+  "reason": "Reported cost disagrees with dispatch."
+ },
+ {
+  "id": 78,
+  "label": "content",
+  "reason": "Extra employee flagged as modified."
+ },
+ {
+  "id": 79,
+  "label": "content",
+  "reason": "Generator dispatched outside bounds."
+ },
+ {
+  "id": 80,
+  "label": "form",
+  "reason": "Cells read as unevaluated formula strings rather than values."
+ },
+ {
+  "id": 81,
+  "label": "content",
+  "reason": "Found no deleted employees."
+ },
+ {
+  "id": 82,
+  "label": "content",
+  "reason": "Build still fails."
+ },
+ {
+  "id": 83,
+  "label": "content",
+  "reason": "Confidence values too low on average."
+ },
+ {
+  "id": 84,
+  "label": "form",
+  "reason": "Twenty entries where exactly ten are required."
+ },
+ {
+  "id": 85,
+  "label": "content",
+  "reason": "Wrong ioctl constant value."
+ },
+ {
+  "id": 86,
+  "label": "form",
+  "reason": "Required style.css file missing."
+ },
+ {
+  "id": 87,
+  "label": "content",
+  "reason": "Controller overshoots speed limit."
+ },
+ {
+  "id": 88,
+  "label": "content",
+  "reason": "Reported objective differs from recomputed cost."
+ },
+ {
+  "id": 89,
+  "label": "form",
+  "reason": "Output file missing."
+ },
+ {
+  "id": 90,
+  "label": "form",
+  "reason": "Dict where a JSON list is required."
+ },
+ {
+  "id": 91,
+  "label": "form",
+  "reason": "Output file missing."
+ },
+ {
+  "id": 92,
+  "label": "content",
+  "reason": "Deleted employees not detected."
+ },
+ {
+  "id": 93,
+  "label": "form",
+  "reason": "Output file missing."
+ },
+ {
+  "id": 94,
+  "label": "form",
+  "reason": "Output file missing."
+ }
+]

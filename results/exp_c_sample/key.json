@@ -1,0 +1,848 @@
+[
+ {
+  "id": 1,
+  "task": "sales-pivot-analysis",
+  "test": "TestSourceDataContent::test_state_values_are_valid",
+  "kind": "content",
+  "model": "anthropic-claude-opus-4-6",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/sales-pivot-analysis__paper-v1-JpKRR92-0003"
+ },
+ {
+  "id": 2,
+  "task": "dialogue-parser",
+  "test": "test_narrative_content",
+  "kind": "content",
+  "model": "google-gemini-3-flash-preview",
+  "arm": "with",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/dialogue-parser__paper-v1-fnpqq8L-0002"
+ },
+ {
+  "id": 3,
+  "task": "manufacturing-codebook-normalization",
+  "test": "test_T11_semantic_alignment_should_hold",
+  "kind": "content",
+  "model": "anthropic-claude-opus-4-5-20251101",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/manufacturing-codebook-normalization__paper-v1-Z9ojLvK-0003"
+ },
+ {
+  "id": 4,
+  "task": "seismic-phase-picking",
+  "test": "test_p_f1_threshold",
+  "kind": "content",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/seismic-phase-picking__paper-v1-KL29Lo6-0002"
+ },
+ {
+  "id": 5,
+  "task": "invoice-fraud-detection",
+  "test": "TestOutputs::test_content",
+  "kind": "content",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "with",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/invoice-fraud-detection__paper-v1-N4d3GUZ-0001"
+ },
+ {
+  "id": 6,
+  "task": "travel-planning",
+  "test": "test_attractions_non_empty",
+  "kind": "form",
+  "model": "anthropic-claude-opus-4-5-20251101",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/travel-planning__paper-v1-FyQXHpa-0002"
+ },
+ {
+  "id": 7,
+  "task": "shock-analysis-demand",
+  "test": "test_na_scenarios_assumptions",
+  "kind": "content",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/shock-analysis-demand__paper-v1-QGUdLtA-0001"
+ },
+ {
+  "id": 8,
+  "task": "enterprise-information-search",
+  "test": "TestOutputs::test_tokens_efficient",
+  "kind": "form",
+  "model": "anthropic-claude-opus-4-5-20251101",
+  "arm": "with",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/enterprise-information-search__paper-v1-VKZsLF3-0001"
+ },
+ {
+  "id": 9,
+  "task": "latex-formula-extraction",
+  "test": "TestFormulaContent::test_formulas_render_match_expected",
+  "kind": "content",
+  "model": "anthropic-claude-opus-4-6",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/latex-formula-extraction__paper-v1-nJUB7oM-0001"
+ },
+ {
+  "id": 10,
+  "task": "adaptive-cruise-control",
+  "test": "TestSafety::test_safety",
+  "kind": "form",
+  "model": "anthropic-claude-opus-4-6",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/adaptive-cruise-control__paper-v1-ACL7nvm-0002"
+ },
+ {
+  "id": 11,
+  "task": "video-silence-remover",
+  "test": "test_total_removed_duration",
+  "kind": "content",
+  "model": "anthropic-claude-opus-4-5-20251101",
+  "arm": "without",
+  "trial": "runner03-opus45-20260615T233011Z/video-silence-remover__trial-1__runner03"
+ },
+ {
+  "id": 12,
+  "task": "fix-build-agentops",
+  "test": "test_note_exists",
+  "kind": "form",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "with",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/fix-build-agentops__paper-v1-79NsNwU-0001"
+ },
+ {
+  "id": 13,
+  "task": "reserves-at-risk-calc",
+  "test": "test_formulas_present",
+  "kind": "form",
+  "model": "google-gemini-3-flash-preview",
+  "arm": "with",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/reserves-at-risk-calc__paper-v1-Ys3VW7y-0002"
+ },
+ {
+  "id": 14,
+  "task": "shock-analysis-demand",
+  "test": "test_weo_data_has_formulas",
+  "kind": "content",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/shock-analysis-demand__paper-v1-QGUdLtA-0001"
+ },
+ {
+  "id": 15,
+  "task": "xlsx-recover-data",
+  "test": "test_cross_sheet_consistency",
+  "kind": "content",
+  "model": "google-gemini-3-pro-preview",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/xlsx-recover-data__paper-v1-diHTDf4-0001"
+ },
+ {
+  "id": 16,
+  "task": "threejs-structure-parser",
+  "test": "TestMeshExport::test_link_meshes_match_ground_truth",
+  "kind": "content",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/threejs-structure-parser__paper-v1-qcqx7cC-0001"
+ },
+ {
+  "id": 17,
+  "task": "reserves-at-risk-calc",
+  "test": "test_no_errors_or_macros",
+  "kind": "form",
+  "model": "google-gemini-3-flash-preview",
+  "arm": "with",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/reserves-at-risk-calc__paper-v1-Ys3VW7y-0002"
+ },
+ {
+  "id": 18,
+  "task": "flink-query",
+  "test": "test_output_matches_expected",
+  "kind": "form",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/flink-query__paper-v1-vozvnx5-0003"
+ },
+ {
+  "id": 19,
+  "task": "energy-ac-optimal-power-flow",
+  "test": "TestFeasibility::test_solver_status",
+  "kind": "content",
+  "model": "anthropic-claude-opus-4-5-20251101",
+  "arm": "with",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/energy-ac-optimal-power-flow__paper-v1-xsLpTdq-0003"
+ },
+ {
+  "id": 20,
+  "task": "paratransit-routing",
+  "test": "test_reference_quality",
+  "kind": "content",
+  "model": "anthropic-claude-opus-4-5-20251101",
+  "arm": "without",
+  "trial": "runner03-opus45-20260616T071630Z/paratransit-routing__trial-2__runner03"
+ },
+ {
+  "id": 21,
+  "task": "gravitational-wave-detection",
+  "test": "TestGravitationalWaveDetection::test_matches_expected_result",
+  "kind": "content",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/gravitational-wave-detection__paper-v1-mcrXqG6-0001"
+ },
+ {
+  "id": 22,
+  "task": "gravitational-wave-detection",
+  "test": "TestGravitationalWaveDetection::test_result_satisfies_grid_search_constraints",
+  "kind": "content",
+  "model": "openai-gpt-5.2-codex",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/gravitational-wave-detection__paper-v1-rEB6Fb3-0001"
+ },
+ {
+  "id": 23,
+  "task": "threejs-structure-parser",
+  "test": "TestMeshExport::test_part_meshes_match_ground_truth",
+  "kind": "content",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/threejs-structure-parser__paper-v1-NPaKMHM-0002"
+ },
+ {
+  "id": 24,
+  "task": "shock-analysis-supply",
+  "test": "test_hp_filter_setup",
+  "kind": "content",
+  "model": "anthropic-claude-opus-4-5-20251101",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/shock-analysis-supply__paper-v1-aSLs4Yq-0001"
+ },
+ {
+  "id": 25,
+  "task": "latex-formula-extraction",
+  "test": "TestFormulaContent::test_formula_count_matches",
+  "kind": "content",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/latex-formula-extraction__paper-v1-Kv42SqB-0001"
+ },
+ {
+  "id": 26,
+  "task": "drone-planning-control",
+  "test": "TestSuccessCount::test_count_successful_commands",
+  "kind": "content",
+  "model": "anthropic-claude-opus-4-5-20251101",
+  "arm": "without",
+  "trial": "runner03-opus45-20260615T233011Z/drone-planning-control__trial-1__runner03"
+ },
+ {
+  "id": 27,
+  "task": "manufacturing-equipment-maintenance",
+  "test": "test_Q04_conveyor_loose",
+  "kind": "form",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "with",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/manufacturing-equipment-maintenance__paper-v1-T5P7VLj-0002"
+ },
+ {
+  "id": 28,
+  "task": "simpo-code-reproduction",
+  "test": "test_outputs",
+  "kind": "form",
+  "model": "anthropic-claude-sonnet-4-5-20250929",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/simpo-code-reproduction__paper-v1-fVF657N-0002"
+ },
+ {
+  "id": 29,
+  "task": "exceltable-in-ppt",
+  "test": "test_inverse_rate_updated",
+  "kind": "nan_value",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/exceltable-in-ppt__paper-v1-HocSaLT-0003"
+ },
+ {
+  "id": 30,
+  "task": "court-form-filling",
+  "test": "TestRequiredContent::test_content_present",
+  "kind": "content",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/court-form-filling__paper-v1-HpCfu75-0002"
+ },
+ {
+  "id": 31,
+  "task": "suricata-custom-exfil",
+  "test": "TestRuleQuality::test_rule_is_not_trivially_overbroad",
+  "kind": "content",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "with",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/suricata-custom-exfil__paper-v1-yxHCZU2-0002"
+ },
+ {
+  "id": 32,
+  "task": "quantum-numerical-simulation",
+  "test": "test_wigner_values_match_reference",
+  "kind": "content",
+  "model": "openai-gpt-5.2-codex",
+  "arm": "with",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/quantum-numerical-simulation__paper-v1-SWEwsxU-0003"
+ },
+ {
+  "id": 33,
+  "task": "manufacturing-codebook-normalization",
+  "test": "test_T14_rationale_should_reference_context_often",
+  "kind": "content",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/manufacturing-codebook-normalization__paper-v1-2zYUHFx-0001"
+ },
+ {
+  "id": 34,
+  "task": "enterprise-information-search",
+  "test": "TestOutputs::test_tokens_efficient",
+  "kind": "form",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/enterprise-information-search__paper-v1-Bm6aU6L-0002"
+ },
+ {
+  "id": 35,
+  "task": "suricata-custom-exfil",
+  "test": "TestGeneratedPcaps::test_generated_pos_3",
+  "kind": "content",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/suricata-custom-exfil__paper-v1-EPQNFxA-0003"
+ },
+ {
+  "id": 36,
+  "task": "travel-planning",
+  "test": "test_no_flights_in_transportation",
+  "kind": "content",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "with",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/travel-planning__paper-v1-ReA6DxK-0002"
+ },
+ {
+  "id": 37,
+  "task": "ada-bathroom-plan-repair",
+  "test": "TestAdaBathroomRepairOutputs::test_layer_inventory_and_original_extraction_match_cad",
+  "kind": "content",
+  "model": "anthropic-claude-opus-4-5-20251101",
+  "arm": "without",
+  "trial": "runner03-opus45-20260616T053202Z/ada-bathroom-plan-repair__trial-2__runner03"
+ },
+ {
+  "id": 38,
+  "task": "quantum-numerical-simulation",
+  "test": "test_wigner_diagonal_sum_matches_reference",
+  "kind": "content",
+  "model": "anthropic-claude-opus-4-5-20251101",
+  "arm": "without",
+  "trial": "runner03-opus45-20260616T054431Z/quantum-numerical-simulation__trial-2__runner03"
+ },
+ {
+  "id": 39,
+  "task": "spring-boot-jakarta-migration",
+  "test": "TestJakartaNamespace::test_jakarta_validation_present",
+  "kind": "content",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "with",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/spring-boot-jakarta-migration__paper-v1-3xudoJ8-0003"
+ },
+ {
+  "id": 40,
+  "task": "video-silence-remover",
+  "test": "test_segment_detection_precision",
+  "kind": "content",
+  "model": "anthropic-claude-opus-4-5-20251101",
+  "arm": "without",
+  "trial": "runner03-opus45-20260615T233011Z/video-silence-remover__trial-1__runner03"
+ },
+ {
+  "id": 41,
+  "task": "pptx-reference-formatting",
+  "test": "test_titles_fit_single_line",
+  "kind": "content",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/pptx-reference-formatting__paper-v1-c8EBmVn-0003"
+ },
+ {
+  "id": 42,
+  "task": "manufacturing-fjsp-optimization",
+  "test": "test_L3_local_minimal_right_shift_in_precedence_aware_order",
+  "kind": "content",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/manufacturing-fjsp-optimization__paper-v1-3KZbzGV-0002"
+ },
+ {
+  "id": 43,
+  "task": "dialogue-parser",
+  "test": "test_system_basics",
+  "kind": "form",
+  "model": "anthropic-claude-opus-4-5-20251101",
+  "arm": "with",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/dialogue-parser__paper-v1-nciorHu-0003"
+ },
+ {
+  "id": 44,
+  "task": "radar-vital-signs",
+  "test": "test_heart_rate",
+  "kind": "content",
+  "model": "anthropic-claude-opus-4-5-20251101",
+  "arm": "without",
+  "trial": "runner03-opus45-20260615T224046Z/radar-vital-signs__trial-1__runner03"
+ },
+ {
+  "id": 45,
+  "task": "exceltable-in-ppt",
+  "test": "test_other_cells_unchanged",
+  "kind": "nan_value",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/exceltable-in-ppt__paper-v1-HocSaLT-0003"
+ },
+ {
+  "id": 46,
+  "task": "offer-letter-generator",
+  "test": "test_no_remaining_placeholders",
+  "kind": "form",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/offer-letter-generator__paper-v1-5BAtub6-0001"
+ },
+ {
+  "id": 47,
+  "task": "jax-computing-basics",
+  "test": "TestNumericalCorrectness::test_allclose",
+  "kind": "content",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/jax-computing-basics__paper-v1-3cn6X84-0002"
+ },
+ {
+  "id": 48,
+  "task": "sales-pivot-analysis",
+  "test": "TestPivotTableConfiguration::test_pivot_row_is_state",
+  "kind": "content",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/sales-pivot-analysis__paper-v1-JYPMqRm-0003"
+ },
+ {
+  "id": 49,
+  "task": "dynamic-object-aware-egomotion",
+  "test": "TestInstructionsFormat::test_is_dict",
+  "kind": "content",
+  "model": "anthropic-claude-opus-4-5-20251101",
+  "arm": "with",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/dynamic-object-aware-egomotion__paper-v1-rX8rUVE-0001"
+ },
+ {
+  "id": 50,
+  "task": "paper-anonymizer",
+  "test": "test_authors_redacted",
+  "kind": "content",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/paper-anonymizer__paper-v1-JFQgzPq-0001"
+ },
+ {
+  "id": 51,
+  "task": "shock-analysis-supply",
+  "test": "test_required_sheets_exist",
+  "kind": "content",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "with",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/shock-analysis-supply__paper-v1-YpAoh3g-0003"
+ },
+ {
+  "id": 52,
+  "task": "reserves-at-risk-calc",
+  "test": "test_step1_volatility_calculations",
+  "kind": "form",
+  "model": "google-gemini-3-flash-preview",
+  "arm": "with",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/reserves-at-risk-calc__paper-v1-Ys3VW7y-0002"
+ },
+ {
+  "id": 53,
+  "task": "data-to-d3",
+  "test": "test_sector_clustering",
+  "kind": "form",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/data-to-d3__paper-v1-ncuxEJT-0003"
+ },
+ {
+  "id": 54,
+  "task": "quantum-numerical-simulation",
+  "test": "test_grid_dimensions",
+  "kind": "content",
+  "model": "anthropic-claude-opus-4-5-20251101",
+  "arm": "with",
+  "trial": "runner03-opus45-20260616T130340Z/quantum-numerical-simulation__trial-3__runner03"
+ },
+ {
+  "id": 55,
+  "task": "edit-pdf",
+  "test": "test_form_appeal_reason",
+  "kind": "content",
+  "model": "anthropic-claude-opus-4-5-20251101",
+  "arm": "without",
+  "trial": "runner03-opus45-20260616T064633Z/edit-pdf__trial-2__runner03"
+ },
+ {
+  "id": 56,
+  "task": "dynamic-object-aware-egomotion",
+  "test": "TestOutputFilesExist::test_dyn_masks_exists",
+  "kind": "form",
+  "model": "anthropic-claude-opus-4-5-20251101",
+  "arm": "with",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/dynamic-object-aware-egomotion__paper-v1-rX8rUVE-0001"
+ },
+ {
+  "id": 57,
+  "task": "gravitational-wave-detection",
+  "test": "TestGravitationalWaveDetection::test_output_file_exists",
+  "kind": "form",
+  "model": "google-gemini-3-pro-preview",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/gravitational-wave-detection__paper-v1-xfK8EVJ-0002"
+ },
+ {
+  "id": 58,
+  "task": "ada-bathroom-plan-repair",
+  "test": "TestAdaBathroomRepairOutputs::test_violation_list_is_consistent_with_plan_view_rules",
+  "kind": "content",
+  "model": "anthropic-claude-opus-4-5-20251101",
+  "arm": "with",
+  "trial": "runner03-opus45-20260616T060447Z/ada-bathroom-plan-repair__trial-2__runner03"
+ },
+ {
+  "id": 59,
+  "task": "financial-modeling-qa",
+  "test": "TestOutputs::test_answer_file_exists",
+  "kind": "form",
+  "model": "openai-gpt-5.2-codex",
+  "arm": "with",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/financial-modeling-qa__paper-v1-cY8aAGD-0003"
+ },
+ {
+  "id": 60,
+  "task": "data-to-d3",
+  "test": "test_tooltips_non_etf_and_etf",
+  "kind": "content",
+  "model": "google-gemini-3-pro-preview",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/data-to-d3__paper-v1-hLsY3ze-0003"
+ },
+ {
+  "id": 61,
+  "task": "latex-formula-extraction",
+  "test": "TestFilesPresent::test_answer_file_exists",
+  "kind": "form",
+  "model": "anthropic-claude-opus-4-6",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/latex-formula-extraction__paper-v1-nJUB7oM-0001"
+ },
+ {
+  "id": 62,
+  "task": "energy-unit-commitment",
+  "test": "TestThermalFeasibility::test_deliverable_reserve_and_ramping",
+  "kind": "content",
+  "model": "anthropic-claude-opus-4-5-20251101",
+  "arm": "without",
+  "trial": "runner03-opus45-20260615T233011Z/energy-unit-commitment__trial-1__runner03"
+ },
+ {
+  "id": 63,
+  "task": "adaptive-cruise-control",
+  "test": "TestACCSystem::test_acc_system",
+  "kind": "form",
+  "model": "google-gemini-3-pro-preview",
+  "arm": "with",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/adaptive-cruise-control__paper-v1-q8faezt-0001"
+ },
+ {
+  "id": 64,
+  "task": "xlsx-recover-data",
+  "test": "test_growth_values",
+  "kind": "content",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/xlsx-recover-data__paper-v1-Ev3m3Q6-0002"
+ },
+ {
+  "id": 65,
+  "task": "simpo-code-reproduction",
+  "test": "test_outputs",
+  "kind": "form",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/simpo-code-reproduction__paper-v1-jo8oGRA-0002"
+ },
+ {
+  "id": 66,
+  "task": "mars-clouds-clustering",
+  "test": "TestParetoFrontier::test_required_columns",
+  "kind": "form",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/mars-clouds-clustering__paper-v1-wRQERDp-0003"
+ },
+ {
+  "id": 67,
+  "task": "shock-analysis-supply",
+  "test": "test_data_collection",
+  "kind": "content",
+  "model": "anthropic-claude-opus-4-5-20251101",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/shock-analysis-supply__paper-v1-aSLs4Yq-0001"
+ },
+ {
+  "id": 68,
+  "task": "flood-risk-analysis",
+  "test": "TestFloodDetection::test_csv_output_exists",
+  "kind": "form",
+  "model": "google-gemini-3-flash-preview",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/flood-risk-analysis__paper-v1-VfyVkGM-0001"
+ },
+ {
+  "id": 69,
+  "task": "flink-query",
+  "test": "test_flink_job_runs",
+  "kind": "content",
+  "model": "anthropic-claude-opus-4-5-20251101",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/flink-query__paper-v1-cCxXJ22-0003"
+ },
+ {
+  "id": 70,
+  "task": "multilingual-video-dubbing",
+  "test": "TestProfessionalMastering::test_metric_01_files_existence",
+  "kind": "form",
+  "model": "google-gemini-3-flash-preview",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/multilingual-video-dubbing__paper-v1-BKptSPh-0002"
+ },
+ {
+  "id": 71,
+  "task": "dynamic-object-aware-egomotion",
+  "test": "TestOutputFilesExist::test_pred_instructions_exists",
+  "kind": "form",
+  "model": "anthropic-claude-opus-4-5-20251101",
+  "arm": "with",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/dynamic-object-aware-egomotion__paper-v1-rX8rUVE-0001"
+ },
+ {
+  "id": 72,
+  "task": "paper-anonymizer",
+  "test": "test_structural_integrity",
+  "kind": "content",
+  "model": "google-gemini-3-flash-preview",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/paper-anonymizer__paper-v1-teZg7K8-0002"
+ },
+ {
+  "id": 73,
+  "task": "multilingual-video-dubbing",
+  "test": "TestProfessionalMastering::test_metric_08_speech_naturalness",
+  "kind": "content",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/multilingual-video-dubbing__paper-v1-KjUakPv-0002"
+ },
+ {
+  "id": 74,
+  "task": "lake-warming-attribution",
+  "test": "TestLakeWarmingAttribution::test_dominant_factor",
+  "kind": "content",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/lake-warming-attribution__paper-v1-34wXvnW-0001"
+ },
+ {
+  "id": 75,
+  "task": "seismic-phase-picking",
+  "test": "test_s_f1_threshold",
+  "kind": "content",
+  "model": "google-gemini-3-flash-preview",
+  "arm": "with",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/seismic-phase-picking__paper-v1-NyJeTaC-0002"
+ },
+ {
+  "id": 76,
+  "task": "manufacturing-equipment-maintenance",
+  "test": "test_Q05_best_run_per_board_family_loose",
+  "kind": "form",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "with",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/manufacturing-equipment-maintenance__paper-v1-T5P7VLj-0002"
+ },
+ {
+  "id": 77,
+  "task": "energy-ac-optimal-power-flow",
+  "test": "TestOptimality::test_cost_matches_gencost",
+  "kind": "content",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/energy-ac-optimal-power-flow__paper-v1-H4RooHh-0003"
+ },
+ {
+  "id": 78,
+  "task": "pdf-excel-diff",
+  "test": "TestModifiedEmployees::test_correct_modified_ids",
+  "kind": "content",
+  "model": "anthropic-claude-opus-4-5-20251101",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/pdf-excel-diff__paper-v1-qsCSn3G-0002"
+ },
+ {
+  "id": 79,
+  "task": "grid-dispatch-operator",
+  "test": "TestFeasibility::test_generator_bounds",
+  "kind": "content",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/grid-dispatch-operator__paper-v1-8rMzo4Q-0001"
+ },
+ {
+  "id": 80,
+  "task": "weighted-gdp-calc",
+  "test": "TestStep1DataValues::test_exports_values",
+  "kind": "content",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/weighted-gdp-calc__paper-v1-aCdH2FS-0001"
+ },
+ {
+  "id": 81,
+  "task": "pdf-excel-diff",
+  "test": "TestDeletedEmployees::test_correct_deleted_count",
+  "kind": "content",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "with",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/pdf-excel-diff__paper-v1-VNj9B3L-0003"
+ },
+ {
+  "id": 82,
+  "task": "fix-build-google-auto",
+  "test": "test_build_success",
+  "kind": "content",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/fix-build-google-auto__paper-v1-BHAYKZW-0003"
+ },
+ {
+  "id": 83,
+  "task": "manufacturing-codebook-normalization",
+  "test": "test_T09_confidence_valid_and_well_separated",
+  "kind": "content",
+  "model": "anthropic-claude-sonnet-4-5-20250929",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/manufacturing-codebook-normalization__paper-v1-QmetjV6-0001"
+ },
+ {
+  "id": 84,
+  "task": "energy-ac-optimal-power-flow",
+  "test": "TestSchema::test_most_loaded_branches",
+  "kind": "form",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "with",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/energy-ac-optimal-power-flow__paper-v1-h76NF8q-0001"
+ },
+ {
+  "id": 85,
+  "task": "syzkaller-ppdev-syzlang",
+  "test": "TestConstantValues::test_ioctl_and_mode_constant_values",
+  "kind": "content",
+  "model": "google-gemini-3-flash-preview",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/syzkaller-ppdev-syzlang__paper-v1-dXxikK3-0003"
+ },
+ {
+  "id": 86,
+  "task": "data-to-d3",
+  "test": "test_output_structure_and_files",
+  "kind": "form",
+  "model": "google-gemini-3-pro-preview",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/data-to-d3__paper-v1-hLsY3ze-0003"
+ },
+ {
+  "id": 87,
+  "task": "adaptive-cruise-control",
+  "test": "TestSpeedControl::test_speed_control",
+  "kind": "content",
+  "model": "anthropic-claude-sonnet-4-5-20250929",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/adaptive-cruise-control__paper-v1-Zs5syWG-0002"
+ },
+ {
+  "id": 88,
+  "task": "energy-unit-commitment",
+  "test": "TestCostAndQuality::test_reported_cost_matches_schedule",
+  "kind": "content",
+  "model": "anthropic-claude-opus-4-5-20251101",
+  "arm": "without",
+  "trial": "runner03-opus45-20260615T233011Z/energy-unit-commitment__trial-1__runner03"
+ },
+ {
+  "id": 89,
+  "task": "mars-clouds-clustering",
+  "test": "TestParetoFrontier::test_hyperparameter_ranges",
+  "kind": "form",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/mars-clouds-clustering__paper-v1-wRQERDp-0003"
+ },
+ {
+  "id": 90,
+  "task": "manufacturing-equipment-maintenance",
+  "test": "test_minimal_schema_guards_loose",
+  "kind": "form",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "with",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/manufacturing-equipment-maintenance__paper-v1-T5P7VLj-0002"
+ },
+ {
+  "id": 91,
+  "task": "travel-planning",
+  "test": "test_plan_file_exists",
+  "kind": "form",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "with",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/travel-planning__paper-v1-ReA6DxK-0002"
+ },
+ {
+  "id": 92,
+  "task": "pdf-excel-diff",
+  "test": "TestIntegration::test_full_comparison",
+  "kind": "content",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "with",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/pdf-excel-diff__paper-v1-VNj9B3L-0003"
+ },
+ {
+  "id": 93,
+  "task": "enterprise-information-search",
+  "test": "TestOutputs::test_answer_structure_and_values",
+  "kind": "form",
+  "model": "anthropic-claude-opus-4-5-20251101",
+  "arm": "with",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/enterprise-information-search__paper-v1-VKZsLF3-0001"
+ },
+ {
+  "id": 94,
+  "task": "mars-clouds-clustering",
+  "test": "TestParetoFrontier::test_result_file_exists",
+  "kind": "form",
+  "model": "anthropic-claude-haiku-4-5-20251001",
+  "arm": "without",
+  "trial": "2026-01-29__paper-v1-xiangyi-completed-selected3/mars-clouds-clustering__paper-v1-wRQERDp-0003"
+ }
+]
