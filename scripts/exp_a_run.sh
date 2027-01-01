@@ -23,7 +23,7 @@ if [ "$hour" -ge 13 ] && [ "$hour" -lt 23 ] && [ "${FORCE_IDLE:-0}" != 1 ]; then
   echo "inside 13:00 to 23:00 UTC; set FORCE_IDLE=1 only if the machine is idle" >&2; exit 2
 fi
 
-MUTS="mut_wrong_name mut_missing mut_key_drift mut_wrapper mut_scientific mut_drop_key mut_index_column mut_rename_column mut_empty_cells"
+MUTS="mut_wrong_name mut_missing mut_key_drift mut_wrapper mut_scientific mut_drop_key mut_index_column mut_rename_column mut_empty_cells mut_values"
 TASKS=${*:-$("$PY" -I -c "import json;print(' '.join(sorted({t['task'] for t in json.load(open('results/robustness_v1.1.json'))['mutation_trials']})))")}
 
 reward() {  # run the official verifier in container $1, print reward

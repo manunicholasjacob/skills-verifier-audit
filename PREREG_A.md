@@ -34,3 +34,12 @@ Primary outcome: only the six form-only mutations (neighbouring file name, camel
 notation, stray index column, renamed column). The missing file, dropped field and empty cell lose content and are reported
 separately. The runner logs oracle exit codes, runs the official verifier twice on the unmodified oracle output, and keeps a task
 only if both runs score 1. The "stated" labels will be made before any run and the method of labelling recorded with them.
+
+## Amendment 2 (1 Jan 2027, before any run)
+1. Runs move from the laptop to GitHub-hosted Linux runners, one job per task, so the laptop lock and hours no longer
+   apply. Ten containers or fewer run at once. Each verifier call is limited to 30 minutes.
+2. A content control is added: `mut_values` multiplies every number in the file by 1.1 (integers are rounded and moved by
+   at least 1). It is reported next to the form-only mutations and is not part of the primary outcome.
+3. The "stated" labels are made by a language model from `task.md` alone, before any run, and recorded as such.
+4. Runs on unmodified oracle output may be used to debug the runner. No mutated run is looked at before the runner is
+   final.
