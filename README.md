@@ -96,6 +96,8 @@ file into a folder of its own.
 
 DATA_DIR holds the per-test reports, rewards and configurations of 14 directories of the Hugging Face dataset
 `benchflow/skillsbench-leaderboard`, revision f104580. `results/exp_c.json` is the registered estimate.
+Quoted statements and error lines in it are cut at 160 characters and e-mail addresses and phone numbers are masked
+(`scripts/trim_exp_c.py`); the same was applied afterwards to the four earlier commits that hold this file.
 `results/exp_c_sample/` is the blind accuracy sample, which showed that the text rules miss form failures.
 `results/exp_c_labels/` holds the labels of all 988 distinct failures by `claude-opus-5-6` (A, and the third
 reading) and `claude-sonnet-5-6` (B), made on 1 January 2027 after the registered result was known.
