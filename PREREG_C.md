@@ -56,3 +56,8 @@ agreement, and S recomputed with the error rates this gives. The labels are reco
 Pytest stops at the first failed assertion in a test function, so a form failure can hide a content failure, and the
 drop in form failures is closer to an upper bound. A skill can also turn a form failure into a content failure; the
 decomposition is net.
+
+## Notes added before any report was read (1 Jan 2027)
+The test source shown to the readers is the pytest trace, which prints the test function up to the failing line, because
+the task version of these runs is unknown. The sample is drawn by `scripts/exp_c_sample.py`. Every number in the primary
+analysis is computed a second time by a separately written program, and any difference is explained.
