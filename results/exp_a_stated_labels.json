@@ -1,0 +1,1004 @@
+{
+ "made": "1 January 2027, by a large language model from task.md alone, before any run",
+ "labels": {
+  "3d-scan-calc": {
+   "file": "/root/mass_report.json",
+   "file_name": {
+    "label": "stated",
+    "quote": "`/root/mass_report.json`"
+   },
+   "key_or_column_names": {
+    "label": "stated",
+    "quote": "\"main_part_mass\": 12345.67,\n \"material_id\": 42"
+   },
+   "top_level_shape": {
+    "label": "stated",
+    "quote": "{\n \"main_part_mass\""
+   },
+   "column_set": {
+    "label": "na",
+    "quote": ""
+   },
+   "number_format": {
+    "label": "partly",
+    "quote": "\"main_part_mass\": 12345.67"
+   },
+   "empty_values": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  },
+  "ada-bathroom-plan-repair": {
+   "file": "repaired_layout.json",
+   "file_name": {
+    "label": "stated",
+    "quote": "- `repaired_layout.json`"
+   },
+   "key_or_column_names": {
+    "label": "partly",
+    "quote": "`knee_toe_clearance: true` and a `knee_clearance` object"
+   },
+   "top_level_shape": {
+    "label": "not_stated",
+    "quote": ""
+   },
+   "column_set": {
+    "label": "na",
+    "quote": ""
+   },
+   "number_format": {
+    "label": "not_stated",
+    "quote": ""
+   },
+   "empty_values": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  },
+  "azure-bgp-oscillation-route-leak": {
+   "file": "/app/output/oscillation_report.json",
+   "file_name": {
+    "label": "stated",
+    "quote": "`/app/output/oscillation_report.json`"
+   },
+   "key_or_column_names": {
+    "label": "stated",
+    "quote": "using the format below"
+   },
+   "top_level_shape": {
+    "label": "stated",
+    "quote": "{\n  \"oscillation_detected\""
+   },
+   "column_set": {
+    "label": "na",
+    "quote": ""
+   },
+   "number_format": {
+    "label": "partly",
+    "quote": "\"leaker_as\": 65002"
+   },
+   "empty_values": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  },
+  "bike-rebalance": {
+   "file": "report.json",
+   "file_name": {
+    "label": "stated",
+    "quote": "`report.json`"
+   },
+   "key_or_column_names": {
+    "label": "stated",
+    "quote": "in the following format"
+   },
+   "top_level_shape": {
+    "label": "stated",
+    "quote": "{\n  \"summary\""
+   },
+   "column_set": {
+    "label": "na",
+    "quote": ""
+   },
+   "number_format": {
+    "label": "partly",
+    "quote": "\"objective\": 5.55"
+   },
+   "empty_values": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  },
+  "citation-check": {
+   "file": "/root/answer.json",
+   "file_name": {
+    "label": "stated",
+    "quote": "`/root/answer.json`"
+   },
+   "key_or_column_names": {
+    "label": "stated",
+    "quote": "\"fake_citations\": ["
+   },
+   "top_level_shape": {
+    "label": "stated",
+    "quote": "{\n  \"fake_citations\""
+   },
+   "column_set": {
+    "label": "na",
+    "quote": ""
+   },
+   "number_format": {
+    "label": "not_stated",
+    "quote": ""
+   },
+   "empty_values": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  },
+  "civ6-adjacency-optimizer": {
+   "file": "/output/scenario_3.json",
+   "file_name": {
+    "label": "stated",
+    "quote": "`/output/scenario_3.json`"
+   },
+   "key_or_column_names": {
+    "label": "partly",
+    "quote": "\"city_center\": [x, y]"
+   },
+   "top_level_shape": {
+    "label": "stated",
+    "quote": "{\n  \"city_center\""
+   },
+   "column_set": {
+    "label": "na",
+    "quote": ""
+   },
+   "number_format": {
+    "label": "partly",
+    "quote": "\"total_adjacency\": 7"
+   },
+   "empty_values": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  },
+  "dapt-intrusion-detection": {
+   "file": "/root/network_stats.csv",
+   "file_name": {
+    "label": "stated",
+    "quote": "`/root/network_stats.csv`"
+   },
+   "key_or_column_names": {
+    "label": "partly",
+    "quote": "the `value` column"
+   },
+   "top_level_shape": {
+    "label": "na",
+    "quote": ""
+   },
+   "column_set": {
+    "label": "partly",
+    "quote": "fill in only the `value` column"
+   },
+   "number_format": {
+    "label": "not_stated",
+    "quote": ""
+   },
+   "empty_values": {
+    "label": "stated",
+    "quote": "fill in only the `value` column"
+   }
+  },
+  "dialogue-parser": {
+   "file": "/app/dialogue.json",
+   "file_name": {
+    "label": "stated",
+    "quote": "`/app/dialogue.json`"
+   },
+   "key_or_column_names": {
+    "label": "stated",
+    "quote": "{\"nodes\":[{\"id\":\"\",\"text\":\"\",\"speaker\":\"\",\"type\":\"\"}],\"edges\":[{\"from\":\"\",\"to\":\"\",\"text\":\"\"}]}"
+   },
+   "top_level_shape": {
+    "label": "stated",
+    "quote": "{\"nodes\":["
+   },
+   "column_set": {
+    "label": "na",
+    "quote": ""
+   },
+   "number_format": {
+    "label": "not_stated",
+    "quote": ""
+   },
+   "empty_values": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  },
+  "drone-planning-control": {
+   "file": "metrics_3d.json",
+   "file_name": {
+    "label": "stated",
+    "quote": "`metrics_3d.json`"
+   },
+   "key_or_column_names": {
+    "label": "stated",
+    "quote": "with this exact schema"
+   },
+   "top_level_shape": {
+    "label": "stated",
+    "quote": "{\n    \"mode\": \"takeoff\""
+   },
+   "column_set": {
+    "label": "na",
+    "quote": ""
+   },
+   "number_format": {
+    "label": "partly",
+    "quote": "\"RiseTime\": 1.23"
+   },
+   "empty_values": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  },
+  "dynamic-object-aware-egomotion": {
+   "file": "/root/pred_instructions.json",
+   "file_name": {
+    "label": "stated",
+    "quote": "/root/pred_instructions.json"
+   },
+   "key_or_column_names": {
+    "label": "stated",
+    "quote": "\"0->1\": ["
+   },
+   "top_level_shape": {
+    "label": "stated",
+    "quote": "{\n  \"0->1\""
+   },
+   "column_set": {
+    "label": "na",
+    "quote": ""
+   },
+   "number_format": {
+    "label": "not_stated",
+    "quote": ""
+   },
+   "empty_values": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  },
+  "earthquake-phase-association": {
+   "file": "/root/results.csv",
+   "file_name": {
+    "label": "stated",
+    "quote": "`/root/results.csv`"
+   },
+   "key_or_column_names": {
+    "label": "stated",
+    "quote": "There must be a column `time`"
+   },
+   "top_level_shape": {
+    "label": "na",
+    "quote": ""
+   },
+   "column_set": {
+    "label": "not_stated",
+    "quote": ""
+   },
+   "number_format": {
+    "label": "not_stated",
+    "quote": ""
+   },
+   "empty_values": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  },
+  "earthquake-plate-calculation": {
+   "file": "/root/answer.json",
+   "file_name": {
+    "label": "stated",
+    "quote": "`/root/answer.json`"
+   },
+   "key_or_column_names": {
+    "label": "stated",
+    "quote": "with the following fields"
+   },
+   "top_level_shape": {
+    "label": "partly",
+    "quote": "as a JSON file with the following fields"
+   },
+   "column_set": {
+    "label": "na",
+    "quote": ""
+   },
+   "number_format": {
+    "label": "stated",
+    "quote": "rounded to 2 decimal places"
+   },
+   "empty_values": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  },
+  "energy-ac-optimal-power-flow": {
+   "file": "report.json",
+   "file_name": {
+    "label": "stated",
+    "quote": "`report.json`"
+   },
+   "key_or_column_names": {
+    "label": "stated",
+    "quote": "should follow the structure below"
+   },
+   "top_level_shape": {
+    "label": "stated",
+    "quote": "{\n  \"summary\""
+   },
+   "column_set": {
+    "label": "na",
+    "quote": ""
+   },
+   "number_format": {
+    "label": "partly",
+    "quote": "\"total_cost_per_hour\": 1234567.89"
+   },
+   "empty_values": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  },
+  "energy-market-pricing": {
+   "file": "report.json",
+   "file_name": {
+    "label": "stated",
+    "quote": "`report.json`"
+   },
+   "key_or_column_names": {
+    "label": "stated",
+    "quote": "with the following structure"
+   },
+   "top_level_shape": {
+    "label": "stated",
+    "quote": "{\n  \"base_case\""
+   },
+   "column_set": {
+    "label": "na",
+    "quote": ""
+   },
+   "number_format": {
+    "label": "partly",
+    "quote": "\"total_cost_dollars_per_hour\": 12500.0"
+   },
+   "empty_values": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  },
+  "energy-unit-commitment": {
+   "file": "/root/report.json",
+   "file_name": {
+    "label": "stated",
+    "quote": "`/root/report.json`"
+   },
+   "key_or_column_names": {
+    "label": "stated",
+    "quote": "Use the following json format for the report"
+   },
+   "top_level_shape": {
+    "label": "stated",
+    "quote": "{\n  \"case_name\""
+   },
+   "column_set": {
+    "label": "na",
+    "quote": ""
+   },
+   "number_format": {
+    "label": "stated",
+    "quote": "include it in the report as a nonnegative number"
+   },
+   "empty_values": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  },
+  "enterprise-information-search": {
+   "file": "/root/answer.json",
+   "file_name": {
+    "label": "stated",
+    "quote": "'/root/answer.json'"
+   },
+   "key_or_column_names": {
+    "label": "stated",
+    "quote": "\"q1\": {\"answer\": \"xxx\", \"tokens\": \"xxx\"}"
+   },
+   "top_level_shape": {
+    "label": "stated",
+    "quote": "in a dict format"
+   },
+   "column_set": {
+    "label": "na",
+    "quote": ""
+   },
+   "number_format": {
+    "label": "partly",
+    "quote": "\"tokens\": \"xxx\""
+   },
+   "empty_values": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  },
+  "exam-block-sequencing": {
+   "file": "/root/output/metrics.json",
+   "file_name": {
+    "label": "stated",
+    "quote": "/root/output/metrics.json"
+   },
+   "key_or_column_names": {
+    "label": "stated",
+    "quote": "objective, eve_morn_b2b_count, other_b2b_count, same_day_triple_count, cross_day_triple_count, and z_three_in_four_count"
+   },
+   "top_level_shape": {
+    "label": "partly",
+    "quote": "The json file should report objective"
+   },
+   "column_set": {
+    "label": "na",
+    "quote": ""
+   },
+   "number_format": {
+    "label": "not_stated",
+    "quote": ""
+   },
+   "empty_values": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  },
+  "flood-risk-analysis": {
+   "file": "/root/output/flood_results.csv",
+   "file_name": {
+    "label": "stated",
+    "quote": "`/root/output/flood_results.csv`"
+   },
+   "key_or_column_names": {
+    "label": "stated",
+    "quote": "`station_id` (the USGS station ID) and `flood_days`"
+   },
+   "top_level_shape": {
+    "label": "na",
+    "quote": ""
+   },
+   "column_set": {
+    "label": "stated",
+    "quote": "should have  two columns"
+   },
+   "number_format": {
+    "label": "not_stated",
+    "quote": ""
+   },
+   "empty_values": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  },
+  "gravitational-wave-detection": {
+   "file": "/root/detection_results.csv",
+   "file_name": {
+    "label": "stated",
+    "quote": "`/root/detection_results.csv`"
+   },
+   "key_or_column_names": {
+    "label": "stated",
+    "quote": "approximant,snr,total_mass"
+   },
+   "top_level_shape": {
+    "label": "na",
+    "quote": ""
+   },
+   "column_set": {
+    "label": "stated",
+    "quote": "approximant,snr,total_mass"
+   },
+   "number_format": {
+    "label": "not_stated",
+    "quote": ""
+   },
+   "empty_values": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  },
+  "grid-dispatch-operator": {
+   "file": "report.json",
+   "file_name": {
+    "label": "stated",
+    "quote": "`report.json`"
+   },
+   "key_or_column_names": {
+    "label": "stated",
+    "quote": "with the following structure"
+   },
+   "top_level_shape": {
+    "label": "stated",
+    "quote": "{\n  \"generator_dispatch\""
+   },
+   "column_set": {
+    "label": "na",
+    "quote": ""
+   },
+   "number_format": {
+    "label": "partly",
+    "quote": "\"output_MW\": 100.0"
+   },
+   "empty_values": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  },
+  "invoice-fraud-detection": {
+   "file": "/root/fraud_report.json",
+   "file_name": {
+    "label": "stated",
+    "quote": "`/root/fraud_report.json`"
+   },
+   "key_or_column_names": {
+    "label": "stated",
+    "quote": "Required JSON structure"
+   },
+   "top_level_shape": {
+    "label": "stated",
+    "quote": "[\n  {\n    \"invoice_page_number\""
+   },
+   "column_set": {
+    "label": "na",
+    "quote": ""
+   },
+   "number_format": {
+    "label": "partly",
+    "quote": "\"invoice_amount\": 5000.00"
+   },
+   "empty_values": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  },
+  "lab-unit-harmonization": {
+   "file": "/root/ckd_lab_data_harmonized.csv",
+   "file_name": {
+    "label": "stated",
+    "quote": "`/root/ckd_lab_data_harmonized.csv`"
+   },
+   "key_or_column_names": {
+    "label": "not_stated",
+    "quote": ""
+   },
+   "top_level_shape": {
+    "label": "na",
+    "quote": ""
+   },
+   "column_set": {
+    "label": "partly",
+    "quote": "same column amount as the input data"
+   },
+   "number_format": {
+    "label": "stated",
+    "quote": "numeric values should be 2 decimal places"
+   },
+   "empty_values": {
+    "label": "stated",
+    "quote": "remove patient rows with missing values"
+   }
+  },
+  "lake-warming-attribution": {
+   "file": "dominant_factor.csv",
+   "file_name": {
+    "label": "stated",
+    "quote": "'dominant_factor.csv' in '/root/output/'"
+   },
+   "key_or_column_names": {
+    "label": "stated",
+    "quote": "one is \"variable,\" and the other is \"contribution.\""
+   },
+   "top_level_shape": {
+    "label": "na",
+    "quote": ""
+   },
+   "column_set": {
+    "label": "stated",
+    "quote": "two columns: one is \"variable,\""
+   },
+   "number_format": {
+    "label": "not_stated",
+    "quote": ""
+   },
+   "empty_values": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  },
+  "llm-prefix-cache-replay": {
+   "file": "/root/report.json",
+   "file_name": {
+    "label": "stated",
+    "quote": "`/root/report.json`"
+   },
+   "key_or_column_names": {
+    "label": "stated",
+    "quote": "containing `total_requests`, `total_prompt_tokens`, `total_hit_tokens`, `overall_hit_rate`, and `final_cache_blocks`"
+   },
+   "top_level_shape": {
+    "label": "partly",
+    "quote": "plus a `per_request` array"
+   },
+   "column_set": {
+    "label": "na",
+    "quote": ""
+   },
+   "number_format": {
+    "label": "not_stated",
+    "quote": ""
+   },
+   "empty_values": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  },
+  "manufacturing-codebook-normalization": {
+   "file": "/app/output/solution.json",
+   "file_name": {
+    "label": "stated",
+    "quote": "/app/output/solution.json"
+   },
+   "key_or_column_names": {
+    "label": "stated",
+    "quote": "Please follow the following format."
+   },
+   "top_level_shape": {
+    "label": "stated",
+    "quote": "{\n  \"records\""
+   },
+   "column_set": {
+    "label": "na",
+    "quote": ""
+   },
+   "number_format": {
+    "label": "partly",
+    "quote": "confidence's value ranges from 0.0 to 1.0"
+   },
+   "empty_values": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  },
+  "manufacturing-equipment-maintenance": {
+   "file": "/app/output/q01.json",
+   "file_name": {
+    "label": "stated",
+    "quote": "/app/output/q01.json"
+   },
+   "key_or_column_names": {
+    "label": "stated",
+    "quote": "Please follow the following format."
+   },
+   "top_level_shape": {
+    "label": "stated",
+    "quote": "{\n  \"ramp_rate_limit_c_per_s\""
+   },
+   "column_set": {
+    "label": "na",
+    "quote": ""
+   },
+   "number_format": {
+    "label": "stated",
+    "quote": "Round float values to 2 decimals."
+   },
+   "empty_values": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  },
+  "manufacturing-fjsp-optimization": {
+   "file": "/app/output/schedule.csv",
+   "file_name": {
+    "label": "stated",
+    "quote": "/app/output/schedule.csv"
+   },
+   "key_or_column_names": {
+    "label": "stated",
+    "quote": "job, op, machine, start, end, dur columns"
+   },
+   "top_level_shape": {
+    "label": "na",
+    "quote": ""
+   },
+   "column_set": {
+    "label": "stated",
+    "quote": "exact same data as solution.json, including job, op, machine, start, end, dur columns"
+   },
+   "number_format": {
+    "label": "not_stated",
+    "quote": ""
+   },
+   "empty_values": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  },
+  "mars-clouds-clustering": {
+   "file": "/root/pareto_frontier.csv",
+   "file_name": {
+    "label": "stated",
+    "quote": "`/root/pareto_frontier.csv`"
+   },
+   "key_or_column_names": {
+    "label": "stated",
+    "quote": "F1,delta,min_samples,epsilon,shape_weight"
+   },
+   "top_level_shape": {
+    "label": "na",
+    "quote": ""
+   },
+   "column_set": {
+    "label": "stated",
+    "quote": "F1,delta,min_samples,epsilon,shape_weight"
+   },
+   "number_format": {
+    "label": "stated",
+    "quote": "Round `F1` and `delta` to 5 decimal places"
+   },
+   "empty_values": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  },
+  "multilingual-video-dubbing": {
+   "file": "/outputs/report.json",
+   "file_name": {
+    "label": "stated",
+    "quote": "/outputs/report.json"
+   },
+   "key_or_column_names": {
+    "label": "stated",
+    "quote": "JSON Report Format"
+   },
+   "top_level_shape": {
+    "label": "stated",
+    "quote": "{\n  \"source_language\""
+   },
+   "column_set": {
+    "label": "na",
+    "quote": ""
+   },
+   "number_format": {
+    "label": "partly",
+    "quote": "\"original_duration_sec\": 12.34"
+   },
+   "empty_values": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  },
+  "paratransit-routing": {
+   "file": "/root/report.json",
+   "file_name": {
+    "label": "stated",
+    "quote": "`/root/report.json`"
+   },
+   "key_or_column_names": {
+    "label": "not_stated",
+    "quote": ""
+   },
+   "top_level_shape": {
+    "label": "not_stated",
+    "quote": ""
+   },
+   "column_set": {
+    "label": "na",
+    "quote": ""
+   },
+   "number_format": {
+    "label": "not_stated",
+    "quote": ""
+   },
+   "empty_values": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  },
+  "pdf-excel-diff": {
+   "file": "/root/diff_report.json",
+   "file_name": {
+    "label": "stated",
+    "quote": "`/root/diff_report.json`"
+   },
+   "key_or_column_names": {
+    "label": "stated",
+    "quote": "in the following format"
+   },
+   "top_level_shape": {
+    "label": "stated",
+    "quote": "{\n  \"deleted_employees\""
+   },
+   "column_set": {
+    "label": "na",
+    "quote": ""
+   },
+   "number_format": {
+    "label": "stated",
+    "quote": "output values as numbers"
+   },
+   "empty_values": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  },
+  "radar-vital-signs": {
+   "file": "/root/results.csv",
+   "file_name": {
+    "label": "stated",
+    "quote": "`/root/results.csv`"
+   },
+   "key_or_column_names": {
+    "label": "stated",
+    "quote": "recording_id,heart_rate_bpm,breathing_rate_bpm"
+   },
+   "top_level_shape": {
+    "label": "na",
+    "quote": ""
+   },
+   "column_set": {
+    "label": "stated",
+    "quote": "recording_id,heart_rate_bpm,breathing_rate_bpm"
+   },
+   "number_format": {
+    "label": "stated",
+    "quote": "rounded to one decimal"
+   },
+   "empty_values": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  },
+  "sec-financial-report": {
+   "file": "answers.json",
+   "file_name": {
+    "label": "stated",
+    "quote": "`answers.json` in `/root` folder"
+   },
+   "key_or_column_names": {
+    "label": "stated",
+    "quote": "follow the file schema"
+   },
+   "top_level_shape": {
+    "label": "stated",
+    "quote": "{\n    \"q1_answer\""
+   },
+   "column_set": {
+    "label": "na",
+    "quote": ""
+   },
+   "number_format": {
+    "label": "stated",
+    "quote": "\"q1_answer\": number"
+   },
+   "empty_values": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  },
+  "seismic-phase-picking": {
+   "file": "/root/results.csv",
+   "file_name": {
+    "label": "stated",
+    "quote": "`/root/results.csv`"
+   },
+   "key_or_column_names": {
+    "label": "stated",
+    "quote": "1. `file_name`: name of the trace file\n    2. `phase`: \"P\" or \"S\"\n    3. `pick_idx`"
+   },
+   "top_level_shape": {
+    "label": "na",
+    "quote": ""
+   },
+   "column_set": {
+    "label": "stated",
+    "quote": "There must be three columns in the csv"
+   },
+   "number_format": {
+    "label": "not_stated",
+    "quote": ""
+   },
+   "empty_values": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  },
+  "software-dependency-audit": {
+   "file": "/root/security_audit.csv",
+   "file_name": {
+    "label": "stated",
+    "quote": "`/root/security_audit.csv`"
+   },
+   "key_or_column_names": {
+    "label": "stated",
+    "quote": "Package,Version,CVE_ID,Severity,CVSS_Score,Fixed_Version,Title,Url"
+   },
+   "top_level_shape": {
+    "label": "na",
+    "quote": ""
+   },
+   "column_set": {
+    "label": "stated",
+    "quote": "with the following columns"
+   },
+   "number_format": {
+    "label": "not_stated",
+    "quote": ""
+   },
+   "empty_values": {
+    "label": "partly",
+    "quote": "if not available, leave it N/A"
+   }
+  },
+  "tictoc-unnecessary-abort-detection": {
+   "file": "/root/unnecessary_aborts.json",
+   "file_name": {
+    "label": "stated",
+    "quote": "`/root/unnecessary_aborts.json`"
+   },
+   "key_or_column_names": {
+    "label": "not_stated",
+    "quote": ""
+   },
+   "top_level_shape": {
+    "label": "stated",
+    "quote": "must be a JSON array"
+   },
+   "column_set": {
+    "label": "na",
+    "quote": ""
+   },
+   "number_format": {
+    "label": "stated",
+    "quote": "unsigned integer transaction ids"
+   },
+   "empty_values": {
+    "label": "not_stated",
+    "quote": ""
+   }
+  },
+  "travel-planning": {
+   "file": "/app/output/itinerary.json",
+   "file_name": {
+    "label": "stated",
+    "quote": "`/app/output/itinerary.json`"
+   },
+   "key_or_column_names": {
+    "label": "stated",
+    "quote": "**Top-level keys:**"
+   },
+   "top_level_shape": {
+    "label": "stated",
+    "quote": "{\n  \"plan\""
+   },
+   "column_set": {
+    "label": "na",
+    "quote": ""
+   },
+   "number_format": {
+    "label": "stated",
+    "quote": "integer day number"
+   },
+   "empty_values": {
+    "label": "partly",
+    "quote": "use `\"-\"` if intentionally skipped"
+   }
+  }
+ }
+}

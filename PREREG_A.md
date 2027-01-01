@@ -43,3 +43,21 @@ only if both runs score 1. The "stated" labels will be made before any run and t
 3. The "stated" labels are made by a language model from `task.md` alone, before any run, and recorded as such.
 4. Runs on unmodified oracle output may be used to debug the runner. No mutated run is looked at before the runner is
    final.
+
+## Amendment 3 (1 Jan 2027, before any mutated run)
+The deliverable is the first JSON, CSV or TSV file that `task.md` names and that does not exist before the oracle runs.
+The first version took the first file named, which in two tasks (bike-rebalance, energy-unit-commitment) is an input. A
+name without a folder is resolved against the image's working directory, then by a search for the one new file with that
+name. A reward written as `1.0` counts as 1. The labels in `results/exp_a_stated_labels.json` use the same files.
+
+## Amendment 4 (1 Jan 2027, before any mutated run)
+Each mutation is applied only to the file type it fits; the first runner would have applied table edits to JSON files.
+Form-only mutations, which make up the primary outcome:
+- JSON: neighbouring file name; camelCase top-level keys; the whole value inside `{"results": ...}`; numbers written as
+  strings with the same digits.
+- CSV and TSV: neighbouring file name; stray index column; renamed last column; every non-integer number in scientific
+  notation with its value kept. The earlier scientific-notation edit replaced a value with 1.5e3, so it changed content.
+
+Reported separately: the same file parsed and written again with nothing changed (control for the rewriting itself),
+missing file, dropped field, empty cell, every number times 1.1. A task whose unchanged rewrite does not score 1 is
+left out of the primary outcome and named. The verdict rules are unchanged.

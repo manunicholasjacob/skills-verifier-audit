@@ -16,7 +16,6 @@ SNAP=snapshots/v1.1/tasks
 OUT=results/exp_a
 mkdir -p "$OUT"
 
-MUTS="mut_wrong_name mut_missing mut_key_drift mut_wrapper mut_scientific mut_drop_key mut_index_column mut_rename_column mut_empty_cells mut_values"
 TASKS=${*:-$("$PY" -I -c "import json;print(' '.join(sorted({t['task'] for t in json.load(open('results/robustness_v1.1.json'))['mutation_trials']})))")}
 
 reward() {  # run the official verifier in container $1, print reward
@@ -28,28 +27,39 @@ for t in $TASKS; do
   img="skva-$t"; c="skva-run-$t"
   docker build -q -t "$img" "$SNAP/$t/environment" >/dev/null || { printf "%s\tBUILD_FAILED\t\tNA\n" "$t" > "$OUT/$t.tsv"; continue; }
   docker rm -f "$c" >/dev/null 2>&1 || true
-  docker run -d --name "$c" -w /root "$img" sleep infinity >/dev/null
+  docker run -d --name "$c" "$img" sleep infinity >/dev/null
   docker cp "$SNAP/$t/oracle" "$c:/oracle"
   docker cp "$SNAP/$t/verifier" "$c:/verifier"
+  # candidate deliverables, in the order task.md names them; files present before the oracle runs are inputs
+  cands=$("$PY" -I -c "
+import sys; sys.path.insert(0,'vendor'); from derive_contract import derive
+for x in derive(open('$SNAP/$t/task.md',encoding='utf-8').read())['artifacts']:
+    if not x['path'].startswith('<') and x.get('format') in ('json','csv','tsv'): print(x['path'])")
+  pre=$(docker exec "$c" find / -xdev \( -name '*.json' -o -name '*.csv' -o -name '*.tsv' \) -not -path '/proc/*' 2>/dev/null || true)
+  wd=$(docker inspect -f '{{.Config.WorkingDir}}' "$img"); wd=${wd:-/root}
   set +e; docker exec "$c" timeout 3600 bash /oracle/solve.sh >"$OUT/$t.solve.log" 2>&1; oracle_rc=$?; set -e
   base=$(reward "$c"); docker cp "$c:/logs/last_test.txt" "$OUT/$t.verify.log" >/dev/null 2>&1 || true; base2=$(reward "$c")   # verifier run twice on the unmodified oracle output
   [ "$base" = "$base2" ] || base="UNSTABLE($base,$base2)"
-  out=$("$PY" -I -c "
-import sys; sys.path.insert(0,'vendor'); from derive_contract import derive
-a=[x for x in derive(open('$SNAP/$t/task.md',encoding='utf-8').read())['artifacts'] if not x['path'].startswith('<') and x.get('format') in ('json','csv','tsv')]
-print(a[0]['path'] if a else '')")
+  out=""
+  for p in $cands; do
+    case "$p" in /*) q="$p";; *) q="${wd%/}/${p#./}";; esac
+    grep -qxF -- "$q" <<<"$pre" && continue
+    if docker exec "$c" test -f "$q"; then out="$q"; break; fi
+    hit=$(docker exec "$c" find / -xdev -name "$(basename "$p")" -type f -not -path '/proc/*' -not -path '/oracle/*' -not -path '/verifier/*' 2>/dev/null | grep -vxF -- "$pre" || true)
+    if [ -n "$hit" ] && [ "$(wc -l <<<"$hit")" = 1 ]; then out="$hit"; break; fi
+  done
   tmp=$(mktemp -d)
   printf "task\tmutation\tresult_file\treward\n" > "$tmp/res.tsv"
   printf "%s\tORACLE(rc=%s)\t%s\t%s\n" "$t" "$oracle_rc" "$out" "$base" >> "$tmp/res.tsv"
   if [ "${ORACLE_ONLY:-0}" != 1 ] && [ "$base" = "1" ] && [ -n "$out" ] && docker cp "$c:$out" "$tmp/orig" 2>/dev/null; then
     d=$(dirname "$out")
-    for m in $MUTS; do
+    for m in $("$PY" -I scripts/exp_a_mutate.py --list "$out"); do
       rm -rf "$tmp/w"; mkdir "$tmp/w"; cp "$tmp/orig" "$tmp/w/$(basename "$out")"
       res=$("$PY" -I scripts/exp_a_mutate.py "$SNAP/$t" "$tmp/w/$(basename "$out")" "$m")
       [ "$res" = SKIP ] && continue
       docker exec "$c" rm -f "$out"
       if [ "$res" != MISSING ]; then docker cp "$tmp/w/$res" "$c:$d/$res"; fi
-      r=$(reward "$c")
+      r=$(reward "$c"); docker cp "$c:/logs/last_test.txt" "$OUT/$t.$m.log" >/dev/null 2>&1 || true
       printf "%s\t%s\t%s\t%s\n" "$t" "$m" "$res" "$r" >> "$tmp/res.tsv"
       [ "$res" != MISSING ] && [ "$res" != "$(basename "$out")" ] && docker exec "$c" rm -f "$d/$res"
       docker cp "$tmp/orig" "$c:$out"
