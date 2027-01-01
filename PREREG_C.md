@@ -76,3 +76,26 @@ the documented-fault class where the rule finds one; otherwise it is content if 
 and form if all are form. Cells, drops, S, bootstrap and verdict thresholds are unchanged. This estimate is post hoc and
 is reported beside the registered one, which stays as it is. Sensitivity: unclear counted as form; each reader alone;
 no more than one task left out at a time; the three tasks named by Zhang and Long left out.
+
+## Amendment 2 (1 Jan 2027, after the labelled estimate was known and the draft had been reviewed)
+Everything in this amendment is post hoc. The labelled estimate of Amendment 1 stays as it is.
+
+1. **Conditional rate.** A run counts as form-only when nothing failed on content, so the form-only rate over all runs
+   also depends on how many runs get the content right. We add, per condition, form-only / (form-only + pass), from
+   rates averaged over cells, its change, and the split of the gain that follows from
+   pass = P(no content or fault failure) x P(no form failure given that), with each factor averaged over both orders.
+2. **Types of form failure.** Every item that either reader called form or unclear (473 of 988) is read again by two
+   readers with this guide. `no_file`: the output file or folder is absent. `missing_part`: the file is there and a
+   required part is absent or empty (sheet, table, row, cell, section, placeholder not filled). `name`: a key, column,
+   sheet or field is missing under the expected name. `type_format`: a value or file has the wrong type, layout or
+   format, or cannot be read. `content`: a readable value is wrong, including a right number in the wrong unit or scale;
+   a required analysis step gives a wrong result; a program does not build or run. `unclear`. A third reading settles
+   ties. Uses: a table of types by condition, and S recomputed (a) with items that the guide calls content or unclear
+   moved to content, (b) in addition with `no_file` as content, (c) in addition with `missing_part` as content.
+   Items that both first readers called content are not read again.
+3. **Runs without a report.** The rewards of all 3,426 runs in the 14 directories are used. Runs without a report and
+   with reward 1 count as passes; the others form a class "unclassified".
+4. **Other checks.** Without the runs of June 2026; trials weighted equally; cells with three or more runs per
+   condition; tasks whose failing statements all occur in the v1.1 verifiers; form-only runs whose failing test fails
+   on content in some other run ("could hide a content failure") counted apart; items on which the readers differed
+   resolved against each direction; the wider definition (any failing test on form) with 10,000 resamples.
