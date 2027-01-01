@@ -1,5 +1,8 @@
 # Novelty check: SkillsBench verifier audit (24 Dec 2026)
 
+Working notes on the first version of the audit, 24 to 26 December 2026. Experiments A and C came later; see README.md
+and the PREREG files.
+
 Searched: web search (two extended queries), arXiv abstract pages, GitHub repositories (`gh search repos skillsbench`),
 the SkillsBench paper itself (arXiv 2602.12670 v3 and v4, raw HTML). Semantic Scholar API returned HTTP 429 on all
 five queries and was not reachable; Google Scholar was not queried directly (no API). Re-run a Scholar search for

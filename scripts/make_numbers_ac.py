@@ -60,7 +60,7 @@ M["cAgree"], M["cKappa"] = pc(L["agreement_and_kappa"][0]), f"{L['agreement_and_
 M["cItemsForm"], M["cItemsContent"], M["cItemsUnclear"] = (L["final"][k] for k in ("form", "content", "unclear"))
 (M["cLooLo"], M["cLooLoTask"]), (M["cLooHi"], M["cLooHiTask"]) = [(pc(x[0]), x[1]) for x in L["leave_one_task_out_S"]]
 tr = [t for t in T["all_trials"] if t["cls"] != "no_report"]
-M["cTrials"], M["cFailing"] = len(tr), sum(len(t["fired"]) for t in tr)
+M["cTrials"], M["cFailing"] = (f"{n:,}".replace(",", "{,}") for n in (len(tr), sum(len(t["fired"]) for t in tr)))
 for arm, n in (("without", "Wo"), ("with", "Wi")):
     a = [t for t in tr if t["arm"] == arm]
     M["cN" + n], M["cPass" + n] = len(a), sum(t["cls"] == "pass" for t in a)

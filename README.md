@@ -33,7 +33,7 @@ of its shell scripts differ (a CTRF plugin version, a build-job limit, CTRF file
 | `scripts/robustness.py` | Wilson and task-clustered bootstrap intervals, an independent reward classifier, leave-one-pattern-out, alternative matching rules, leave-one-mutation-type-out |
 | `scripts/assertion_classes_v2.py` | assertion classes on executable test code only (comments, docstrings, prints and assert messages removed), per test function, with a seeded precision-check sample |
 | `scripts/recoverability_v2.py` | whether `task.md` names each file the verifier checks (verbatim path, file name, or in-sample deriver), with extraction fixes |
-| `scripts/verify_numbers.py` | a second computation of every manuscript number, sharing no classification code with the audit |
+| `scripts/verify_numbers.py` | a second computation of every number of the census and Experiment B, sharing no classification code with the audit |
 | `scripts/verify_digests.py` | snapshot content identity against `registry.json` |
 | `scripts/adapt_v10.py` | lays v1.0 out in the v1.1 shape |
 | `scripts/compare_versions.py` | cross-version identity check |
@@ -45,7 +45,7 @@ precision checks.
 
 ## Provenance of judgments
 
-Every judgment in this repository that is not a fixed rule (the precision samples, the reading of
+Every judgment in the census and in Experiment B that is not a fixed rule (the precision samples, the reading of
 single-hit verifiers, the per-test labels in `results/test_labels_hand.json`, and whether a task states a
 requirement in `results/exp_b_trace_stated.json`) was made by a large language model (Claude Opus 5.5, model identifier
 `claude-opus-5-5`, Anthropic, between 24 and 26 December 2026 UTC, as the session record shows) reading the
@@ -56,7 +56,7 @@ the version of `results/test_tags_handcheck.md` in commit 5dd674a: the model did
 (`scripts/exp_b_trace.py`) uses fixed text rules that were written after the 31 fail-to-pass pairs had
 been read; it can be re-run on the trial records, and `scripts/exp_b_trace_verify.py` repeats the count
 with separate code. The 31-pair evidence table is `results/exp_b_flip_evidence.json`, printed in the
-paper's appendix by `scripts/make_flip_table.py`.
+paper's supplement by `scripts/make_flip_table.py`.
 
 ## Experiment B (public trial records)
 
@@ -72,6 +72,10 @@ the Hugging Face dataset `benchflow/skillsbench-trajectories-apr2026`, revision 
 data are untrusted: run with `-I` and keep scripts outside the data folder.
 
 ## Experiment A (altered outputs, official v1.1 verifiers)
+
+Run `scripts/run_all.sh` first; it creates `snapshots/`, which the runner needs. To repeat our counts use
+`results/exp_a_runs` as RUN_DIR. The runner writes `results/exp_a/TASK.tsv`; for a recount of new runs move each
+file into a folder of its own.
 
     bash scripts/exp_a_run.sh TASK                              # one task, needs Docker
     python3 -I scripts/exp_a_score.py RUN_DIR results/exp_a_stated_labels.json results/exp_a.json
@@ -98,12 +102,15 @@ reading) and `claude-sonnet-5-6` (B), made on 1 January 2027 after the registere
 `results/exp_c_label.json` is the estimate from those labels. `results/exp_c_more.json` holds the analyses of
 Amendment 2 in `PREREG_C.md` (rate of form failures among runs without a content failure, types of form failure,
 runs without a report, variations). Its labels of failure types are in `results/exp_c_labels/types/`, made by the same
-two models on the same day. `results/exp_c_no_report.tsv` lists the 779 runs without a per-test report.
+two models on the same day. `results/exp_c_no_report.tsv` lists the 779 runs without a per-test report with their rewards,
+read from the `result.json` of each run in the same dataset and revision.
+`scripts/make_numbers_ac.py`, `make_more_ac.py` and `make_tables_ac.py` write the numbers and tables of the paper.
 
 ## Reproduce
 
     scripts/run_all.sh /path/to/skillsbench-clone
 
-About five minutes on a laptop. The last step prints every manuscript number next to its
-second computation and exits non-zero on any mismatch. Benchmark snapshots go to `snapshots/`
+About five minutes on a laptop. The last step prints every number of the census and of Experiment B next to its
+second computation and exits non-zero on any mismatch. The numbers of Experiments A and C are checked by
+`exp_a_recount.py`, `exp_c_recount.py` and `exp_c_label_recount.py`. Benchmark snapshots go to `snapshots/`
 (not committed; rebuilt from the pinned tags).

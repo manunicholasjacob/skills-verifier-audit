@@ -72,6 +72,18 @@ def conditional(tr, f):
                      "content_ok_without", "content_ok_with"), r))
 
 
+def within_pairs(tr, f):
+    """fall in form / (form + pass), averaged over the pairs that have such runs in both conditions"""
+    rows = [(t, m[1] / (m[0] + m[1]) - m[3] / (m[2] + m[3])) for t, m in cellrows(tr, f, ("pass", "form")) if m[0] + m[1] and m[2] + m[3]]
+    return {"pairs": len(rows), "fall": boot([(t, [x]) for t, x in rows], lambda m: m)[0]}
+
+
+def scales(tr, f):
+    """ratio of the two pass rates, strict and with form forgiven"""
+    r = boot(cellrows(tr, f, ("pass", "form")), lambda m: [m[2] / m[0], (m[2] + m[3]) / (m[0] + m[1])])
+    return {"strict": r[0], "forgiven": r[1]}
+
+
 def main(trials, d, norep, snap, out):
     tr = json.load(open(trials, encoding="utf-8"))["all_trials"]
     ids = json.load(open(os.path.join(d, "map.json"), encoding="utf-8"))
@@ -94,6 +106,8 @@ def main(trials, d, norep, snap, out):
          "conditional_reader_A": conditional(U, by(A)), "conditional_reader_B": conditional(U, by(Bl)),
          "reader_A": share(U, by(A)), "reader_B": share(U, by(Bl)),
          "wide": share(U, by(F, True))}
+    R["within_pairs"], R["pass_rate_ratio"] = within_pairs(U, cl), scales(U, cl)
+    R["pass_rate_ratio_rules"] = scales(U, lambda t: "form" if t["cls"] == "nan_value" else t["cls"])
     R["pooled_counts"] = {a: Counter(cl(t) for t in U if t["arm"] == a) for a in ARMS}
     R["both_form_and_content"] = {a: sum(by(F, True)(t) == "form" and cl(t) == "content" for t in U if t["arm"] == a) for a in ARMS}
     old = [t for t in U if t["trial"].startswith("2026-01-29")]
@@ -117,14 +131,17 @@ def main(trials, d, norep, snap, out):
     pool = [(t["task"], [t["arm"] == a and v for a in ARMS for v in (1, cl(t) == "pass", cl(t) == "form")]) for t in U]
     R["runs_equal"] = dict(zip(("gain", "drop", "S"), boot(pool, lambda m: [
         m[4] / m[3] - m[1] / m[0], m[2] / m[0] - m[5] / m[3], (m[2] / m[0] - m[5] / m[3]) / (m[4] / m[3] - m[1] / m[0])])))
-    src = {}
+    src, ver = {}, {}
     for t in {t["task"] for t in U}:
         ps = [p for p in glob.glob(os.path.join(snap, t, "**", "*.py"), recursive=True) if "skills" not in os.path.relpath(p, snap).split(os.sep)]
         src[t] = re.sub(r"\s+", "", "\n".join(open(p, encoding="utf-8", errors="replace").read() for p in ps))
+        ver[t] = re.sub(r"\s+", "", "\n".join(open(p, encoding="utf-8", errors="replace").read() for p in ps
+                                              if os.path.relpath(p, os.path.join(snap, t)).split(os.sep)[0] == "verifier"))
     st = [(t["task"], re.sub(r"\s+", "", f["statement"].rstrip("\\"))) for t in U for f in t["fired"]]
     st = [(t, s) for t, s in st if len(s) >= 8]
-    bad = {t for t, s in st if s not in src[t]}
-    R["statements_in_v11"] = [sum(s in src[t] for t, s in st), len(st)]
+    bad = {t for t, s in st if s not in ver[t]}
+    R["statements_in_v11"] = [sum(s in ver[t] for t, s in st), len(st)]
+    R["statements_in_v11_any_file"] = sum(s in src[t] for t, s in st)
     R["same_statements"] = share([t for t in U if t["task"] not in bad], cl)
     # disputed items resolved by condition
     for a in ARMS:
@@ -134,6 +151,11 @@ def main(trials, d, norep, snap, out):
             ok = all((t["arm"] == a) if A[i] != Bl[i] and "form" in (A[i], Bl[i]) else F[i] == "form" for i in t["ids"])
             return "form" if ok else "content"
         R[f"disputed_form_{a}"] = share(U, f)
+    R["disputed_form_items"] = sum(A[i] != Bl[i] and "form" in (A[i], Bl[i]) for i in A)
+    # tasks used in Experiment A against the others
+    ea = {r["task"] for r in json.load(open(os.path.join(os.path.dirname(os.path.abspath(out)), "exp_a.json"), encoding="utf-8"))["rows"]}
+    R["gain_exp_a_tasks"] = share([t for t in U if t["task"] in ea], cl)
+    R["gain_other_tasks"] = share([t for t in U if t["task"] not in ea], cl)
     # runs without a report
     nr = list(csv.DictReader(open(norep, encoding="utf-8", newline=""), delimiter="\t"))
     rw = lambda x: float(x["reward"]) if x["reward"] not in ("", "NA") else None  # noqa: E731
@@ -163,6 +185,11 @@ def main(trials, d, norep, snap, out):
             f = by(guide(drop))
             R[nm], R["conditional_" + nm] = share(U, f), conditional(U, f)
             R[nm]["counts"] = {x: sum(f(t) == "form" for t in U if t["arm"] == x) for x in ARMS}
+            R["within_pairs_" + nm], R["pass_rate_ratio_" + nm] = within_pairs(U, f), scales(U, f)
+        # the guide in both directions: items that the first labels settled as content and the guide puts under form
+        H = {i: "form" if Y.get(i) in TYPES[:4] else "content" for i in F}
+        R["types"]["added_by_guide"] = Counter(Y[i] for i in Y if F[i] != "form" and H[i] == "form")
+        R["guide_both"], R["conditional_guide_both"] = share(U, by(H)), conditional(U, by(H))
         tab = {x: Counter() for x in ARMS}
         top = defaultdict(Counter)
         for t in U:

@@ -14,6 +14,11 @@ These result files do contain excerpts of SkillsBench verifier code and are unde
   results/classes_v2_v1.1.json    short lines of v1.1 verifier code (hand-check sample field)
   results/hand_audit_v1.1.md      short lines of v1.1 verifier code quoted in the precision checks
   results/flip_table.tex          short quotations of assertion statements and error values
-The last two files, and results/exp_b_flip_evidence.json, also quote short error lines from the public
+  results/exp_a_stated_labels.json  short quotations from the task.md files of v1.1
+  results/exp_c.json, results/exp_c_labels/map.json, results/exp_c_sample/key.json
+                                  assertion statements and short error lines from the public run records
+                                  (Hugging Face dataset benchflow/skillsbench-leaderboard, revision f104580,
+                                  Apache-2.0), shortened, with e-mail addresses and phone numbers masked
+results/hand_audit_v1.1.md, results/flip_table.tex and results/exp_b_flip_evidence.json also quote short error lines from the public
 trial records (Hugging Face dataset benchflow/skillsbench-trajectories-apr2026, revision 841dfc7).
 That dataset states no licence; the quotations are not covered by the MIT licence.

@@ -10,7 +10,7 @@ import os
 import random
 import sys
 
-SEED, B = 20261227, 2000
+SEED, B = 20261227, 10000
 FORM = {"mut_wrong_name": "file_name", "mut_key_drift": "key_or_column_names", "mut_rename_column": "key_or_column_names",
         "mut_wrap": "top_level_shape", "mut_index_column": "column_set", "mut_number_strings": "number_format",
         "mut_scientific_same": "number_format"}
