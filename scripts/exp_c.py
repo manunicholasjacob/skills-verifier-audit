@@ -109,11 +109,11 @@ def decompose(rows, numer, classes):
 
     def ci(f):
         x = sorted(f(d) for d in draws)
-        return [round(x[int(0.025 * B)], 4), round(x[int(0.975 * B) - 1], 4)]
-    return {"cells": len(rows), "tasks": len(by), "lift": round(point[0], 4), "lift95": ci(lambda d: d[0]),
-            "drops": {k: [round(point[1][k], 4), ci(lambda d, k=k: d[1][k])] for k in fail},
-            "numerator": round(point[2], 4), "numerator95": ci(lambda d: d[2]),
-            "S": round(point[3], 4), "S95": ci(lambda d: d[3])}
+        return [round(x[int(0.025 * B)], 7), round(x[int(0.975 * B) - 1], 7)]
+    return {"cells": len(rows), "tasks": len(by), "lift": round(point[0], 7), "lift95": ci(lambda d: d[0]),
+            "drops": {k: [round(point[1][k], 7), ci(lambda d, k=k: d[1][k])] for k in fail},
+            "numerator": round(point[2], 7), "numerator95": ci(lambda d: d[2]),
+            "S": round(point[3], 7), "S95": ci(lambda d: d[3])}
 
 
 def main(root, out):

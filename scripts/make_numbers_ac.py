@@ -5,8 +5,15 @@ import sys
 
 A, C, L, T = (json.load(open(p, encoding="utf-8")) for p in sys.argv[1:5])
 M = {}
-pt = lambda x: f"{100 * x:.1f}".replace("-", "$-$")  # noqa: E731
-pc = lambda x: f"{100 * x:.0f}".replace("-", "$-$")  # noqa: E731
+
+
+def fmt(x, d):
+    s = f"{100 * x:.{d}f}"
+    return s.lstrip("-") if float(s) == 0 else s.replace("-", "$-$")
+
+
+pt = lambda x: fmt(x, 1)  # noqa: E731
+pc = lambda x: fmt(x, 0)  # noqa: E731
 
 
 def put(p, d):

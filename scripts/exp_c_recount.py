@@ -24,7 +24,7 @@ import sys
 from collections import Counter, defaultdict
 from fractions import Fraction
 
-RULES = "C:/dev/skills-verifier-audit/scripts"
+RULES = os.path.dirname(os.path.abspath(__file__))
 SEED, B = 20270101, 10000
 EXTRA_SEEDS = (1, 2, 3, 4, 5)          # only to show the Monte Carlo spread
 FAIL = ("form", "nan", "content", "bug")

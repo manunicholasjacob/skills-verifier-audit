@@ -1,21 +1,20 @@
-# separate recount of the labelled estimate, straight from the raw reports
+# Separate recount of the labelled estimate, straight from the raw reports. Usage: exp_c_label_recount.py DATA_DIR
 import json,os,re,random,collections,statistics as st,importlib.util,sys
-sys.path.insert(0,'C:/dev/skills-verifier-audit/scripts')
+HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
 from exp_c_items import mask
 from exp_b_ctrf import norm_test
 from exp_b_fired import fired
 from exp_b_trace import bug
-L='C:/dev/_d/sb_lb/lab/'; rd=lambda p:{x['id']:x['label'] for x in json.load(open(p,encoding='utf-8'))}
+L=os.path.join(HERE,'..','results','exp_c_labels',''); rd=lambda p:{x['id']:x['label'] for x in json.load(open(p,encoding='utf-8'))}
 A={};B={}
 for b in '1234': A.update(rd(L+f'A_{b}.json'));B.update(rd(L+f'B_{b}.json'))
-T=rd(L+'third/third.json'); ids=json.load(open(L+'map.json',encoding='utf-8'))
+T=rd(L+'third.json'); ids=json.load(open(L+'map.json',encoding='utf-8'))
 F={i:A[i] if A[i]==B[i] else T[i] for i in A}
 C=collections.defaultdict(lambda:{'with':[],'without':[]})
-for l in open('want.txt',encoding='utf-8'):
-    l=l.strip()
-    if not l.endswith('ctrf.json'): continue
+ROOT=sys.argv[1]
+for l in sorted(os.path.relpath(os.path.join(d,f),ROOT).replace(os.sep,'/') for d,_,fs in os.walk(ROOT) for f in fs if f=='ctrf.json'):
     p=l.split('/'); d=p[3]; task=p[5].split('__')[0]; arm='with' if 'with-skills' in d.split('__')[0] else 'without'; model=d.split('__')[1]
-    R=json.load(open('\\\\?\\C:\\dev\\_d\\sb_lb\\data\\'+l.replace('/','\\'),encoding='utf-8'))['results']['tests']
+    R=json.load(open(os.path.join(ROOT,*l.split('/')),encoding='utf-8'))['results']['tests']
     bad=[t for t in R if t['status'] not in('passed','skipped')]
     if not bad: c='pass';anyf=0
     else:

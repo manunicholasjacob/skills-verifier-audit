@@ -2,8 +2,13 @@
 
 Audit scripts and results for the SkillsBench verifier audit manuscript
 (Manu Nicholas Jacob). Standard library Python only. The scripts make no model calls and run no
-containers. Network access is needed once, to fetch the benchmark's release tags if the
-clone lacks them.
+containers, except Experiment A, which runs the benchmark's own images. Network access is needed once, to
+fetch the benchmark's release tags if the clone lacks them.
+
+Three parts: a census of the v1.1 verifiers, a run of the official verifiers on correct outputs with one
+change of form (Experiment A), and a split of the gain from skills in public runs into form and content
+failures (Experiment B, two models, used to write the text rules; Experiment C, seven models). The plans are
+`PREREG_A.md`, `PREREG_B.md` and `PREREG_C.md`, with their amendments and the commit times in `git log`.
 
 ## What is audited
 
@@ -65,6 +70,30 @@ paper's appendix by `scripts/make_flip_table.py`.
 DATA_DIR holds `verifier/ctrf.json`, `verifier/reward.txt`, `result.json` and `config.json` for every trial in
 the Hugging Face dataset `benchflow/skillsbench-trajectories-apr2026`, revision 841dfc7 (18 MB). The trial
 data are untrusted: run with `-I` and keep scripts outside the data folder.
+
+## Experiment A (altered outputs, official v1.1 verifiers)
+
+    bash scripts/exp_a_run.sh TASK                              # one task, needs Docker
+    python3 -I scripts/exp_a_score.py RUN_DIR results/exp_a_stated_labels.json results/exp_a.json
+    python3 -I scripts/exp_a_recount.py RUN_DIR results/exp_a.json
+
+`scripts/exp_a_mutate.py` holds the changes. The raw rewards are in `results/exp_a_runs/`. The labels in
+`results/exp_a_stated_labels.json` (does `task.md` state the requirement) were made by `claude-opus-5-6` on
+1 January 2027, before any altered output was run.
+
+## Experiment C (seven models, public leaderboard runs)
+
+    python3 -I scripts/exp_c.py DATA_DIR FULL_JSON              # registered text rules
+    python3 -I scripts/exp_c_recount.py DATA_DIR results/exp_c_files.txt OUT_JSON   # second implementation
+    python3 -I scripts/exp_c_label.py FULL_JSON results/exp_c_labels results/exp_c_label.json results/exp_c_labels/third.json
+    python3 -I scripts/exp_c_label_recount.py DATA_DIR          # second implementation
+
+DATA_DIR holds the per-test reports, rewards and configurations of 14 directories of the Hugging Face dataset
+`benchflow/skillsbench-leaderboard`, revision f104580. `results/exp_c.json` is the registered estimate.
+`results/exp_c_sample/` is the blind accuracy sample, which showed that the text rules miss form failures.
+`results/exp_c_labels/` holds the labels of all 988 distinct failures by `claude-opus-5-6` (A, and the third
+reading) and `claude-sonnet-5-6` (B), made on 1 January 2027 after the registered result was known.
+`results/exp_c_label.json` is the estimate from those labels.
 
 ## Reproduce
 
