@@ -20,7 +20,7 @@ MUTS="mut_wrong_name mut_missing mut_key_drift mut_wrapper mut_scientific mut_dr
 TASKS=${*:-$("$PY" -I -c "import json;print(' '.join(sorted({t['task'] for t in json.load(open('results/robustness_v1.1.json'))['mutation_trials']})))")}
 
 reward() {  # run the official verifier in container $1, print reward
-  docker exec "$1" bash -c 'rm -f /logs/verifier/reward.txt; mkdir -p /logs/verifier; timeout 1800 bash /verifier/test.sh >/logs/last_test.txt 2>&1; cat /logs/verifier/reward.txt 2>/dev/null || echo NA'
+  docker exec "$1" bash -c 'rm -f /logs/verifier/reward.txt; mkdir -p /logs/verifier; timeout 1800 bash /verifier/test.sh >/logs/last_test.txt 2>&1; (cat /logs/verifier/reward.txt 2>/dev/null || echo NA) | head -1 | sed "s/[[:space:]]//g; s/^1\.0*$/1/"'
 }
 
 for t in $TASKS; do
