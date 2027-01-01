@@ -69,3 +69,9 @@ below 1 and is counted separately.
 ## Amendment 5 (1 Jan 2027, before any mutated run)
 The deliverable is the first JSON, CSV or TSV file named in `task.md` that the oracle creates or changes. Amendment 3
 missed tasks in which the oracle fills in a template shipped with the task. Found in the runs on unmodified output.
+
+## State before the first mutated run (1 Jan 2027)
+Runs on unmodified output: three tasks cannot be used (earthquake-phase-association and seismic-phase-picking do not
+build because a pretrained model can no longer be fetched; the oracle of gravitational-wave-detection stops on a library
+import). drone-planning-control writes several files with the same name and is left out by the rule in Amendment 5. The
+runner at the commit that adds this note is the one used for the mutated runs.
